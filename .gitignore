@@ -17,3 +17,4 @@ node_modules/
 !media/intro-reel/avatar/*.png
 !media/intro-reel/avatar/**/*.png
 !media/avatar-guide/*.png
+!media/video/source/shots/*.png
