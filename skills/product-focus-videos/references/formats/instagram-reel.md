@@ -21,6 +21,7 @@ Read first: `references/shared/RULES.md`, `SHORT-FORM-CRAFT.md`, `PIPELINE.md`, 
 | **Real moment** | A real customer moment the product catches (filmed with consent) | Moment → consequence → the real product flow → the payoff heard or seen → CTA. Every cut adds information |
 | **Founder talking head** | The founders teach or tell a story | Hook (picture, title, voice aligned) → lock-in → body / re-hook → payoff → CTA. A new angle or location every few seconds, proof inserts, one highlighted caption word |
 | **Faceless explainer** | An idea, no one on camera | Black or brand canvas, one simple animated icon per idea, a short sentence on top, calm voice ~140 wpm |
+| **Animated explainer with a presenter** | Your cartoon avatar or a character explains the product, fast | Hook (payoff on frame 1) → 2–3 objections crossed out and answered with proof → how it works → "Comment [WORD]". Effects from `MOTION-EFFECTS.md`, something changes every second, lip-synced presenter (`product-focus-avatar`) |
 | **Numbered list** | Tips, mistakes, "times when…" | Promise N → a visible counter or list that fills → deliver every item → recap. Not inside a skit |
 
 All families share the format spec, the safe zone, the sound targets and the checks below.

@@ -27,7 +27,7 @@ Every format skill follows these four stages. The founder answers questions once
 2. **Where it goes.** The platform(s) and shape (9:16, 16:9, 1:1), the length, and the language(s) of voice and captions.
 3. **Look and feel.** Calm and premium, energetic, playful, or serious? Any video they love? (Links are studied for principles only, never copied.)
 4. **Voice.** Founders' own voices, a narrator, characters from the cast, or no voice (text and music)? For a narrator, offer the six starter voices in `voices.json` (ameya, aryan, deepak, mayur, bella, sarah; samples in the repo's `voices/` folder), or another voice they name.
-5. **Characters.** Branch on the answer (full flow: `CAST.md` → "Three ways to get a character"):
+5. **Presenter.** Who is on screen: nobody (product, narrator and text), **your own cartoon avatar made from your photo** (`product-focus-avatar`), a character from the cast, **you on camera**, or **an AI creator** (`product-focus-ugc`, costs credits)? For characters, branch on the answer (full flow: `CAST.md` → "Three ways to get a character"):
    - **"Do you already have characters or a mascot?"** If yes: which ones, and where are the files (images, layered art, a 3D model, a link) or a description? Load or create the cast entry.
    - **If not: "Do you want one?"** Options: *no characters* (product, narrator and text only); *yes, Claude creates an original one*; *not sure, suggest some*.
    - **If Claude creates one:** what kind (person, animal, object or mascot, robot, something abstract), its job next to the product (sceptic, believer, guide, narrator), its personality in three words, and who it's for (kids, shop owners, developers…). Then follow `product-focus-cast`.
@@ -47,6 +47,7 @@ Every format skill follows these four stages. The founder answers questions once
 | **Investor video** | Cold email cut (75–90 s) or full film (2–4 min)? The stage and the ask, if it's to be shown at all? Which numbers are confirmed, with their sources? Who presents, and is there raw founder footage? |
 | **Founder video (LinkedIn / X)** | Which story or lesson? Raw footage to use (path), or record new takes (I'll write a shot list)? Is it in a series ("Day N of …")? Who posts it, and when? |
 | **Founder edit** | Where is the raw footage? What's the final piece (reel, LinkedIn episode, insert for another video)? Any lines that must stay in or must go? |
+| **Avatar or UGC video** | Whose face (own photo or with consent), where the pose sheet comes from (free image AI, a connected API, or drawn in code), the outfit, the on-screen handle, and for an AI creator the provider and spend limit |
 | **Character video** | Which characters from the cast? The situation and setting? Is anything new needed (a pose, a voice line, a prop)? |
 
 ## 2 · Build v1

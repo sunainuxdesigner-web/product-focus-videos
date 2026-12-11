@@ -16,7 +16,7 @@
 set -euo pipefail
 
 REPO_URL="${PFV_REPO_URL:-https://github.com/sunainuxdesigner-web/product-focus-videos.git}"
-SKILLS=(product-focus-videos product-focus-reel product-focus-linkedin-x product-focus-pitch product-focus-product-video product-focus-founder-edit product-focus-strategy product-focus-cast)
+SKILLS=(product-focus-videos product-focus-reel product-focus-linkedin-x product-focus-pitch product-focus-product-video product-focus-founder-edit product-focus-strategy product-focus-cast product-focus-avatar product-focus-ugc)
 
 say()  { printf '%s\n' "$*"; }
 ok()   { printf '  \033[32m✓\033[0m %s\n' "$*"; }
@@ -128,7 +128,7 @@ say "   Start with: product-focus-videos (it picks the right format for you)"
 [ ${#MISSING[@]} -gt 0 ] && say "   Before rendering, install: ${MISSING[*]}"
 say ""
 
-KICKOFF='Use the product-focus-videos skill. Get ready to make videos for the product in this folder: read the skill and all its references (rules, workflow, cast, craft, pipeline, sound, voices, skill map, templates), build the brand brain from this repo and its live site, load video-brain/CAST.md and video-brain/STYLE-LOCK.md if they exist, find where the real product can be captured, and check the tools and voice options. Then ask me the kickoff questions you cannot answer yourself in one message with a suggested answer for each (including whether I have characters or want you to create one, which voice, how much you should do on your own, and my credit budget), reply "done", and ask which video to make first: an Instagram reel, a product video, an investor video, a LinkedIn/X founder video, a founder edit, or a new character.'
+KICKOFF='Use the product-focus-videos skill. Get ready to make videos for the product in this folder: read the skill and all its references (rules, workflow, cast, craft, pipeline, sound, voices, skill map, templates), build the brand brain from this repo and its live site, load video-brain/CAST.md and video-brain/STYLE-LOCK.md if they exist, find where the real product can be captured, and check the tools and voice options. Then ask me the kickoff questions you cannot answer yourself in one message with a suggested answer for each (including whether I have characters or want you to create one, which voice, how much you should do on your own, and my credit budget), reply "done", and ask which video to make first: an Instagram reel, a product video, an investor video, a LinkedIn/X founder video, a founder edit, a new character, your own cartoon avatar from a photo, or a UGC video. Always ask me a few questions before making anything.'
 
 if [ "$START" = ask ]; then
   if [ -r /dev/tty ] && { command -v claude >/dev/null || command -v codex >/dev/null; }; then

@@ -6,6 +6,10 @@
 
 ▶️ **[Watch it with sound (MP4, 25 s)](media/video/product-focus-videos.mp4).** Everything in it was made by the tools in this repo: the frames, the composed music, the sound effects, and the voice (Sarah). How it was made: [`media/video/source/`](media/video/source/).
 
+[![The 39-second intro reel: a cartoon avatar made from one photo explains the skills](media/intro-reel/preview.gif)](media/intro-reel/intro-reel.mp4)
+
+▶️ **[Watch the intro reel (MP4, 39 s, 9:16)](media/intro-reel/intro-reel.mp4).** A talking cartoon made from one photo with `product-focus-avatar`: 8 poses, every word lip-synced, 16 motion effects, one sound per on-screen event, and nothing still for more than a second. The voice is deepak. Source: [`media/intro-reel/source/`](media/intro-reel/source/).
+
 ---
 
 ## Contents
@@ -30,7 +34,7 @@
 
 ## 1 · What is this? (the simple version)
 
-- **A "skill" is a set of instructions an AI assistant can learn.** This repo has **8 skills** that teach Claude (or Codex) to make videos.
+- **A "skill" is a set of instructions an AI assistant can learn.** This repo has **10 skills** that teach Claude (or Codex) to make videos.
 - **You install them once** with one command.
 - **Then you talk to Claude** in your product's folder: "Make an Instagram reel about my app."
 - **Claude asks you a few questions,** like "Which voice do you like?" or "Do you want a character?"
@@ -52,11 +56,13 @@ That's it. You don't need to know video editing.
 
 | | Video | What you get |
 |---|---|---|
-| 📱 | **Instagram reel, YouTube Short, TikTok** | A vertical video of up to about 60 s with a strong first second, captions and a call to action. Five styles: a **character skit**, a **real customer moment**, a **founder talking to camera**, a **faceless explainer**, and a **numbered list** |
+| 📱 | **Instagram reel, YouTube Short, TikTok** | A vertical video of up to about 60 s with a strong first second, captions and a call to action. Six styles: a **character skit**, a **real customer moment**, a **founder talking to camera**, a **faceless explainer**, an **animated explainer with a presenter**, and a **numbered list** |
 | 🎬 | **Product video** | An explainer, feature or launch video (20–90 s) in wide 16:9 and vertical 9:16, told as a short story with your real app on screen |
 | 📈 | **Investor video** | A 75–90 s video you can send to investors by email: the founders open it, it hooks in 30 s, and it ends with "Let's talk" |
 | 💼 | **LinkedIn / X founder video** | A founder-led series ("Day 1 of 10"), with captions and the post text written for you |
 | ✂️ | **Founder footage edit** | Your phone recordings turned into a clean edit: cut on words, levelled voice, name cards, captions |
+| 🧑‍🎨 | **Your own cartoon avatar** | Upload one photo, get an 8-pose cartoon of you that talks, lip-synced to every word, presenting fast animated reels |
+| 🤳 | **UGC videos** | Creator-style videos three ways: your cartoon avatar (free), an AI creator through a connected API (budgeted), or you on camera with a shot list |
 | 🎭 | **Characters and mascots** | Your own characters, or brand-new ones Claude designs, kept the same in every video |
 | 🧠 | **Plans and scripts** | Series ideas, hooks, timed scripts, captions, and "why did people stop watching?" fixes |
 
@@ -78,7 +84,7 @@ git clone https://github.com/sunainuxdesigner-web/product-focus-videos.git && cd
 
 **What the installer does:**
 
-1. It finds the AI tools on your computer and installs the 8 skills for each one:
+1. It finds the AI tools on your computer and installs the 10 skills for each one:
    - **Claude Code:** `~/.claude/skills`;
    - **Codex:** `~/.codex/skills`;
    - **other Agent Skills tools:** `~/.agents/skills`.
@@ -104,7 +110,7 @@ Pass options through curl like this: `curl -fsSL …/install.sh | bash -s -- --c
 
 ## 4 · What gets installed
 
-Eight folders, one per skill. Each has a `SKILL.md` (the instructions) and a `references/` folder (guides, templates and tools).
+Ten folders, one per skill. Each has a `SKILL.md` (the instructions) and a `references/` folder (guides, templates and tools).
 
 | Skill | Slash command | What it does |
 |---|---|---|
@@ -116,6 +122,8 @@ Eight folders, one per skill. Each has a `SKILL.md` (the instructions) and a `re
 | **product-focus-linkedin-x** | `/product-focus-linkedin-x` | LinkedIn and X founder videos, plus the post text |
 | **product-focus-founder-edit** | `/product-focus-founder-edit` | Editing founders' raw recordings |
 | **product-focus-cast** | `/product-focus-cast` | Characters and mascots: add, create, voice, test, retire |
+| **product-focus-avatar** | `/product-focus-avatar` | Your photo → an 8-pose cartoon → a lip-synced presenter in animated explainer reels |
+| **product-focus-ugc** | `/product-focus-ugc` | UGC-style videos: your avatar, an AI creator (Higgsfield or another connected API), or you on camera |
 
 **Inside every skill's `references/`:**
 
@@ -124,13 +132,14 @@ Eight folders, one per skill. Each has a `SKILL.md` (the instructions) and a `re
 | `shared/RULES.md` | The rules every video follows (section 14) |
 | `shared/WORKFLOW.md` | How every video is made: ask → build → self-review → your notes → lock |
 | `shared/CAST.md` | How characters and mascots work, with every edge case |
+| `shared/MOTION-EFFECTS.md` | 18 motion effects, the sound for each event, the 1-second pace check and a one-prompt reel template |
 | `shared/SHORT-FORM-CRAFT.md` | The craft of short videos: hooks, structure, retention, editing, sound, series, a 10-point quality gate |
 | `shared/PIPELINE.md` | The video pipeline, step by step |
 | `shared/SOUND.md` | Voice, music, sound effects and loudness |
 | `shared/voices.json` | The six starter voices (section 9) |
 | `shared/SKILL-MAP.md` | Other skills that can help, if you have them installed |
 | `shared/BRAND-BRAIN-TEMPLATE.md` | The form Claude fills in about your product |
-| `shared/tools/` | `render-film.mjs` (draws frames), `mix.sh` (mixes and encodes), `check.sh` (checks the video), `synth_kit.py` (music), `sfx_kit.py` (sound effects), `distractatron.py` (finds boring still moments) |
+| `shared/tools/` | `render-film.mjs` (draws frames), `mix.sh` (mixes and encodes), `check.sh` (checks the video), `synth_kit.py` (music), `sfx_kit.py` (sound effects), `distractatron.py` (finds boring still moments), `avatar_cut.py` (cuts a pose sheet into transparent poses) |
 | `templates/` | `script-sheet.md`, `series-plan.md`, `episode-brief.md`, `video-brief.md`, `style-lock.md` |
 
 **What Claude creates in your product's folder** (nothing is created outside it):
@@ -175,7 +184,7 @@ Then reply "done" and ask which video to make first.
 | 2 | Where will it be posted, how long, and in what language? | "Instagram, 30 s, English" |
 | 3 | What should it look and feel like? | "Our brand colours, calm and premium" |
 | 4 | Whose voice? (founders, one of the six voices, a character, or none) | "sarah" |
-| 5 | **Characters:** do you have any? If not, do you want one? | "No, create one for us: a friendly robot" |
+| 5 | **Who's on screen:** nobody, your cartoon avatar, a character, you on camera, or an AI creator? | "My cartoon avatar from my photo" |
 | 6 | Where can it capture the real product? | "The local dev server, logged in as the test user" |
 | 7 | **How much should it do on its own?** Full auto, show me the script first, or ask at every step | "Show me the script first" |
 | 8 | **Credit budget** for paid voices | "Up to 2,000 ElevenLabs credits a month" |
@@ -190,7 +199,7 @@ These pictures are frames from the video at the top of this page.
 
 | | |
 |---|---|
-| ![Run one command](media/steps/2-install.jpg) | **1 · Install.** One command installs the 8 skills into Claude Code and Codex. |
+| ![Run one command](media/steps/2-install.jpg) | **1 · Install.** One command installs the 10 skills into Claude Code and Codex. |
 | ![Answer a few questions](media/steps/3-questions.jpg) | **2 · Questions.** Claude asks what it can't find out itself, once, in one message, with a suggested answer for each. |
 | ![Claude builds it](media/steps/4-build.jpg) | **3 · Build.** It captures your real product, writes a timed script, generates the voice, composes the music and renders every frame in code. |
 | ![It checks its own work](media/steps/5-checks.jpg) | **4 · Self-review.** It checks its own video (loudness, no still moments longer than 3 s, the transcript matches the script, no banned words, only the real product), fixes what it finds, and repeats up to 3 times before you see it. |
@@ -338,6 +347,27 @@ Characters are optional. Claude asks about them in the kickoff, and again the fi
   - kids as the audience: nothing scary and no pressure to buy;
   - sensitive topics: no jokes.
 
+### Your own cartoon avatar (from one photo)
+
+1. **Claude asks first:** whose face (yours, or someone who said yes), where the art comes from, the outfit, your on-screen handle, the voice and the video.
+2. **You make the pose sheet** where it's free for you: Claude writes the exact prompt, you upload your photo to ChatGPT, Gemini or Canva and paste it. You get 8 poses on a magenta background (one finger up, pointing, thinking, shocked, waving, phone, thumbs up, wink). Already have an image API connected (for example Higgsfield)? Claude can do it there, after telling you the cost. No photo? Claude draws an original character in code.
+3. **Claude does the rest:** cuts the poses (`avatar_cut.py`), finds each mouth, lip-syncs every word, builds the reel with motion effects and sound, checks the pace, and shows you stills before the full render.
+4. **New outfit later?** Send a new sheet; the same reel re-renders with it.
+
+```
+/product-focus-avatar
+Turn me into a cartoon presenter for [product]. Ask me your questions first. Write the 8-pose sheet prompt (outfit: [a plain t-shirt in our colour]); I'll make the sheet in [ChatGPT / Gemini / Canva] and send it. Then cut it, lip-sync my lines in the [voice] voice, and make a 35–45 s animated explainer reel: hook on frame 1, 2–3 doubts crossed out and answered, "Comment [WORD]" at the end. Show me 6 stills before the full render.
+```
+
+### UGC videos
+
+Three ways, and Claude asks which: **your cartoon avatar** (free), **an AI creator** through a connected image and video API such as Higgsfield (cost shown first; your key stays in an environment variable and is never printed), or **you on camera** with a shot list it edits. It writes 40 hooks and picks the best. The person on screen shows the product; **it's never a fake customer review**.
+
+```
+/product-focus-ugc
+Make a UGC-style video for [product] for [audience]. Ask me your questions first: which way (my cartoon avatar, an AI creator through my [provider] key, or me on camera), the hook, the voice and the budget. Write 40 hooks and pick the best 5. Keep it a demo, never a testimonial.
+```
+
 ---
 
 ## 9 · Voices (listen here)
@@ -377,6 +407,8 @@ Claude can generate every voice line itself. These six are the starter voices. C
 | LinkedIn / X founder video | `/product-focus-linkedin-x` | "Use product-focus-linkedin-x …" |
 | Edit raw founder footage | `/product-focus-founder-edit` | "Use product-focus-founder-edit …" |
 | Add, create or change a character | `/product-focus-cast` | "Use product-focus-cast …" |
+| Make me a cartoon presenter from my photo | `/product-focus-avatar` | "Use product-focus-avatar …" |
+| A UGC or creator-style video | `/product-focus-ugc` | "Use product-focus-ugc …" |
 
 **You don't have to remember these.** `/product-focus-videos` picks the right one for you. Even without a slash command, Claude Code loads the right skill on its own when you ask for a video.
 
@@ -425,10 +457,11 @@ product-focus-videos/
 ├── install.sh                         the one-command installer
 ├── AGENTS.md                          notes for AI tools working on this repo
 ├── PRODUCT-FOCUS-VIDEOS-ALL-IN-ONE.md everything in one file, for chat-only AIs
-├── skills/                            the 8 skills (this is what gets installed)
+├── skills/                            the 10 skills (this is what gets installed)
 ├── voices/                            the six voice samples + README
 ├── media/
 │   ├── video/                         the 25 s video at the top, its preview GIF, narration and source
+│   ├── intro-reel/                    the 39 s avatar reel, its GIF, narration, the 8 poses and the source
 │   └── steps/                         still frames used in this README
 └── LICENSE                            MIT
 ```
@@ -453,7 +486,7 @@ product-focus-videos/
 
 | Problem | Fix |
 |---|---|
-| `/product-focus-videos` isn't found | Restart Claude Code after installing. Check `ls ~/.claude/skills` shows the 8 folders, or re-run the installer |
+| `/product-focus-videos` isn't found | Restart Claude Code after installing. Check `ls ~/.claude/skills` shows the 10 folders, or re-run the installer |
 | "ffmpeg not found" / "no loudnorm" | Install ffmpeg (`brew install ffmpeg` on Mac, `sudo apt install ffmpeg` on Linux) |
 | Playwright can't find a browser | `npx playwright install chromium` |
 | A voice isn't in my ElevenLabs account | Add it from the ElevenLabs Voice Library, or say "use the closest voice I have" |

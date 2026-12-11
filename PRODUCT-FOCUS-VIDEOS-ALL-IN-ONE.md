@@ -90,6 +90,27 @@ Edit the raw footage in [folder] into [a 60 s founders reel / a LinkedIn episode
 Plan a [reel series / content month / launch] for [product] aimed at [who]. Give me 3 series ideas, 3 hooks each, and a full script sheet for the best episode. Nothing rendered yet.
 ```
 
+### 🧑‍🎨 Your own cartoon avatar (from one photo)
+
+```
+/product-focus-avatar
+Turn me into a cartoon presenter for [product]. Ask me your questions first. Write the 8-pose sheet prompt (outfit: [a plain t-shirt in our colour]); I'll make the sheet in [ChatGPT / Gemini / Canva] and send it. Then cut it, lip-sync my lines in the [voice] voice, and make a 35–45 s animated explainer reel: hook on frame 1, 2–3 doubts crossed out and answered, "Comment [WORD]" at the end. Show me 6 stills before the full render.
+```
+
+### 🤳 UGC video (creator style)
+
+```
+/product-focus-ugc
+Make a UGC-style video for [product] for [audience]. Ask me your questions first: which way (my cartoon avatar, an AI creator through my [provider] key, or me on camera), the hook, the voice and the budget. Write 40 hooks and pick the best 5. Keep it a demo, never a testimonial.
+```
+
+### ⚡ One prompt for a fast animated reel
+
+```
+/product-focus-reel
+Make a 9:16, 40 s animated explainer reel about [product] for [audience], presented by [my avatar / a character / no presenter]. Hook: [the payoff in one line], on screen from frame 1. Then 2–3 doubts crossed out and answered with proof, how it works, and "Comment [WORD]" (+ [link] on the last frame). Effects from MOTION-EFFECTS.md, something changes every second, a ducked 120 bpm bed with one sound per event, −14 LUFS. Ask me your questions first, and show me 6 stills before the full render.
+```
+
 ---
 
 ## 3 · Characters and mascots
@@ -167,13 +188,16 @@ You're my video producer for [product]. Read every attached file fully: PRODUCT-
 | LinkedIn / X founder video | `/product-focus-linkedin-x` | "Use product-focus-linkedin-x …" |
 | Edit raw founder footage | `/product-focus-founder-edit` | "Use product-focus-founder-edit …" |
 | Add or change a character | `/product-focus-cast` | "Use product-focus-cast …" |
+| My cartoon avatar from a photo | `/product-focus-avatar` | "Use product-focus-avatar …" |
+| A UGC / creator-style video | `/product-focus-ugc` | "Use product-focus-ugc …" |
 
 **Always true:**
 
 - only your real product on screen;
 - no "demo / example" labels;
 - nothing is posted or committed unless you ask;
-- credits are spent only within your budget.
+- credits are spent only within your budget;
+- **it always asks you a few questions before making anything,** in Claude, Codex or any other tool, and makes what your answers say.
 
 
 ---
@@ -188,9 +212,9 @@ description: One combined video skill for any product. It asks a few kickoff que
 ## Get ready (first message in a new chat)
 
 1. **Find or create the product's brand brain.** Look for `BRAND-BRAIN.md` (or a `video-brain/` folder) in the product repo. If none exists, copy `references/shared/BRAND-BRAIN-TEMPLATE.md`, fill in what the repo, the live site and the founder's files show, and **list every blank as a question for the founder**. Never guess a colour, a number, a role or a live feature.
-2. **Read** `references/shared/RULES.md`, `WORKFLOW.md` (how every video is made), `CAST.md` (characters), `SHORT-FORM-CRAFT.md`, `PIPELINE.md`, `SOUND.md` and `SKILL-MAP.md`. Load the product's `video-brain/CAST.md` and `video-brain/STYLE-LOCK.md` if they exist.
+2. **Read** `references/shared/RULES.md`, `WORKFLOW.md` (how every video is made), `CAST.md` (characters), `MOTION-EFFECTS.md` (effects, sound events, pace check), `SHORT-FORM-CRAFT.md`, `PIPELINE.md`, `SOUND.md` and `SKILL-MAP.md`. Load the product's `video-brain/CAST.md` and `video-brain/STYLE-LOCK.md` if they exist.
 3. **Check the tools:** ffmpeg, Node + Playwright + Chrome, a Python venv (numpy, scipy, soundfile, Whisper), and TTS access. Ask before installing anything.
-4. **Ask the kickoff questions** (`WORKFLOW.md` §1A, plus §1B for the format once it's known) that the brain doesn't answer yet. Ask them in one message, with a suggested answer for each.
+4. **Always ask before making anything.** Every new request, in any tool (Claude, Codex or another), starts with a few questions, and the output follows the answers. **Ask the kickoff questions** (`WORKFLOW.md` §1A, plus §1B for the format once it's known) that the brain doesn't answer yet. Ask them in one message, with a suggested answer for each.
 5. **When ready, reply "done"** with what you found, then ask which video to make first. From the request on, follow `WORKFLOW.md`: build, self-review, founder rounds, then lock the approved pattern. Do the work yourself (captures, voice, music, render, checks); stop only at the gates the founder chose.
 
 ## Route the request
@@ -204,6 +228,8 @@ description: One combined video skill for any product. It asks a few kickoff que
 | Product, explainer, feature, launch or SaaS demo video | Product video | `references/formats/product.md` |
 | "Edit our raw footage", a founders reel, add a new take | Founder edit | `references/formats/founder-edit.md` |
 | Add, change, voice or retire a character or mascot | Cast | `references/formats/cast.md` |
+| "Make me a cartoon", use my photo or avatar, a talking presenter, an animated explainer with my character | Avatar | `references/formats/avatar.md` |
+| UGC, a creator-style video, an AI creator or actor ad, "a person talking about my product" | UGC | `references/formats/ugc.md` |
 
 **Cross-references:** where a playbook names another skill (`product-focus-founder-edit`, etc.), read the matching file in `references/formats/`. Every `references/shared/...` path is in this skill's own `references/shared/`.
 
@@ -231,7 +257,7 @@ If it's unclear, ask **which platform and who will watch it**.
 - **Checks:** `references/shared/tools/check.sh`, a transcript, banned words, the real-product list.
 - **Never post or commit** unless asked; ask before downloads or spending credits; keep private data private; log every video in the brain.
 
-**Templates** (`references/templates/`): `script-sheet.md`, `series-plan.md`, `episode-brief.md`, `video-brief.md`, `style-lock.md`. **Tools** (`references/shared/tools/`): `render-film.mjs`, `mix.sh`, `check.sh`, `synth_kit.py`, `sfx_kit.py`, `distractatron.py`.
+**Templates** (`references/templates/`): `script-sheet.md`, `series-plan.md`, `episode-brief.md`, `video-brief.md`, `style-lock.md`. **Tools** (`references/shared/tools/`): `render-film.mjs`, `mix.sh`, `check.sh`, `synth_kit.py`, `sfx_kit.py`, `distractatron.py`, `avatar_cut.py` (pose sheet → transparent poses).
 
 
 ---
@@ -264,6 +290,7 @@ Read first: `references/shared/RULES.md`, `SHORT-FORM-CRAFT.md`, `PIPELINE.md`, 
 | **Real moment** | A real customer moment the product catches (filmed with consent) | Moment → consequence → the real product flow → the payoff heard or seen → CTA. Every cut adds information |
 | **Founder talking head** | The founders teach or tell a story | Hook (picture, title, voice aligned) → lock-in → body / re-hook → payoff → CTA. A new angle or location every few seconds, proof inserts, one highlighted caption word |
 | **Faceless explainer** | An idea, no one on camera | Black or brand canvas, one simple animated icon per idea, a short sentence on top, calm voice ~140 wpm |
+| **Animated explainer with a presenter** | Your cartoon avatar or a character explains the product, fast | Hook (payoff on frame 1) → 2–3 objections crossed out and answered with proof → how it works → "Comment [WORD]". Effects from `MOTION-EFFECTS.md`, something changes every second, lip-synced presenter (`product-focus-avatar`) |
 | **Numbered list** | Tips, mistakes, "times when…" | Promise N → a visible counter or list that fills → deliver every item → recap. Not inside a skit |
 
 All families share the format spec, the safe zone, the sound targets and the checks below.
@@ -752,6 +779,138 @@ Every format skill does this before scripting:
 
 ---
 
+---
+name: product-focus-avatar
+description: Turn a person's own photo (or a description) into a cartoon avatar that presents videos for any product. It writes the prompt for an 8-pose sheet, takes the sheet from any free image AI, a connected image API or a code-drawn original, cuts it into transparent poses, finds each mouth, lip-syncs every word (Rhubarb + word timings) and builds an animated-explainer reel around it with motion effects, event sound and a pace check. Consent first. Use when someone wants to "make me a cartoon", "use my avatar", "turn my photo into a character", a presenter or talking cartoon, or an animated explainer reel with their own character.
+---
+
+# Your own avatar (photo → cartoon → talking presenter)
+
+Read `references/shared/RULES.md`, `WORKFLOW.md`, `CAST.md`, `MOTION-EFFECTS.md`, `SHORT-FORM-CRAFT.md`, `PIPELINE.md` and `SOUND.md` first, and the product's brand brain if there is one.
+
+## Ask first (always, before any output)
+
+Ask in **one message**, each with a suggested answer. Skip what the brain, the cast or `STYLE-LOCK.md` already answer.
+
+1. **Whose face?** Your own photo, someone who said yes (consent), or an original character with no real face? **Never make an avatar of a person who hasn't agreed, a celebrity or a public figure.**
+2. **Where does the art come from?** (see the routes below) Suggested: **A, a free image AI you already use.**
+3. **Outfit and look.** What should the avatar wear? (Suggest something plain that fits the brand, with a small mark in a brand colour; no logos of other companies.) Hair, glasses, anything that must match.
+4. **On-screen handle or name** for the chip, e.g. `@your_handle`.
+5. **Voice.** Your own recorded voice, a TTS voice from `voices.json`, or another you name.
+6. **The video.** Topic, hook, length (30–45 s), the CTA (comment keyword, link, or both).
+7. **How much I do alone** and the **credit budget** (`WORKFLOW.md` §1A, 7–8).
+
+## Routes to the pose sheet
+
+| Route | When | What Claude does |
+|---|---|---|
+| **A · Any free image AI** (ChatGPT, Gemini, Canva, Copilot…) | Default; costs nothing extra | Writes the exact prompt below. You upload your photo there, paste the prompt and send the sheet back |
+| **B · A connected image API** (e.g. Higgsfield Soul, or any image model your tool can call) | You already have a key and asked for it | States the cost first and waits for OK. Reads the key from an environment variable; **never prints it or writes it to a file**. Generates the sheet, then checks it like route A |
+| **C · Drawn in code** | No photo, or you want an original mascot | Follows `CAST.md` "Create one for us": a layered SVG rig with blinks and 6–9 mouth shapes. No photo needed |
+
+### The pose-sheet prompt (route A or B)
+
+Fill the brackets, then paste it with the photo:
+
+```
+Turn the person in this photo into a bold comic-style cartoon character, keeping their face, hair and any beard or glasses recognisable.
+Make ONE image: a grid of 8 poses, 4 across and 2 down, every cell the same size, on a flat pure magenta background (#FF00FF)
+with no shadows, gradients or floor. Same character, same outfit and same size in every cell, from the waist up, centred.
+Outfit: [a plain black crew-neck t-shirt with a small amber "PF" mark on the chest].
+Mouth CLOSED and relaxed in every pose (it will be animated later).
+Poses, left to right, top row: 1 holding up one finger, 2 pointing to the side, 3 thinking with a hand on the chin, 4 shocked with both hands on the cheeks.
+Bottom row: 5 waving, 6 holding a phone, 7 thumbs up, 8 winking with two finger-guns.
+No text, no captions, no watermark, no border lines between cells.
+```
+
+**Check the sheet before cutting:** 8 cells, same face and outfit in all, mouths closed, flat magenta with no magenta on the character. If one pose drifts, ask for that pose again rather than accepting it.
+
+## Build
+
+1. **Cut the poses:** `python references/shared/tools/avatar_cut.py sheet.png avatar/` → `one.png … wink.png`, `poses.json` and two check sheets (light and dark). Look at both: no magenta fringe, nothing clipped. Grids other than 4×2 take `cols rows names`.
+2. **Find the mouths:** crop a gridded close-up of each pose's face and note the mouth centre in pose pixels. Save it in the cast entry (`video-brain/cast/<id>/mouths.json`).
+3. **Voice:** generate or record the line. Get word timings (Whisper with word timestamps, or the TTS word timings), and align them to the exact script spelling so captions never show a mishearing.
+4. **Lip-sync:** run Rhubarb on a 16 kHz mono WAV with the script as dialog text (`rhubarb -f json -d script.txt voice.wav`). Draw the mouth shapes (A–H, X = rest) as a small overlay at each pose's mouth point; X shows the art's own closed mouth.
+5. **Page:** a 1080×1920 HTML page (`PIPELINE.md` contract). The avatar stands bottom-centre, swaps poses on the beat of the words (a quick squash-pop on each swap) and walks a little between sections. Captions sit above the avatar with the spoken word highlighted. Choose effects from `MOTION-EFFECTS.md` that each explain one line.
+6. **Sound:** a ducked 120 bpm bed and one SFX per on-screen event (`SOUND.md`, `MOTION-EFFECTS.md` → "Sound events").
+7. **Stills first:** render 6–12 stills at key moments and look at them before the full render (overlaps, safe zones, faces cut off).
+8. **Render, mix, check:** `render-film.mjs`, `mix.sh` (MUSIC_DB=-20), `check.sh video.mp4 1` (an animated explainer must never sit still for more than 1 s; first 2 s never still).
+9. **Approve and lock:** the approved avatar joins the cast (`CAST.md` entry with art, mouths, voice) and the style goes into `STYLE-LOCK.md`, so every next video keeps it.
+
+## Swapping the art later
+
+Everything reads the poses by name. A new sheet (a new outfit, a cleaner face) → re-run step 1 and 2, re-render. The script, voice, timings and sound stay.
+
+## Never
+
+- An avatar of someone without their consent, or one that resembles a celebrity, a public figure or another brand's mascot.
+- Use the avatar to give a fake testimonial or pretend to be a customer. Your avatar speaks as you.
+- Paste an API key into chat, a file or a commit.
+
+
+---
+
+---
+name: product-focus-ugc
+description: Make UGC-style (user-generated content) short videos for any product, three ways - a talking cartoon avatar made from your own photo (free, all in code), an AI creator video through a connected image/video API such as Higgsfield (budgeted, key never shown), or you on camera with a shot list Claude edits. It asks questions first, writes 40 hooks, picks the best, and keeps every video a demo, never a fake testimonial. Use when asked for UGC, a creator-style video, an AI influencer or AI actor ad, "a person talking about my product", or a talking-head ad, for any product.
+---
+
+# UGC videos (any product)
+
+Read `references/shared/RULES.md`, `WORKFLOW.md`, `SHORT-FORM-CRAFT.md`, `MOTION-EFFECTS.md` and `SOUND.md` first, and the product's brand brain.
+
+## Ask first (always, before any output)
+
+One message, a suggested answer for each, skipping what the brain already answers:
+
+1. **Which way?** **A · your cartoon avatar** (free, recommended to start), **B · an AI creator** through a connected API (costs credits), or **C · you on camera** (a phone is enough).
+2. **Product, audience and the one action** (comment a keyword, follow, visit a link).
+3. **Platform and length** (9:16, 20–45 s; language of voice and captions).
+4. **Voice:** your own, a TTS voice from `voices.json`, or (route B) the provider's.
+5. **For B:** which provider is connected, and the **maximum spend** for this video. For C: when you can record.
+6. **How much I do alone** (full auto / script gate / every step).
+
+## The rule that never bends: a demo, never a testimonial
+
+The person (cartoon, AI creator or you) **shows and explains** the product. They never claim to be a customer, never invent results, reviews or "I made ₹X with this". An AI person posing as a real customer is a fake review in law in many countries. Disclose AI people where the platform asks (e.g. an "AI-generated" label).
+
+## Hooks
+
+Write **40 hooks** in four groups of ten (a surprising result, a problem in the viewer's words, a "you're doing it wrong", a before → after). Score them against `SHORT-FORM-CRAFT.md` §1 and show the best 5 with your pick. The hook is on screen as text from frame 1, in first person and present tense, and the payoff is visible in the first frame.
+
+## Route A · Your cartoon avatar (free)
+
+Follow `product-focus-avatar`. It's the cheapest way to a consistent "person" who can make a video a day.
+
+## Route B · An AI creator (connected API)
+
+Works with any image + image-to-video provider the tool can call (Higgsfield is one; others work the same way).
+
+1. **Key:** read it from an environment variable the user set (e.g. `HF_KEY`). **Never print it, echo it, log it or write it to a file.** If it's missing, tell the user how to set it in their own terminal.
+2. **Read the provider's docs** (their `llms.txt` or API reference) for current model names, sizes and prices. Don't trust remembered prices.
+3. **Cost first:** list every call (images, clips, seconds, resolution) with the price, and the total. Wait for OK. Draft at the cheapest resolution (e.g. 480p) and upscale only the approved take.
+4. **Creator:** generate 4 creator options from a short description (age range, style, setting). The user picks one; lock that reference image.
+5. **Frames:** for each beat of the script, make an image-to-image frame from the locked reference: same face, new room, outfit or gesture, and "no text, no captions" in every prompt.
+6. **Clips:** image-to-video, 9:16, about 5 s each, one beat per clip. Check face consistency across clips; reject drift.
+7. **Assemble** in the pipeline: clips as video layers on the HTML page, word-timed captions, real-product inserts, SFX and music, `mix.sh`, `check.sh`.
+
+## Route C · You on camera
+
+1. Write a **shot list**: the hook line to camera (first 2 s), 3–5 short takes, and B-roll of the real product.
+2. Recording tips: phone at eye level, window light in front, 2 takes of every line, 2 s of silence before and after.
+3. Edit with `product-focus-founder-edit` (word-boundary cuts, captions, real-product inserts).
+
+## Every route
+
+- **The real product** appears as it works today (captures, not mock screens).
+- **Pace:** something changes at least every 1–2 s; the first 2 s are never still (`check.sh video.mp4 1`).
+- **Safe zones:** nothing important in the top 220 px, the bottom 420 px or the right-hand icon column.
+- **Test like a scientist:** if more than 60% skip in the first 2 s, change only the first 2 s and post again. Never repost the same body unchanged.
+- Log the video, the spend and the hook results in the brain.
+
+
+---
+
 <!-- file: shared/BRAND-BRAIN-TEMPLATE.md -->
 # Brand brain: fill this in once per product (the video skills read it before every video)
 
@@ -879,6 +1038,7 @@ Ask this in the kickoff (`WORKFLOW.md` §1A, question 5), and again whenever som
 | **"No characters"** | Don't add any. Use the product, a narrator, the founders or text. Don't ask again unless they bring it up, or a format needs one (then offer once) |
 | **"Create one for us"** | Ask the four quick questions: kind, job next to the product, personality in three words, audience. Then design an **original** character **in code**: a layered SVG rig with body, head, eyes that blink, brows, and 6–9 mouth shapes for lip-sync, drawn from simple shapes in the product's colours. Show a sheet of **three different directions** (shape, proportion, colour) on the product's light and dark backgrounds. The founder picks one; refine it into front, three-quarter and one action pose. Then run the voice audition and the screen test |
 | **"Not sure"** | Suggest three ideas that fit the product and audience (for example: a sceptical owner and a believing helper; a small mascot built from the logo's shapes; no character, with the founder on camera), each in one line with why. Let them pick, or choose "none" |
+| **"Make me into a cartoon" (own photo)** | Follow `product-focus-avatar`: consent first, Claude writes the 8-pose sheet prompt, the founder makes the sheet in any free image AI (or a connected API), `tools/avatar_cut.py` cuts it, mouths are mapped and lip-synced. The approved avatar gets a cast entry like any character |
 | **"Use an image generator"** | Only if a tool is connected and the founder asks for it. First lock one reference sheet (front, side, back, 4 expressions), then generate every pose from that sheet. Check consistency yourself (face, colours, proportions) before showing anything, and reject drifting images. The approved sheet becomes the cast's art |
 
 **When Claude creates a character:** it's original, never a lookalike of a known mascot or franchise. The design is a proposal until the founder approves it. The approved files are saved in `video-brain/cast/<id>/` (the SVG rig, a PNG of each pose, and the sheet), and are never redrawn after that.
@@ -944,10 +1104,64 @@ When the founder says "add a character", ask these together, in one message, wit
 
 ---
 
+<!-- file: shared/MOTION-EFFECTS.md -->
+# Motion effects for animated explainer reels (any product)
+
+A toolbox of 18 effects that work in the HTML → frames pipeline. **Pick the ones that explain a line; never stack them all.** Each effect should mark a change in meaning (a new idea, an objection, a proof, a step). Use the brand's colours and type, and transform/opacity for movement.
+
+| # | Effect | What it is | Good for |
+|---|---|---|---|
+| 1 | **Kinetic words** | Headline words pop in one by one on the voice (scale 0.5 → 1 with a slight overshoot) | Hooks and section titles |
+| 2 | **Accent highlight** | One phrase in a contrasting italic serif with a marker bar that wipes in behind it | The word that carries the idea |
+| 3 | **Stamp slam** | A big rotated stamp drops from 2.5× to 1× in 0.2 s, with confetti, a ring shockwave and a short camera shake | "free", "approved", "done" |
+| 4 | **Halftone wipe** | A diagonal band of dots sweeps across on a cut | Section changes |
+| 5 | **Glitch bars** | 3–4 frames of coloured horizontal bars that jitter sideways | Hard cuts, a "wait, what?" |
+| 6 | **Snap zoom** | The whole frame zooms ~6% in a few frames and eases back | Accent words, a punchline |
+| 7 | **Camera drift** | A slow push-in plus a gentle float of the whole stage | Always on, under everything |
+| 8 | **Pose swap + walk** | The presenter changes pose on the beat with a small squash-pop, and slides between positions per section | Every few seconds with a presenter |
+| 9 | **Flap cards** | Cards fold down from the top in 3D, one by one | Options, formats, features |
+| 10 | **Sticker slap** | A tilted sticker or chip slaps on with an overshoot | Labels, handles, "new" |
+| 11 | **Phone or window frame** | A real capture inside a device or window frame | Showing the real product |
+| 12 | **Typing terminal** | A command types character by character with a blinking cursor, then results tick in | "One line does it", how it works |
+| 13 | **Checklist ticks** | Rows slide in and a green tick pops on each | Answers to an objection |
+| 14 | **Counter** | A number counts up to its value | Real numbers only |
+| 15 | **Particles** | Soft dots drift upward in the background | Gives life to still moments |
+| 16 | **REC corners + step chips** | Viewfinder corners, a "// 03 — first" label and progress dashes for the sections | Orientation in a 30–45 s reel |
+| 17 | **Before/after split** | The frame splits with a moving divider | Changes, upgrades |
+| 18 | **Orbit** | Small icons circle around the central object | "Works with everything", plenty |
+
+Also useful: an **objection bubble crossed out** (a speech bubble with the doubt, a red strike line that draws across), a **comment box typing the keyword** for the CTA, and a **waveform** that moves only while the voice speaks.
+
+## Sound events
+
+Every visible event gets one short sound: cut → whoosh + a glitch tick; word or chip pop → pop; stamp → thump + impact; typing → soft clicks; tick → ding; number or money → coin. Under it, a 120 bpm bed ducked under the voice (`mix.sh`, MUSIC_DB −20). The sounds are synthesised in `tools/sfx_kit.py`.
+
+## The pace check
+
+- Something changes **at least every 1 s** in an animated explainer (2–3 s is fine for calmer formats). Run `check.sh video.mp4 1`.
+- The **first 2 s are never still,** and the hook's text is fully readable on frame 1.
+- **Safe zones** for 1080×1920: keep text out of the top 220 px, the bottom 420 px and the right-hand 140 px icon column.
+- **Look at stills first:** render 6–12 stills at key moments and check them before a full render.
+
+## One-prompt reel (a template the user can paste)
+
+```
+Make a 9:16, [35–45] s animated explainer reel about [product] for [audience], presented by [my avatar / character / no presenter].
+HOOK: [the payoff in one line], on screen from frame 1.
+STRUCTURE: hook → [2–3 objections, each crossed out and answered with proof] → how it works → CTA "Comment [WORD]" (+ [link] on the last frame).
+LOOK: [the brand's background, accent colour, type]; captions above the presenter with the spoken word highlighted.
+MOTION: choose from MOTION-EFFECTS.md; something changes every second; first 2 s never still; respect the safe zones.
+SOUND: [voice]; a ducked 120 bpm bed; one SFX per on-screen event; −14 LUFS.
+PIPELINE: ask me your questions first, show 6 stills before the full render, then render, mix, check and show me v1.
+```
+
+
+---
+
 <!-- file: shared/PIPELINE.md -->
 # The video pipeline (any product)
 
-Every video is code: an HTML page draws any moment with `window.render(t)`, Playwright screenshots it frame by frame, Python composes the voice spine, music and SFX, and ffmpeg mixes and encodes. It's deterministic, reviewable and needs no editor. The portable tools are in `tools/` next to this file. In the commands below, `tools/` means that folder: use its full path, or copy it into the product's `video/` folder first. They're proven on real reels and investor films.
+Every video is code: an HTML page draws any moment with `window.render(t)`, Playwright screenshots it frame by frame, Python composes the voice spine, music and SFX, and ffmpeg mixes and encodes. It's deterministic, reviewable and needs no editor. The portable tools are in `tools/` next to this file. In the commands below, `tools/` means that folder: use its full path, or copy it into the product's `video/` folder first. They're proven on real reels and investor films. `tools/avatar_cut.py` cuts an avatar pose sheet into transparent poses (`product-focus-avatar`); `MOTION-EFFECTS.md` lists the effects and the 1-second pace check for animated explainers.
 
 **Alternative:** Remotion (React video). Use the installed `remotion-*` skills if the founder asks for Remotion or the product team already uses it. Don't mix both pipelines in one video, and check `remotion-license` before a commercial render.
 
@@ -1156,6 +1370,14 @@ At frame 0 the **picture, the on-screen title and the first spoken words all say
 
 **One power word** turns a flat title into a curiosity gap ("habits that hurt your sleep" → "**hidden** habits…"). Use at most one, and only if it is true: hidden, overlooked, costly, unexpected, actually, finally, mistake, myth, shortcut.
 
+### 1.3b Hook rules that keep paying
+
+- **Payoff in frame one:** the result the video promises is visible before anything else.
+- **First person, present tense:** "I make a video with one line", not "Learn how to…".
+- **Text on screen from frame 1,** fully readable without sound.
+- **Fix the hook, not the body:** if more than 60% skip in the first 2 s, change only the first 2 s and test again.
+- **Never repost the same body** unchanged; change the hook, the first frame or the angle.
+
 ### 1.4 Visual hooks (motion at frame 0)
 
 The first frame must already be moving. Options seen working: walking toward the camera, sliding into frame, a fast zoom out or pull back, turning a laptop or phone to camera, a top-down or side angle, tearing or flipping paper away from the lens, an object held as a microphone, a physical timer, a split screen, doing an unrelated action while talking, talking from a moving car or a plane seat. **Pick one; it must fit the idea.**
@@ -1270,6 +1492,8 @@ The pipeline in `PIPELINE.md` (HTML page → Playwright frames → ffmpeg) is th
 |---|---|---|---|
 | Series, hooks, scripts, cut lists, captions, hook tests, retention diagnosis, the quality gate | `product-focus-strategy` (this pack) | Run it before any format skill; it writes the script sheet the format skill builds from | Skip the founder's OK on the script sheet |
 | Strategy, hooks, scripts, captions, posting plan, quality gate for any short video | `short-form-video-engine` | Its `templates/brand-brain.md` and `video-brief.md`, and its references: hooks, scripts, formats, sound, platforms, quality-gate. Run its quality gate on every reel | Let its generic advice override the founder's rules |
+| Your own cartoon avatar from a photo, lip-synced presenter, animated explainer reel | `product-focus-avatar` (this pack) + `MOTION-EFFECTS.md` | Consent first; pose sheet → `avatar_cut.py` → Rhubarb lip-sync | Make an avatar of someone who hasn't agreed |
+| UGC: cartoon avatar, AI creator via a connected API, or you on camera | `product-focus-ugc` (this pack) | Ask the route, write 40 hooks, budget before any paid call | Fake testimonials; printing an API key |
 | Motion for one element (entrances, pops, a button press, a card landing) | `animate` | Decide purpose, property, curve, duration. Use the brand brain's motion tokens (a good default: 140/220/420 ms, `cubic-bezier(.2,.7,.2,1)`), transform/opacity only | Animate layout properties |
 | Several elements moving together (lists landing one by one, a phone and its caption, the CTA group) | `choreograph` | Stagger, overlap and what stays still | Move everything at once |
 | "Framer Motion / Motion" style springs and gestures ("free motion") | `animate` + `choreograph` + `gestures` | These cover the Motion (Framer Motion) library's way of thinking: springs, interruptible motion, drag. **There is no separate "free motion" or "framer motion" skill installed** | Claim a skill by that name |
@@ -1406,7 +1630,7 @@ Every format skill follows these four stages. The founder answers questions once
 2. **Where it goes.** The platform(s) and shape (9:16, 16:9, 1:1), the length, and the language(s) of voice and captions.
 3. **Look and feel.** Calm and premium, energetic, playful, or serious? Any video they love? (Links are studied for principles only, never copied.)
 4. **Voice.** Founders' own voices, a narrator, characters from the cast, or no voice (text and music)? For a narrator, offer the six starter voices in `voices.json` (ameya, aryan, deepak, mayur, bella, sarah; samples in the repo's `voices/` folder), or another voice they name.
-5. **Characters.** Branch on the answer (full flow: `CAST.md` → "Three ways to get a character"):
+5. **Presenter.** Who is on screen: nobody (product, narrator and text), **your own cartoon avatar made from your photo** (`product-focus-avatar`), a character from the cast, **you on camera**, or **an AI creator** (`product-focus-ugc`, costs credits)? For characters, branch on the answer (full flow: `CAST.md` → "Three ways to get a character"):
    - **"Do you already have characters or a mascot?"** If yes: which ones, and where are the files (images, layered art, a 3D model, a link) or a description? Load or create the cast entry.
    - **If not: "Do you want one?"** Options: *no characters* (product, narrator and text only); *yes, Claude creates an original one*; *not sure, suggest some*.
    - **If Claude creates one:** what kind (person, animal, object or mascot, robot, something abstract), its job next to the product (sceptic, believer, guide, narrator), its personality in three words, and who it's for (kids, shop owners, developers…). Then follow `product-focus-cast`.
@@ -1426,6 +1650,7 @@ Every format skill follows these four stages. The founder answers questions once
 | **Investor video** | Cold email cut (75–90 s) or full film (2–4 min)? The stage and the ask, if it's to be shown at all? Which numbers are confirmed, with their sources? Who presents, and is there raw founder footage? |
 | **Founder video (LinkedIn / X)** | Which story or lesson? Raw footage to use (path), or record new takes (I'll write a shot list)? Is it in a series ("Day N of …")? Who posts it, and when? |
 | **Founder edit** | Where is the raw footage? What's the final piece (reel, LinkedIn episode, insert for another video)? Any lines that must stay in or must go? |
+| **Avatar or UGC video** | Whose face (own photo or with consent), where the pose sheet comes from (free image AI, a connected API, or drawn in code), the outfit, the on-screen handle, and for an AI creator the provider and spend limit |
 | **Character video** | Which characters from the cast? The situation and setting? Is anything new needed (a pose, a voice line, a prop)? |
 
 ## 2 · Build v1

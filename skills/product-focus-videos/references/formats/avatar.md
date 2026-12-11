@@ -1,0 +1,62 @@
+# Your own avatar (photo → cartoon → talking presenter)
+
+Read `references/shared/RULES.md`, `WORKFLOW.md`, `CAST.md`, `MOTION-EFFECTS.md`, `SHORT-FORM-CRAFT.md`, `PIPELINE.md` and `SOUND.md` first, and the product's brand brain if there is one.
+
+## Ask first (always, before any output)
+
+Ask in **one message**, each with a suggested answer. Skip what the brain, the cast or `STYLE-LOCK.md` already answer.
+
+1. **Whose face?** Your own photo, someone who said yes (consent), or an original character with no real face? **Never make an avatar of a person who hasn't agreed, a celebrity or a public figure.**
+2. **Where does the art come from?** (see the routes below) Suggested: **A, a free image AI you already use.**
+3. **Outfit and look.** What should the avatar wear? (Suggest something plain that fits the brand, with a small mark in a brand colour; no logos of other companies.) Hair, glasses, anything that must match.
+4. **On-screen handle or name** for the chip, e.g. `@your_handle`.
+5. **Voice.** Your own recorded voice, a TTS voice from `voices.json`, or another you name.
+6. **The video.** Topic, hook, length (30–45 s), the CTA (comment keyword, link, or both).
+7. **How much I do alone** and the **credit budget** (`WORKFLOW.md` §1A, 7–8).
+
+## Routes to the pose sheet
+
+| Route | When | What Claude does |
+|---|---|---|
+| **A · Any free image AI** (ChatGPT, Gemini, Canva, Copilot…) | Default; costs nothing extra | Writes the exact prompt below. You upload your photo there, paste the prompt and send the sheet back |
+| **B · A connected image API** (e.g. Higgsfield Soul, or any image model your tool can call) | You already have a key and asked for it | States the cost first and waits for OK. Reads the key from an environment variable; **never prints it or writes it to a file**. Generates the sheet, then checks it like route A |
+| **C · Drawn in code** | No photo, or you want an original mascot | Follows `CAST.md` "Create one for us": a layered SVG rig with blinks and 6–9 mouth shapes. No photo needed |
+
+### The pose-sheet prompt (route A or B)
+
+Fill the brackets, then paste it with the photo:
+
+```
+Turn the person in this photo into a bold comic-style cartoon character, keeping their face, hair and any beard or glasses recognisable.
+Make ONE image: a grid of 8 poses, 4 across and 2 down, every cell the same size, on a flat pure magenta background (#FF00FF)
+with no shadows, gradients or floor. Same character, same outfit and same size in every cell, from the waist up, centred.
+Outfit: [a plain black crew-neck t-shirt with a small amber "PF" mark on the chest].
+Mouth CLOSED and relaxed in every pose (it will be animated later).
+Poses, left to right, top row: 1 holding up one finger, 2 pointing to the side, 3 thinking with a hand on the chin, 4 shocked with both hands on the cheeks.
+Bottom row: 5 waving, 6 holding a phone, 7 thumbs up, 8 winking with two finger-guns.
+No text, no captions, no watermark, no border lines between cells.
+```
+
+**Check the sheet before cutting:** 8 cells, same face and outfit in all, mouths closed, flat magenta with no magenta on the character. If one pose drifts, ask for that pose again rather than accepting it.
+
+## Build
+
+1. **Cut the poses:** `python references/shared/tools/avatar_cut.py sheet.png avatar/` → `one.png … wink.png`, `poses.json` and two check sheets (light and dark). Look at both: no magenta fringe, nothing clipped. Grids other than 4×2 take `cols rows names`.
+2. **Find the mouths:** crop a gridded close-up of each pose's face and note the mouth centre in pose pixels. Save it in the cast entry (`video-brain/cast/<id>/mouths.json`).
+3. **Voice:** generate or record the line. Get word timings (Whisper with word timestamps, or the TTS word timings), and align them to the exact script spelling so captions never show a mishearing.
+4. **Lip-sync:** run Rhubarb on a 16 kHz mono WAV with the script as dialog text (`rhubarb -f json -d script.txt voice.wav`). Draw the mouth shapes (A–H, X = rest) as a small overlay at each pose's mouth point; X shows the art's own closed mouth.
+5. **Page:** a 1080×1920 HTML page (`PIPELINE.md` contract). The avatar stands bottom-centre, swaps poses on the beat of the words (a quick squash-pop on each swap) and walks a little between sections. Captions sit above the avatar with the spoken word highlighted. Choose effects from `MOTION-EFFECTS.md` that each explain one line.
+6. **Sound:** a ducked 120 bpm bed and one SFX per on-screen event (`SOUND.md`, `MOTION-EFFECTS.md` → "Sound events").
+7. **Stills first:** render 6–12 stills at key moments and look at them before the full render (overlaps, safe zones, faces cut off).
+8. **Render, mix, check:** `render-film.mjs`, `mix.sh` (MUSIC_DB=-20), `check.sh video.mp4 1` (an animated explainer must never sit still for more than 1 s; first 2 s never still).
+9. **Approve and lock:** the approved avatar joins the cast (`CAST.md` entry with art, mouths, voice) and the style goes into `STYLE-LOCK.md`, so every next video keeps it.
+
+## Swapping the art later
+
+Everything reads the poses by name. A new sheet (a new outfit, a cleaner face) → re-run step 1 and 2, re-render. The script, voice, timings and sound stay.
+
+## Never
+
+- An avatar of someone without their consent, or one that resembles a celebrity, a public figure or another brand's mascot.
+- Use the avatar to give a fake testimonial or pretend to be a customer. Your avatar speaks as you.
+- Paste an API key into chat, a file or a commit.

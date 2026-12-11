@@ -32,6 +32,14 @@ At frame 0 the **picture, the on-screen title and the first spoken words all say
 
 **One power word** turns a flat title into a curiosity gap ("habits that hurt your sleep" → "**hidden** habits…"). Use at most one, and only if it is true: hidden, overlooked, costly, unexpected, actually, finally, mistake, myth, shortcut.
 
+### 1.3b Hook rules that keep paying
+
+- **Payoff in frame one:** the result the video promises is visible before anything else.
+- **First person, present tense:** "I make a video with one line", not "Learn how to…".
+- **Text on screen from frame 1,** fully readable without sound.
+- **Fix the hook, not the body:** if more than 60% skip in the first 2 s, change only the first 2 s and test again.
+- **Never repost the same body** unchanged; change the hook, the first frame or the angle.
+
 ### 1.4 Visual hooks (motion at frame 0)
 
 The first frame must already be moving. Options seen working: walking toward the camera, sliding into frame, a fast zoom out or pull back, turning a laptop or phone to camera, a top-down or side angle, tearing or flipping paper away from the lens, an object held as a microphone, a physical timer, a split screen, doing an unrelated action while talking, talking from a moving car or a plane seat. **Pick one; it must fit the idea.**

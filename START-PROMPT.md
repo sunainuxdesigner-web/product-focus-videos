@@ -83,6 +83,27 @@ Edit the raw footage in [folder] into [a 60 s founders reel / a LinkedIn episode
 Plan a [reel series / content month / launch] for [product] aimed at [who]. Give me 3 series ideas, 3 hooks each, and a full script sheet for the best episode. Nothing rendered yet.
 ```
 
+### 🧑‍🎨 Your own cartoon avatar (from one photo)
+
+```
+/product-focus-avatar
+Turn me into a cartoon presenter for [product]. Ask me your questions first. Write the 8-pose sheet prompt (outfit: [a plain t-shirt in our colour]); I'll make the sheet in [ChatGPT / Gemini / Canva] and send it. Then cut it, lip-sync my lines in the [voice] voice, and make a 35–45 s animated explainer reel: hook on frame 1, 2–3 doubts crossed out and answered, "Comment [WORD]" at the end. Show me 6 stills before the full render.
+```
+
+### 🤳 UGC video (creator style)
+
+```
+/product-focus-ugc
+Make a UGC-style video for [product] for [audience]. Ask me your questions first: which way (my cartoon avatar, an AI creator through my [provider] key, or me on camera), the hook, the voice and the budget. Write 40 hooks and pick the best 5. Keep it a demo, never a testimonial.
+```
+
+### ⚡ One prompt for a fast animated reel
+
+```
+/product-focus-reel
+Make a 9:16, 40 s animated explainer reel about [product] for [audience], presented by [my avatar / a character / no presenter]. Hook: [the payoff in one line], on screen from frame 1. Then 2–3 doubts crossed out and answered with proof, how it works, and "Comment [WORD]" (+ [link] on the last frame). Effects from MOTION-EFFECTS.md, something changes every second, a ducked 120 bpm bed with one sound per event, −14 LUFS. Ask me your questions first, and show me 6 stills before the full render.
+```
+
 ---
 
 ## 3 · Characters and mascots
@@ -160,10 +181,13 @@ You're my video producer for [product]. Read every attached file fully: PRODUCT-
 | LinkedIn / X founder video | `/product-focus-linkedin-x` | "Use product-focus-linkedin-x …" |
 | Edit raw founder footage | `/product-focus-founder-edit` | "Use product-focus-founder-edit …" |
 | Add or change a character | `/product-focus-cast` | "Use product-focus-cast …" |
+| My cartoon avatar from a photo | `/product-focus-avatar` | "Use product-focus-avatar …" |
+| A UGC / creator-style video | `/product-focus-ugc` | "Use product-focus-ugc …" |
 
 **Always true:**
 
 - only your real product on screen;
 - no "demo / example" labels;
 - nothing is posted or committed unless you ask;
-- credits are spent only within your budget.
+- credits are spent only within your budget;
+- **it always asks you a few questions before making anything,** in Claude, Codex or any other tool, and makes what your answers say.
