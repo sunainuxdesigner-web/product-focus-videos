@@ -117,7 +117,8 @@ need ffmpeg  "brew install ffmpeg  |  sudo apt install ffmpeg"
 need node    "https://nodejs.org (v18+)"
 need python3 "https://www.python.org"
 if command -v ffmpeg >/dev/null; then FILTERS="$(ffmpeg -hide_banner -filters 2>/dev/null || true)"; case "$FILTERS" in *loudnorm*) ;; *) warn "your ffmpeg has no loudnorm filter; install a full build" ;; esac; fi
-if command -v python3 >/dev/null && ! python3 -c "import numpy, soundfile" 2>/dev/null; then warn "Python packages for music and checks: pip install numpy scipy soundfile"; fi
+if command -v python3 >/dev/null && ! python3 -c "import numpy, scipy, soundfile" 2>/dev/null; then warn "Python packages for music, checks and the avatar tools: pip install numpy scipy soundfile"; fi
+command -v rhubarb >/dev/null || warn "Rhubarb Lip Sync (only for talking avatars): https://github.com/DanielSWolf/rhubarb-lip-sync/releases (put rhubarb on your PATH)"
 if command -v node >/dev/null && ! (cd "$HOME" && node -e "require.resolve('playwright')" 2>/dev/null) && ! command -v playwright >/dev/null; then warn "Playwright (renders the frames): npm i -g playwright && npx playwright install chromium"; fi
 
 say ""

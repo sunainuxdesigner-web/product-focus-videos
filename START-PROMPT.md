@@ -15,6 +15,21 @@ You've installed the skills (`./install.sh` or the one-line curl). Open **Claude
 
 ---
 
+## 0 · Not installed yet? Let Claude install it
+
+Open Claude Code (or Codex) in your product's folder and paste:
+
+```
+Install the Product Focus Videos skills from https://github.com/sunainuxdesigner-web/product-focus-videos
+Run its one-line installer: curl -fsSL https://raw.githubusercontent.com/sunainuxdesigner-web/product-focus-videos/main/install.sh | bash -s -- --yes --start none
+Then tell me what it installed and which video tools are missing (and how to get them).
+After that, use the product-focus-videos skill: read it, look at the product in this folder, and ask me your first questions before making anything.
+```
+
+If the `/product-focus-…` commands don't appear, restart Claude Code (`/exit`, then `claude`).
+
+---
+
 ## 1 · The first prompt (use this once per product)
 
 ```
@@ -87,8 +102,10 @@ Plan a [reel series / content month / launch] for [product] aimed at [who]. Give
 
 ```
 /product-focus-avatar
-Turn me into a cartoon presenter for [product]. Ask me your questions first. Write the 8-pose sheet prompt (outfit: [a plain t-shirt in our colour]); I'll make the sheet in [ChatGPT / Gemini / Canva] and send it. Then cut it, lip-sync my lines in the [voice] voice, and make a 35–45 s animated explainer reel: hook on frame 1, 2–3 doubts crossed out and answered, "Comment [WORD]" at the end. Show me 6 stills before the full render.
+Turn me into a talking cartoon presenter for [product]. Ask me your questions first. Give me the prompts one at a time: the 8-pose sheet (outfit: [a plain t-shirt in our colour]), then the mouth reference, then one talking strip per pose; I'll make them in [ChatGPT / Gemini / Canva] and save them. Then make every pose talk, lip-sync my lines in the [voice] voice, add blinks, and make a 40–50 s animated explainer reel: the payoff on frame 1, open loops, "Comment [WORD]" at the end. Show me 6 stills before the full render.
 ```
+
+Every prompt for the image AI, step by step with examples: [AVATAR-AND-LIP-SYNC.md](AVATAR-AND-LIP-SYNC.md).
 
 ### 🤳 UGC video (creator style)
 

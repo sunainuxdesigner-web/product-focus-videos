@@ -12,6 +12,36 @@
 
 ---
 
+## Quick start (2 minutes)
+
+**1 · Install it, with one command.** Open a terminal inside your product's folder (the code of the app the videos are about) and paste:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/sunainuxdesigner-web/product-focus-videos/main/install.sh | bash
+```
+
+**…or let Claude install it.** Open Claude Code in your product's folder and paste this as your first message:
+
+```
+Install the Product Focus Videos skills from https://github.com/sunainuxdesigner-web/product-focus-videos
+Run its one-line installer: curl -fsSL https://raw.githubusercontent.com/sunainuxdesigner-web/product-focus-videos/main/install.sh | bash -s -- --yes --start none
+Then tell me what it installed and which video tools are missing (and how to get them).
+After that, use the product-focus-videos skill: read it, look at the product in this folder, and ask me your first questions before making anything.
+```
+
+If the `/product-focus-…` commands don't show up straight away, restart Claude Code (`/exit`, then `claude`) so it loads the new skills. **Codex:** paste the same message. **A chat-only AI** (claude.ai, ChatGPT, Gemini): upload [`PRODUCT-FOCUS-VIDEOS-ALL-IN-ONE.md`](PRODUCT-FOCUS-VIDEOS-ALL-IN-ONE.md) and paste the first prompt from [START-PROMPT.md](START-PROMPT.md).
+
+**2 · Ask for a video.** For example:
+
+```
+/product-focus-videos
+Make a 30-second Instagram reel about [product] for [who it's for]. Ask me your questions first.
+```
+
+It asks a few questions, shows you the script, makes the video, checks it, and saves the style you approve. More prompts: [section 5](#5--start-the-first-prompt) and [section 7](#7--prompts-for-every-kind-of-video). **Want your own talking cartoon?** [AVATAR-AND-LIP-SYNC.md](AVATAR-AND-LIP-SYNC.md).
+
+---
+
 ## Contents
 
 1. [What is this? (the simple version)](#1--what-is-this-the-simple-version)
@@ -102,6 +132,15 @@ git clone https://github.com/sunainuxdesigner-web/product-focus-videos.git && cd
 | `--yes` | Don't ask anything |
 | `--uninstall` | Remove the skills |
 
+**Or let Claude do it:** open Claude Code in your product's folder and paste:
+
+```
+Install the Product Focus Videos skills from https://github.com/sunainuxdesigner-web/product-focus-videos
+Run its one-line installer: curl -fsSL https://raw.githubusercontent.com/sunainuxdesigner-web/product-focus-videos/main/install.sh | bash -s -- --yes --start none
+Then tell me what it installed and which video tools are missing (and how to get them).
+After that, use the product-focus-videos skill: read it, look at the product in this folder, and ask me your first questions before making anything.
+```
+
 Pass options through curl like this: `curl -fsSL …/install.sh | bash -s -- --codex --start codex`.
 
 **Updating:** run the same command again. **Removing:** add `--uninstall`.
@@ -139,7 +178,7 @@ Ten folders, one per skill. Each has a `SKILL.md` (the instructions) and a `refe
 | `shared/voices.json` | The six starter voices (section 9) |
 | `shared/SKILL-MAP.md` | Other skills that can help, if you have them installed |
 | `shared/BRAND-BRAIN-TEMPLATE.md` | The form Claude fills in about your product |
-| `shared/tools/` | `render-film.mjs` (draws frames), `mix.sh` (mixes and encodes), `check.sh` (checks the video), `synth_kit.py` (music), `sfx_kit.py` (sound effects), `distractatron.py` (finds boring still moments), `avatar_cut.py` (cuts a pose sheet into transparent poses), `mouth_fit.py` (fits your real drawn mouths onto every pose) |
+| `shared/tools/` | `render-film.mjs` (draws frames), `mix.sh` (mixes and encodes), `check.sh` (checks the video), `synth_kit.py` (music), `sfx_kit.py` (sound effects), `distractatron.py` (finds boring still moments), `avatar_cut.py` (pose sheet or strip → transparent poses), `pose_canvas.py` (a pose on magenta, to upload), `talk_pose.py` (a talking strip → base pose, mouth patches, eyes, check image), `talk_strip.py` (the patch maker), `mouth_track.py` (Rhubarb + loudness → 30 fps mouth track), `avatar_data.py` (poses + track → `data.js`), `talking-avatar.js` (drop-in talking avatar for a page), `mouth_fit.py` (older fallback) |
 | `templates/` | `script-sheet.md`, `series-plan.md`, `episode-brief.md`, `video-brief.md`, `style-lock.md` |
 
 **What Claude creates in your product's folder** (nothing is created outside it):
@@ -349,15 +388,17 @@ Characters are optional. Claude asks about them in the kickoff, and again the fi
 
 ### Your own cartoon avatar (from one photo)
 
+**Full step-by-step guide, with every prompt and example images: [AVATAR-AND-LIP-SYNC.md](AVATAR-AND-LIP-SYNC.md).** In short:
+
 1. **Claude asks first:** whose face (yours, or someone who said yes), where the art comes from, the outfit, your on-screen handle, the voice and the video.
 2. **You make the pose sheet** where it's free for you: Claude writes the exact prompt, you upload your photo to ChatGPT, Gemini or Canva and paste it. You get 8 poses on a magenta background (one finger up, pointing, thinking, shocked, waving, phone, thumbs up, wink). Already have an image API connected (for example Higgsfield)? Claude can do it there, after telling you the cost. No photo? Claude draws an original character in code.
-3. **One more image for real lip-sync:** Claude gives you a second prompt that redraws one pose 4 times with only the mouth changing (closed, "eh", "ah", "oo").
-4. **Claude does the rest:** cuts the poses (`avatar_cut.py`), fits your drawn mouths onto every pose (`mouth_fit.py`), lip-syncs every word, builds the reel with motion effects and sound, checks the pace, and shows you stills before the full render.
-5. **New outfit later?** Send a new sheet; the same reel re-renders with it.
+3. **A talking strip for every pose:** first one "mouth reference" (one pose drawn 3 times: closed, open, "oh"), then one message per pose with that pose and the reference attached. Only the mouth changes, so every pose can talk with mouths drawn on that exact pose.
+4. **Claude does the rest:** cuts the poses (`avatar_cut.py`), turns each strip into a talking pose with blinks (`talk_pose.py`), builds the lip-sync track from the voice (Rhubarb + `mouth_track.py`), puts the avatar in the reel (`talking-avatar.js`) with a pose per beat, motion effects and sound, checks the pace, and shows you stills before the full render.
+5. **New outfit later?** Send a new sheet and new strips; the same reel re-renders with them.
 
 ```
 /product-focus-avatar
-Turn me into a cartoon presenter for [product]. Ask me your questions first. Write the 8-pose sheet prompt (outfit: [a plain t-shirt in our colour]); I'll make the sheet in [ChatGPT / Gemini / Canva] and send it. Then cut it, lip-sync my lines in the [voice] voice, and make a 35–45 s animated explainer reel: hook on frame 1, 2–3 doubts crossed out and answered, "Comment [WORD]" at the end. Show me 6 stills before the full render.
+Turn me into a talking cartoon presenter for [product]. Ask me your questions first. Give me the prompts one at a time: the 8-pose sheet (outfit: [a plain t-shirt in our colour]), then the mouth reference, then one talking strip per pose; I'll make them in [ChatGPT / Gemini / Canva] and save them. Then make every pose talk, lip-sync my lines in the [voice] voice, add blinks, and make a 40–50 s animated explainer reel: the payoff on frame 1, open loops, "Comment [WORD]" at the end. Show me 6 stills before the full render.
 ```
 
 ### UGC videos
@@ -474,11 +515,13 @@ product-focus-videos/
 ├── install.sh                         the one-command installer
 ├── AGENTS.md                          notes for AI tools working on this repo
 ├── PRODUCT-FOCUS-VIDEOS-ALL-IN-ONE.md everything in one file, for chat-only AIs
+├── AVATAR-AND-LIP-SYNC.md             the talking-avatar guide: every prompt, every step, fixes
 ├── skills/                            the 10 skills (this is what gets installed)
 ├── voices/                            the six voice samples + README
 ├── media/
 │   ├── video/                         the 25 s video at the top, its preview GIF, narration and source
 │   ├── intro-reel/                    the 47 s avatar reel, its GIF, narration, captions, the poses, the talking mouths and the source
+│   ├── avatar-guide/                  the guide's example images: pose sheet, mouth reference, all 8 talking strips, a mouth check
 │   └── steps/                         still frames used in this README
 └── LICENSE                            MIT
 ```

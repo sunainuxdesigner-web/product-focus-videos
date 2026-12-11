@@ -22,6 +22,21 @@ You've installed the skills (`./install.sh` or the one-line curl). Open **Claude
 
 ---
 
+## 0 · Not installed yet? Let Claude install it
+
+Open Claude Code (or Codex) in your product's folder and paste:
+
+```
+Install the Product Focus Videos skills from https://github.com/sunainuxdesigner-web/product-focus-videos
+Run its one-line installer: curl -fsSL https://raw.githubusercontent.com/sunainuxdesigner-web/product-focus-videos/main/install.sh | bash -s -- --yes --start none
+Then tell me what it installed and which video tools are missing (and how to get them).
+After that, use the product-focus-videos skill: read it, look at the product in this folder, and ask me your first questions before making anything.
+```
+
+If the `/product-focus-…` commands don't appear, restart Claude Code (`/exit`, then `claude`).
+
+---
+
 ## 1 · The first prompt (use this once per product)
 
 ```
@@ -94,8 +109,10 @@ Plan a [reel series / content month / launch] for [product] aimed at [who]. Give
 
 ```
 /product-focus-avatar
-Turn me into a cartoon presenter for [product]. Ask me your questions first. Write the 8-pose sheet prompt (outfit: [a plain t-shirt in our colour]); I'll make the sheet in [ChatGPT / Gemini / Canva] and send it. Then cut it, lip-sync my lines in the [voice] voice, and make a 35–45 s animated explainer reel: hook on frame 1, 2–3 doubts crossed out and answered, "Comment [WORD]" at the end. Show me 6 stills before the full render.
+Turn me into a talking cartoon presenter for [product]. Ask me your questions first. Give me the prompts one at a time: the 8-pose sheet (outfit: [a plain t-shirt in our colour]), then the mouth reference, then one talking strip per pose; I'll make them in [ChatGPT / Gemini / Canva] and save them. Then make every pose talk, lip-sync my lines in the [voice] voice, add blinks, and make a 40–50 s animated explainer reel: the payoff on frame 1, open loops, "Comment [WORD]" at the end. Show me 6 stills before the full render.
 ```
+
+Every prompt for the image AI, step by step with examples: [AVATAR-AND-LIP-SYNC.md](AVATAR-AND-LIP-SYNC.md).
 
 ### 🤳 UGC video (creator style)
 
@@ -257,7 +274,7 @@ If it's unclear, ask **which platform and who will watch it**.
 - **Checks:** `references/shared/tools/check.sh`, a transcript, banned words, the real-product list.
 - **Never post or commit** unless asked; ask before downloads or spending credits; keep private data private; log every video in the brain.
 
-**Templates** (`references/templates/`): `script-sheet.md`, `series-plan.md`, `episode-brief.md`, `video-brief.md`, `style-lock.md`. **Tools** (`references/shared/tools/`): `render-film.mjs`, `mix.sh`, `check.sh`, `synth_kit.py`, `sfx_kit.py`, `distractatron.py`, `avatar_cut.py` (pose sheet → transparent poses), `mouth_fit.py` (real drawn mouths fitted onto every pose for lip-sync).
+**Templates** (`references/templates/`): `script-sheet.md`, `series-plan.md`, `episode-brief.md`, `video-brief.md`, `style-lock.md`. **Tools** (`references/shared/tools/`): `render-film.mjs`, `mix.sh`, `check.sh`, `synth_kit.py`, `sfx_kit.py`, `distractatron.py`, `avatar_cut.py` (pose sheet or strip → transparent poses), `pose_canvas.py` (a pose on magenta, to upload), `talk_pose.py` (a talking strip → base pose, mouth patches, eyes, check image), `talk_strip.py` (the patch maker), `mouth_track.py` (Rhubarb + loudness → 30 fps mouth track), `avatar_data.py` (poses + track → `data.js`), `talking-avatar.js` (drop-in talking avatar for a page), `mouth_fit.py` (older fallback: one mouth strip fitted onto many poses).
 
 
 ---
@@ -864,11 +881,14 @@ Adjust "his" and the beard line to the person. If hands, hair or face moved in a
 
 ## Build
 
+The order of what the person makes and what Claude does (the full walk-through for people is `AVATAR-AND-LIP-SYNC.md` in the repo):
+
 1. **Cut the poses:** `python references/shared/tools/avatar_cut.py sheet.png avatar/` → `one.png … wink.png`, `poses.json` and two check sheets (light and dark). Look at both: no magenta fringe, nothing clipped. Grids other than 4×2 take `cols rows names`.
-2. **Make the talking mouths:** cut each talking strip (`avatar_cut.py strip.png cut/ 3 1 closed,open,oh`), look at a gridded close-up of the closed cell once, and note a mouth box: generous, nose to chin and cheek to cheek, so its soft edge falls in matching skin or beard. Then run `python references/shared/tools/talk_strip.py cut/ talk/ <cx> <cy> <w> <h>`: it keeps the closed cell as the base pose, aligns each other copy to it on the face around the mouth, and writes only a small feathered mouth patch per shape (add `match=1` as an 8th argument to colour-match it on smooth skin; leave it off on a dark beard, where it greys the patch) (`open.png`, `oh.png`, `talk.json`). Swapping just the mouth stops hair and outline jitter between the redraws. **Look at a close-up of base + each patch** before rendering: the edge must be invisible. Save it in the cast entry (`video-brain/cast/<id>/`).
+2. **Prepare the uploads and the mouth reference:** `python references/shared/tools/pose_canvas.py avatar/<pose>.png talk-src/<pose>.png` for every pose (each pose on a 700×700 magenta square). Give the person the single-pose talking-strip prompt for their most front-facing pose; its result is the **mouth reference** (and that pose's strip). Then give the per-pose prompt and the table above, one message per pose, with the pose and the reference attached. Ask them to save the strips as `talk-<pose>.png`. Check every strip yourself before using it: only the mouth may change.
+3. **Make each pose talk:** `python references/shared/tools/talk_pose.py talk-<pose>.png talk/<pose>`. It cuts the strip (3×1), finds the mouth from where the copies differ, keeps the closed copy as the base and writes feathered `open.png` / `oh.png` patches with a generous box (nose to chin, cheek to cheek) and no colour shift (colour-match greys beards; `talk_strip.py … match=1` only for smooth skin), finds the eyes and the lid skin colour for blinks (a shut, winking eye gets none), and writes `talk.json` + `check.png`. **Look at every `check.png`:** the edge must be invisible. If the face moved, ask for that strip again. For a hand-picked box use `talk_strip.py cut/ talk/<pose> <cx> <cy> <w> <h>`. Save the talking poses in the cast entry.
 3. **Voice:** generate or record the line. Get word timings (Whisper with word timestamps, or the TTS word timings), and align them to the exact script spelling so captions never show a mishearing.
-4. **Lip-sync (simple, like a cartoon):** the goal is believable flapping, not every phoneme. Run Rhubarb on a 16 kHz mono WAV with the script as dialog text (`rhubarb -f json -d script.txt voice.wav`; add `-r phonetic` for Hindi and other non-English lines). Build a 30 fps track: E, F → round; C, D, H → open; B → open only while the voice is loud, else closed; A, G, X → closed. No state may last a single frame. Show the base pose, and on top only the patch for the current state (opacity 0/1, no fades). Add a blink every 3–4 s (a soft lid in the skin tone and a dark lash curve for 3 frames) and a 1–2 px dip on open syllables. Gesture poses without a strip keep their mouth closed and sit on word ends and pauses. Crop the mouth from 1 s of rendered frames and look at it before the full render. About 5 mouth changes a second is right.
-5. **Page:** a 1080×1920 HTML page (`PIPELINE.md` contract). The avatar stands bottom-centre, swaps poses on the beat of the words (a quick squash-pop on each swap) and walks a little between sections. Captions are optional: the lip-sync and the voice carry the words, so the screen can show only short headline words; ship an `.srt` for accessibility either way. Choose effects from `MOTION-EFFECTS.md` that each explain one line.
+4. **Lip-sync (simple, like a cartoon):** the goal is believable flapping, not every phoneme. `ffmpeg -i voice.mp3 -ac 1 -ar 16000 voice16.wav`, then Rhubarb with the script as dialog text (`rhubarb -q -f json -d script.txt voice16.wav > mouth.json`; add `-r phonetic` for Hindi and other non-English lines), then `python references/shared/tools/mouth_track.py mouth.json voice16.wav track.txt <seconds>`: one letter per frame at 30 fps (E, F → `u` round; C, D, H → `o` open; B → open only while the voice is loud; A, G, X → `c` closed; no 1-frame states; about 5 changes a second). Crop the mouth from 1 s of rendered frames and look at it before the full render.
+5. **Page:** a 1080×1920 HTML page (`PIPELINE.md` contract). `python references/shared/tools/avatar_data.py talk/ track.txt data.js`, then load `data.js` and `references/shared/tools/talking-avatar.js` and call `TalkingAvatar({ el, dir: 'talk', poses: POSEMETA, track: TRACK, width: 444, timeline })` and `render(t)` every frame. It shows the base pose and only the patch for the current state (opacity 0/1), blinks every 3.4 s, and slides every pose switch to the nearest closed-mouth frame. **Every pose talks:** a new pose on each beat of the script (it should fit the words: wave on "I didn't", shocked on "wild", thumbs up on "free"), held 1 s or more. Bottom-centre, the bust cut by the frame edge, a squash-pop on each switch, a 1–2 px dip on open syllables, a little walk between sections. Captions are optional: the lip-sync and the voice carry the words, so the screen shows short headline words; ship an `.srt` either way. Choose effects from `MOTION-EFFECTS.md` that each explain one line. A worked example is the intro reel's source in the repo (`media/intro-reel/source/`).
 6. **Sound:** a ducked 120 bpm bed and one SFX per on-screen event (`SOUND.md`, `MOTION-EFFECTS.md` → "Sound events").
 7. **Stills first:** render 6–12 stills at key moments and look at them before the full render (overlaps, safe zones, faces cut off).
 8. **Render, mix, check:** `render-film.mjs`, `mix.sh` (MUSIC_DB=-20), `check.sh video.mp4 1` (an animated explainer must never sit still for more than 1 s; first 2 s never still).
@@ -876,7 +896,7 @@ Adjust "his" and the beard line to the person. If hands, hair or face moved in a
 
 ## Swapping the art later
 
-Everything reads the poses by name. A new sheet (a new outfit, a cleaner face) → re-run step 1 and 2, re-render. The script, voice, timings and sound stay.
+Everything reads the poses by name. A new sheet (a new outfit, a cleaner face) → re-run steps 1–3 (new strips too), then `avatar_data.py`, re-render. The script, voice, timings and sound stay.
 
 ## Never
 
@@ -1075,7 +1095,7 @@ Ask this in the kickoff (`WORKFLOW.md` §1A, question 5), and again whenever som
 | **"No characters"** | Don't add any. Use the product, a narrator, the founders or text. Don't ask again unless they bring it up, or a format needs one (then offer once) |
 | **"Create one for us"** | Ask the four quick questions: kind, job next to the product, personality in three words, audience. Then design an **original** character **in code**: a layered SVG rig with body, head, eyes that blink, brows, and 6–9 mouth shapes for lip-sync, drawn from simple shapes in the product's colours. Show a sheet of **three different directions** (shape, proportion, colour) on the product's light and dark backgrounds. The founder picks one; refine it into front, three-quarter and one action pose. Then run the voice audition and the screen test |
 | **"Not sure"** | Suggest three ideas that fit the product and audience (for example: a sceptical owner and a believing helper; a small mascot built from the logo's shapes; no character, with the founder on camera), each in one line with why. Let them pick, or choose "none" |
-| **"Make me into a cartoon" (own photo)** | Follow `product-focus-avatar`: consent first, Claude writes the 8-pose sheet prompt, the founder makes the sheet in any free image AI (or a connected API), `tools/avatar_cut.py` cuts it, mouths are mapped and lip-synced. The approved avatar gets a cast entry like any character |
+| **"Make me into a cartoon" (own photo)** | Follow `product-focus-avatar`: consent first, Claude writes the 8-pose sheet prompt, the founder makes the sheet in any free image AI (or a connected API), `tools/avatar_cut.py` cuts it, then one talking strip per pose (closed / open / oh, from the image AI) goes through `tools/talk_pose.py` so every pose talks with its own drawn mouths. The approved avatar gets a cast entry like any character |
 | **"Use an image generator"** | Only if a tool is connected and the founder asks for it. First lock one reference sheet (front, side, back, 4 expressions), then generate every pose from that sheet. Check consistency yourself (face, colours, proportions) before showing anything, and reject drifting images. The approved sheet becomes the cast's art |
 
 **When Claude creates a character:** it's original, never a lookalike of a known mascot or franchise. The design is a proposal until the founder approves it. The approved files are saved in `video-brain/cast/<id>/` (the SVG rig, a PNG of each pose, and the sheet), and are never redrawn after that.
@@ -1198,7 +1218,7 @@ PIPELINE: ask me your questions first, show 6 stills before the full render, the
 <!-- file: shared/PIPELINE.md -->
 # The video pipeline (any product)
 
-Every video is code: an HTML page draws any moment with `window.render(t)`, Playwright screenshots it frame by frame, Python composes the voice spine, music and SFX, and ffmpeg mixes and encodes. It's deterministic, reviewable and needs no editor. The portable tools are in `tools/` next to this file. In the commands below, `tools/` means that folder: use its full path, or copy it into the product's `video/` folder first. They're proven on real reels and investor films. `tools/avatar_cut.py` cuts an avatar pose sheet into transparent poses , `tools/talk_strip.py` turns a per-pose talking strip into the base pose plus in-place mouth patches (the lip-sync method), and `tools/mouth_fit.py` fits one mouth strip onto many poses as a fallback (`product-focus-avatar`); `MOTION-EFFECTS.md` lists the effects and the 1-second pace check for animated explainers.
+Every video is code: an HTML page draws any moment with `window.render(t)`, Playwright screenshots it frame by frame, Python composes the voice spine, music and SFX, and ffmpeg mixes and encodes. It's deterministic, reviewable and needs no editor. The portable tools are in `tools/` next to this file. In the commands below, `tools/` means that folder: use its full path, or copy it into the product's `video/` folder first. They're proven on real reels and investor films. The talking-avatar tools (`product-focus-avatar`): `tools/avatar_cut.py` cuts a pose sheet into transparent poses, `tools/pose_canvas.py` puts a pose on magenta for the image AI, `tools/talk_pose.py` turns a per-pose talking strip into the base pose plus in-place mouth patches and blink eyes (the lip-sync method, wrapping `talk_strip.py`), `tools/mouth_track.py` turns Rhubarb + loudness into a 30 fps mouth track, `tools/avatar_data.py` writes the page's `data.js`, and `tools/talking-avatar.js` is the drop-in avatar (`mouth_fit.py` is an older fallback); `MOTION-EFFECTS.md` lists the effects and the 1-second pace check for animated explainers.
 
 **Alternative:** Remotion (React video). Use the installed `remotion-*` skills if the founder asks for Remotion or the product team already uses it. Don't mix both pipelines in one video, and check `remotion-license` before a commercial render.
 
@@ -1529,7 +1549,7 @@ The pipeline in `PIPELINE.md` (HTML page → Playwright frames → ffmpeg) is th
 |---|---|---|---|
 | Series, hooks, scripts, cut lists, captions, hook tests, retention diagnosis, the quality gate | `product-focus-strategy` (this pack) | Run it before any format skill; it writes the script sheet the format skill builds from | Skip the founder's OK on the script sheet |
 | Strategy, hooks, scripts, captions, posting plan, quality gate for any short video | `short-form-video-engine` | Its `templates/brand-brain.md` and `video-brief.md`, and its references: hooks, scripts, formats, sound, platforms, quality-gate. Run its quality gate on every reel | Let its generic advice override the founder's rules |
-| Your own cartoon avatar from a photo, lip-synced presenter, animated explainer reel | `product-focus-avatar` (this pack) + `MOTION-EFFECTS.md` | Consent first; pose sheet → `avatar_cut.py` → Rhubarb lip-sync | Make an avatar of someone who hasn't agreed |
+| Your own cartoon avatar from a photo, lip-synced presenter, animated explainer reel | `product-focus-avatar` (this pack) + `MOTION-EFFECTS.md` | Consent first; pose sheet → `avatar_cut.py` → a talking strip per pose → `talk_pose.py` → Rhubarb + `mouth_track.py` → `talking-avatar.js` | Make an avatar of someone who hasn't agreed |
 | UGC: cartoon avatar, AI creator via a connected API, or you on camera | `product-focus-ugc` (this pack) | Ask the route, write 40 hooks, budget before any paid call | Fake testimonials; printing an API key |
 | Motion for one element (entrances, pops, a button press, a card landing) | `animate` | Decide purpose, property, curve, duration. Use the brand brain's motion tokens (a good default: 140/220/420 ms, `cubic-bezier(.2,.7,.2,1)`), transform/opacity only | Animate layout properties |
 | Several elements moving together (lists landing one by one, a phone and its caption, the CTA group) | `choreograph` | Stagger, overlap and what stays still | Move everything at once |
