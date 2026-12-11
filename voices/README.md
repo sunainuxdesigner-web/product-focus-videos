@@ -34,7 +34,7 @@ Pitch is the measured median of each sample: lower is deeper. A deep male reel v
 
 **Good to know:**
 
-- The samples were made with ElevenLabs (`eleven_v4`). To make new lines in these voices, you need your own ElevenLabs account: the free plan works, and Claude can use it through the ElevenLabs connector or an `ELEVENLABS_API_KEY`.
+- The samples were made with [ElevenLabs](https://elevenlabs.io) (`eleven_v4`): voices by ElevenLabs. They follow ElevenLabs' terms, not this repo's MIT licence. To make new lines in these voices, you need your own ElevenLabs account: the free plan works, and Claude can use it through the ElevenLabs connector or an `ELEVENLABS_API_KEY`.
 - `sarah`, `bella`, `brian`, `adam`, `liam`, `chris` and `eric` are ElevenLabs default voices, so every account has them. The others are from the ElevenLabs Voice Library. If your account doesn't show one, search its name in the Voice Library and add it, or ask Claude to use the closest voice you have.
 - You don't have to use these. Name any voice you like, use your own recorded voice, or pick a free local voice (Kokoro) and spend no credits.
 - **Posting rules:** ElevenLabs' free plan is for non-commercial use and asks for attribution. Use a paid plan before you post a video voiced with any of these for a business.
