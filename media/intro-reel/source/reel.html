@@ -64,7 +64,9 @@
   <!-- 1 · hook -->
   <div class="scene" id="s1">
     <div class="chip" id="k1" style="left:50%;top:345px;transform:translateX(-50%)"><span style="color:#E07B00">✳</span> a Claude skill</div>
-    <div class="head" id="h1" style="top:430px"><span class="w">0</span> <span class="w">frames</span><br><span class="w serif hl" id="acc1">edited by me</span></div>
+    <div class="head" id="h1" style="top:430px"><span class="w">Claude</span> <span class="w">made</span><br><span class="w">this</span> <span class="w serif hl" id="acc1">entire video</span></div>
+    <div class="stamp" id="z1" style="left:170px;top:700px;font-size:76px;padding:12px 30px;z-index:20">0 FRAMES EDITED</div>
+    <div class="chip" id="how1" style="left:50%;top:1220px;transform:translateX(-50%);background:#141414;color:#fff;font-size:36px">stay, here’s how <span id="arr1">👇</span></div>
     <div id="fan"></div>
     <div class="term" id="t1" style="left:150px;top:960px;width:780px;height:200px">
       <div class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div>
@@ -72,34 +74,31 @@
     </div>
   </div>
 
-  <!-- 2 · no editor, free -->
+  <!-- 2 · one free skill, three things -->
   <div class="scene" id="s2">
-    <div class="head" id="h2" style="top:400px"><span class="w">no</span> <span class="w">editor.</span><br><span class="w">no</span> <span class="w serif hl" id="acc2">timeline.</span></div>
-    <div class="card" id="tl" style="left:110px;top:690px;width:860px;height:330px;overflow:hidden">
-      <div class="mono abs" style="left:30px;top:22px;font-size:24px;color:#8c8172">timeline · 14 tracks · 312 cuts</div>
-      <div id="tracks"></div>
-    </div>
-    <div class="cross" id="x2a" style="left:120px;top:850px;width:860px;transform:rotate(-18deg) scaleX(0)"></div>
-    <div class="cross" id="x2b" style="left:120px;top:850px;width:860px;transform:rotate(18deg) scaleX(0)"></div>
+    <div class="head" id="h2" style="top:400px"><span class="w">one</span> <span class="w serif hl" id="acc2">free</span><br><span class="w">Claude</span> <span class="w">skill.</span></div>
     <div class="stamp" id="free" style="left:300px;top:760px">FREE</div>
     <div id="conf"></div>
     <div id="ring" class="abs" style="border:10px solid #FFB547;border-radius:50%;width:100px;height:100px;opacity:0"></div>
+    <div id="qs"></div>
+    <div class="abs" id="cant" style="left:0;right:0;top:1100px;text-align:center;font-size:46px;font-weight:800">most AI videos <span style="color:#E5484D">can’t.</span></div>
   </div>
 
   <!-- 3 · first objection -->
   <div class="scene" id="s3">
-    <div class="chip" id="c3" style="left:50%;top:345px;transform:translateX(-50%)"><span class="num" style="background:#3B82F6">1</span> first</div>
-    <div class="abs" id="mt3" style="left:0;right:0;top:450px;text-align:center;font-size:40px;font-weight:600;color:#6b6257">you might think…</div>
-    <div class="bubble" id="bb3" style="left:110px;top:540px">it can't know <span class="serif hl">my product</span></div>
+    <div class="chip" id="c3" style="left:50%;top:345px;transform:translateX(-50%)"><span class="num" style="background:#3B82F6">1</span> knows your product</div>
+    <div class="abs" id="mt3" style="left:0;right:0;top:450px;text-align:center;font-size:40px;font-weight:600;color:#6b6257">most tools:</div>
+    <div class="bubble" id="bb3" style="left:110px;top:540px">“it can’t know <span class="serif hl">my product”</span></div>
     <div class="cross" id="x3" style="left:100px;top:600px;width:880px;transform:rotate(-6deg) scaleX(0)"></div>
     <div class="row" id="r0" style="top:760px"><span class="tick">✓</span>reads your app</div>
     <div class="row" id="r1" style="top:900px"><span class="tick">✓</span>captures real screens</div>
     <div class="row" id="r2" style="top:1040px"><span class="tick">✓</span>asks you first</div>
+    <div class="chip" id="loop3" style="left:50%;top:1215px;transform:translateX(-50%);background:#141414;color:#fff;font-size:36px">not even the crazy part 👀</div>
   </div>
 
   <!-- 4 · second objection, formats -->
   <div class="scene" id="s4">
-    <div class="chip" id="c4" style="left:50%;top:345px;transform:translateX(-50%)"><span class="num" style="background:#2BB673">2</span> second</div>
+    <div class="chip" id="c4" style="left:50%;top:345px;transform:translateX(-50%)"><span class="num" style="background:#2BB673">2</span> doesn’t look like AI</div>
     <div class="bubble" id="bb4" style="left:90px;top:450px;font-size:58px">AI videos all look <span class="serif hl">the same?</span></div>
     <div class="cross" id="x4" style="left:80px;top:510px;width:920px;transform:rotate(-5deg) scaleX(0)"></div>
     <div class="fmt" id="f0" style="left:110px;top:640px"><div class="t">📱 Reel</div><div class="s">Shorts · TikTok · skits</div><div id="f0v" class="abs" style="left:26px;right:26px;bottom:26px;height:150px;border-radius:16px;background:linear-gradient(135deg,#FFE3B0,#FFC6B5)"></div></div>
@@ -110,7 +109,8 @@
 
   <!-- 5 · it does the work -->
   <div class="scene" id="s5">
-    <div class="chip" id="c5" style="left:50%;top:345px;transform:translateX(-50%)"><span class="num" style="background:#E07B00">3</span> it does the work</div>
+    <div class="chip" id="c5" style="left:50%;top:345px;transform:translateX(-50%)"><span class="num" style="background:#E07B00">3</span> saves you hours</div>
+    <div class="stamp" id="hrs" style="left:190px;top:500px;font-size:84px;padding:12px 32px;z-index:20">HOURS SAVED</div>
     <div class="term" id="t5" style="left:110px;top:450px;width:860px;height:250px">
       <div class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div>
       <div class="mono abs" id="ty5" style="left:40px;top:70px;right:30px;font-size:28px;line-height:1.55;color:#EDEDED"></div>
@@ -157,7 +157,7 @@
 
 <script src="data.js"></script>
 <script>
-const D = window.DURATION = 40.2;
+const D = window.DURATION = 47.0;
 const $ = (id) => document.getElementById(id);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
@@ -168,9 +168,9 @@ let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 214748364
 
 // data: words (whisper timings aligned to the script) and mouth cues (Rhubarb)
 let WORDS = [], CUES = [];
-const SCENES = [['s1', 0, 6.2, '// 01 — the hook'], ['s2', 6.2, 10.75, '// 02 — no editor'], ['s3', 10.75, 18.52, '// 03 — first'],
-                ['s4', 18.52, 26.36, '// 04 — second'], ['s5', 26.36, 32.15, '// 05 — the work'], ['s6', 32.15, 35.6, '// 06 — your style'], ['s7', 35.6, 40.3, '// 07 — get it']];
-// scenes 2–7 were timed to the first narration: WARP maps the new voice's word times onto them
+const SCENES = [['s1', 0, 7.85, '// 01 — the hook'], ['s2', 7.85, 12.6, '// 02 — one skill'], ['s3', 12.6, 21.9, '// 03 — one'],
+                ['s4', 21.9, 29.4, '// 04 — two'], ['s5', 29.4, 39.2, '// 05 — three'], ['s6', 39.2, 42.5, '// 06 — your style'], ['s7', 42.5, 47.1, '// 07 — get it']];
+// scenes 3–7 reuse the first cut's animation timings: WARP maps this voice's word times onto that clock
 const WARP = window.WARP;
 const warpT = (t) => { if (t <= WARP[0][0]) return WARP[0][1] + (t - WARP[0][0]);
   for (let i = 1; i < WARP.length; i++) if (t <= WARP[i][0]) { const [a0, b0] = WARP[i - 1], [a1, b1] = WARP[i]; return b0 + (b1 - b0) * (t - a0) / (a1 - a0); }
@@ -178,29 +178,29 @@ const warpT = (t) => { if (t <= WARP[0][0]) return WARP[0][1] + (t - WARP[0][0])
 const CUTS = SCENES.slice(1).map(s => s[1]);
 $('dashes').innerHTML = SCENES.map((_, i) => `<i id="d${i}" style="display:block;width:56px;height:8px;border-radius:4px;background:#d9cfbf"></i>`).join('');
 
-// avatar: the talking pose (arms crossed) has its own drawn mouths, swapped in place (talk_strip.py);
-// the 8 gesture poses pop in briefly on accent beats. Mouth track: 30 fps, c closed / o open / u round.
-const POSES = ['one', 'point', 'think', 'shock', 'wave', 'phone', 'thumb', 'wink'];
-const AK = 444 / 583, AT = 444 - 665 * AK;      // arms pose drawn 583×665, shown 444 wide, feet on the same line
-const box = (x, y, w, h) => `left:${x * AK}px;top:${AT + y * AK}px;width:${w * AK}px;height:${h * AK}px`;
-$('av').innerHTML = POSES.map(p => `<img id="p_${p}" src="../avatar/${p}.png">`).join('') +
-  `<div id="p_arms" class="abs" style="left:0;top:0;width:444px;height:444px">
-     <img src="../avatar/arms/closed.png" style="opacity:1;${box(0, 0, 583, 665)}">
-     <img class="mp" id="m_o" src="../avatar/arms/open.png" style="${box(220, 272, 150, 104)}">
-     <img class="mp" id="m_u" src="../avatar/arms/oh.png" style="${box(220, 272, 150, 104)}">
-     <svg id="blink" class="abs" viewBox="0 0 583 665" style="${box(0, 0, 583, 665)};display:none">
-       <defs><filter id="lid" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.6"/></filter></defs>
-       ${[[252, 228], [335, 228]].map(([x, y]) => `<ellipse cx="${x}" cy="${y - 1}" rx="22" ry="11" fill="#B77A4D" filter="url(#lid)"/>
-         <path d="M${x - 21} ${y + 2} Q${x} ${y + 9} ${x + 21} ${y + 2}" stroke="#1E1210" stroke-width="3.6" fill="none" stroke-linecap="round"/>`).join('')}
-     </svg></div>`;
+// avatar: every pose is a talking pose (talk_strip.py): base = mouth closed, drawn open / round mouths swapped in place.
+// Mouth track: 30 fps, c closed / o open / u round. Blinks: a skin-coloured lid over each eye, 0.1 s every 3.4 s.
+const PM = window.POSEMETA, POSES = Object.keys(PM);
 const TRACK = window.TRACK;
 const mouthAt = (t) => TRACK[Math.min(TRACK.length - 1, Math.max(0, Math.floor(t * 30)))] || 'c';
-// gesture pops on beats (mouth stays closed in these, so they sit on word ends and pauses)
-const PT = [[0, 'arms'], [10.2, 'thumb'], [10.8, 'arms'], [18.48, 'point'], [19.05, 'arms'], [20.7, 'shock'], [21.26, 'arms'],
-            [25.9, 'wink'], [26.42, 'arms'], [35.6, 'phone'], [36.2, 'arms'], [38.12, 'wave']];
+$('av').innerHTML = POSES.map(p => { const m = PM[p], K = 444 / m.w, top = 444 - m.h * K;
+  const bx = (x, y, w, h) => `left:${x * K}px;top:${top + y * K}px;width:${w * K}px;height:${h * K}px`; const [x, y, w, h] = m.box;
+  return `<div id="p_${p}" class="abs" style="left:0;top:0;width:444px;height:444px;opacity:0">
+    <img src="../avatar/talk/${p}/closed.png" style="opacity:1;${bx(0, 0, m.w, m.h)}">
+    <img class="mp" id="mo_${p}" src="../avatar/talk/${p}/open.png" style="${bx(x, y, w, h)}">
+    <img class="mp" id="mu_${p}" src="../avatar/talk/${p}/oh.png" style="${bx(x, y, w, h)}">
+    <svg id="bl_${p}" class="abs" viewBox="0 0 ${m.w} ${m.h}" style="${bx(0, 0, m.w, m.h)};display:none">
+      <defs><filter id="lid_${p}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.4"/></filter></defs>
+      ${m.eyes.map(([ex, ey, ew, eh, col]) => `<ellipse cx="${ex}" cy="${ey - 1}" rx="${ew / 2 + 3}" ry="${eh / 2 + 4}" fill="${col}" filter="url(#lid_${p})"/>
+        <path d="M${ex - ew / 2} ${ey + 2} Q${ex} ${ey + eh / 2 + 3} ${ex + ew / 2} ${ey + 2}" stroke="#1E1210" stroke-width="3.6" fill="none" stroke-linecap="round"/>`).join('')}
+    </svg></div>`; }).join('');
+// pose per beat (each holds 1 s or more); a switch slides to the nearest closed-mouth frame so the cut lands between syllables
+const PT0 = [[0, 'point'], [2.05, 'wave'], [4.25, 'shock'], [5.45, 'wink'], [7.85, 'thumb'], [9.95, 'one'], [14.6, 'point'], [19.8, 'think'],
+             [21.9, 'thumb'], [24.4, 'point'], [28.4, 'wink'], [29.4, 'shock'], [31.8, 'phone'], [36.8, 'think'], [39.2, 'thumb'], [42.5, 'point'], [44.0, 'wave']];
+const PT = PT0.map(([at, p]) => { if (at === 0) return [at, p]; for (let d = 0; d <= 5; d++) for (const s of [-1, 1]) { const f = Math.round(at * 30) + s * d; if (TRACK[f] === 'c') return [f / 30, p]; } return [at, p]; });
 const poseAt = (t) => { let p = PT[0], k = 0; PT.forEach((x, i) => { if (t >= x[0]) { p = x; k = i; } }); return [p[1], p[0], k]; };
 // avatar x position per scene ("walk" between sections)
-const AVX = [[0, 318], [6.2, 380], [10.75, 300], [18.52, 360], [26.36, 318], [32.15, 340], [35.6, 318]];
+const AVX = [[0, 318], [7.85, 380], [12.6, 300], [21.9, 360], [29.4, 318], [39.2, 340], [42.5, 318]];
 const avxAt = (t) => { let a = AVX[0], b = null; for (let i = 0; i < AVX.length; i++) if (t >= AVX[i][0]) { a = AVX[i]; b = AVX[i - 1]; }
   if (!b) return a[1]; return b[1] + (a[1] - b[1]) * ease((t - a[0]) / 0.5); };
 
@@ -209,15 +209,16 @@ const avxAt = (t) => { let a = AVX[0], b = null; for (let i = 0; i < AVX.length;
 $('fan').innerHTML = [0, 1, 2, 3, 4].map(i => `<div class="card fc" id="fc${i}" style="left:390px;top:700px;width:300px;height:220px;padding:18px">
   <div style="height:120px;border-radius:14px;background:${['#16161A', '#FFE3B0', '#DDEBFF', '#FFC6B5', '#E7F6EC'][i]}"></div>
   <div style="margin-top:14px;height:14px;width:70%;border-radius:7px;background:#e8e0d4"></div><div style="margin-top:10px;height:14px;width:45%;border-radius:7px;background:#e8e0d4"></div></div>`).join('');
-$('tracks').innerHTML = Array.from({ length: 6 }, (_, r) => Array.from({ length: 7 }, (_, c) =>
+$('qs').innerHTML = [0, 1, 2].map(i => `<div class="card" id="q${i}" style="left:${110 + i * 300}px;top:700px;width:260px;height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px"><span class="num" style="width:90px;height:90px;font-size:50px;background:${['#3B82F6', '#2BB673', '#E07B00'][i]}">${i + 1}</span><span style="font-size:120px;font-weight:900;color:#d9cfbf">?</span></div>`).join('');
+const _unused = Array.from({ length: 6 }, (_, r) => Array.from({ length: 7 }, (_, c) =>
   `<i class="abs" style="left:${30 + c * 118 + (r % 2) * 30}px;top:${70 + r * 42}px;width:${70 + ((r * 7 + c * 13) % 5) * 14}px;height:30px;border-radius:8px;display:block;background:${['#FFC24D', '#9EC5FF', '#FFB3A1', '#B8E3C6'][(r + c) % 4]}"></i>`).join('')).join('');
 $('conf').innerHTML = Array.from({ length: 36 }, (_, i) => `<i class="abs cf" style="width:${10 + rnd() * 12}px;height:${16 + rnd() * 16}px;border-radius:3px;display:block;background:${['#FFB547', '#E5484D', '#3B82F6', '#2BB673', '#141414'][i % 5]};opacity:0"></i>`).join('');
 const CONF = Array.from({ length: 36 }, () => [rnd() * Math.PI * 2, 380 + rnd() * 520, rnd() * 720 - 360]);
 $('parts').innerHTML = Array.from({ length: 22 }, (_, i) => `<i class="abs" id="pt${i}" style="width:10px;height:10px;border-radius:50%;background:#E8B86A;opacity:.45;display:block"></i>`).join('');
 const PARTS = Array.from({ length: 22 }, () => [rnd() * 1080, rnd() * 1920, 6 + rnd() * 18, rnd() * 6]);
 $('bars').innerHTML = Array.from({ length: 46 }, (_, i) => `<i class="abs" id="br${i}" style="left:${30 + i * 17.6}px;top:95px;width:9px;border-radius:5px;background:#E07B00;display:block"></i>`).join('');
-const MZ = 1.5, tile = (n) => `<div id="ms_${n}" style="width:${150 * MZ}px;height:${104 * MZ}px;border-radius:14px;overflow:hidden;opacity:.3;position:relative;background:url(../avatar/arms/closed.png) ${-220 * MZ}px ${-272 * MZ}px / ${583 * MZ}px ${665 * MZ}px">` +
-  (n === 'c' ? '' : `<img src="../avatar/arms/${n === 'o' ? 'open' : 'oh'}.png" style="position:absolute;left:0;top:0;width:100%;height:100%">`) + '</div>';
+const TP = PM.thumb, [TX, TYb, TW, TH] = TP.box, MZ = 0.9, tile = (n) => `<div id="ms_${n}" style="width:${TW * MZ}px;height:${TH * MZ * 0.55}px;border-radius:14px;overflow:hidden;opacity:.3;position:relative;background:url(../avatar/talk/thumb/closed.png) ${-TX * MZ}px ${-(TYb + TH * 0.15) * MZ}px / ${TP.w * MZ}px ${TP.h * MZ}px">` +
+  (n === 'c' ? '' : `<img src="../avatar/talk/thumb/${n === 'o' ? 'open' : 'oh'}.png" style="position:absolute;left:0;top:${-TH * 0.15 * MZ}px;width:${TW * MZ}px;height:${TH * MZ}px">`) + '</div>';
 $('mrow').innerHTML = ['c', 'o', 'u'].map(tile).join('');
 $('chk5').innerHTML = ['−14 LUFS', 'pace ✓', 'transcript ✓'].map((s, i) => `<div id="ck${i}" class="chip" style="position:relative;font-size:30px">${s}</div>`).join('');
 $('orbit').innerHTML = ['📱', '🎬', '📈', '💼', '🎭'].map((e, i) => `<div class="abs" id="ob${i}" style="width:96px;height:96px;border-radius:50%;background:#fff;box-shadow:0 8px 24px rgba(60,40,10,.15);display:flex;align-items:center;justify-content:center;font-size:48px">${e}</div>`).join('');
@@ -225,15 +226,15 @@ const HALF = Array.from({ length: 20 * 36 }, (_, i) => i);
 $('wipe').innerHTML = `<svg width="1080" height="1920"><g id="hd"></g></svg>`;
 $('glitch').innerHTML = Array.from({ length: 7 }, (_, i) => `<i class="abs" id="gl${i}" style="left:0;width:1080px;display:block;opacity:0"></i>`).join('');
 
-const LOCK = ['shape  9:16 · 40 s', 'hook   first word 0.0 s', 'voice  bismil', 'look   cream · amber', 'end    Comment VIDEOS'];
+const LOCK = ['shape  9:16 · 47 s', 'hook   first word 0.0 s', 'voice  bismil', 'look   cream · amber', 'end    Comment VIDEOS'];
 const TY1 = '/product-focus-videos make a reel';
-const TY5 = ['$ write script     ✓ 110 words', '$ record voice     ✓ 38.0 s', '$ lip-sync          ✓ 196 mouth moves', '$ render + check   ✓ 1,206 frames'];
+const TY5 = ['$ write script     ✓ 128 words', '$ record voice     ✓ 44.8 s', '$ lip-sync          ✓ 220 mouth moves', '$ render + check   ✓ 1,410 frames'];
 
 window.render = (t) => {
   const T = warpT(t);   // scenes 2–7 run on the warped clock
   // camera drift + push-in, snap zooms on accent words, shake on stamps
-  const snaps = [[1.6, t], [4.48, t], [4.9, T], [7.28, T], [10.5, T], [18.72, T], [31.2, T]]; let snap = 0; snaps.forEach(([s, c]) => { if (s > 4.6 && t < 6.2) return; const k = c - s; if (k >= 0 && k < 0.35) snap = Math.max(snap, 0.06 * (1 - k / 0.35)); });
-  const shakeAt = [7.28, 31.2]; let sx = 0, sy = 0; shakeAt.forEach(s => { const k = (t < 6.2 ? -9 : T) - s; if (k >= 0 && k < 0.3) { const a = 16 * (1 - k / 0.3); sx += Math.sin(k * 90) * a; sy += Math.cos(k * 70) * a; } });
+  const snaps = [1.44, 3.6, 4.32, 6.8, 8.56, 10.0, 14.16, 19.84, 23.84, 31.04, 39.68, 42.8]; let snap = 0; snaps.forEach(s => { const k = t - s; if (k >= 0 && k < 0.35) snap = Math.max(snap, 0.06 * (1 - k / 0.35)); });
+  const shakeAt = [3.6, 8.56, 31.04, 39.68]; let sx = 0, sy = 0; shakeAt.forEach(s => { const k = t - s; if (k >= 0 && k < 0.3) { const a = 16 * (1 - k / 0.3); sx += Math.sin(k * 90) * a; sy += Math.cos(k * 70) * a; } });
   $('cam').style.transform = `translate(${Math.sin(t * 0.35) * 8 + sx}px, ${Math.cos(t * 0.27) * 10 + sy}px) scale(${1 + t * 0.0012 + snap})`;
   $('b1').style.transform = `translate(${-120 + Math.sin(t * 0.3) * 80}px, ${200 + Math.cos(t * 0.25) * 60}px)`;
   $('b2').style.transform = `translate(${620 + Math.cos(t * 0.22) * 90}px, ${720 + Math.sin(t * 0.3) * 70}px)`;
@@ -257,26 +258,30 @@ window.render = (t) => {
       g.style.opacity = 0.8; g.style.top = ((s * 337) % 1920) + 'px'; g.style.height = (8 + (s * 53) % 40) + 'px';
       g.style.background = ['#FF2D55', '#00E5FF', '#141414'][i % 3]; g.style.transform = `translateX(${((s * 97) % 120) - 60}px)`; } else g.style.opacity = 0; }
 
-  // 1 · hook: headline on screen at frame 0; "frame" lands the accent, the line types on "typed one line", the videos fan out on "Claude made all of it"
-  $('h1').querySelectorAll('.w').forEach((w) => { w.style.transform = 'scale(1)'; w.style.opacity = 1; });
-  $('acc1').style.setProperty('--k', 0.35 + 0.65 * inn(t, 1.6, 0.3));
-  const n1 = Math.floor(clamp((t - 2.9) / 1.1) * TY1.length); $('ty1').textContent = TY1.slice(0, n1); $('cu1').style.opacity = Math.floor(t * 3) % 2 ? 1 : 0.2;
-  for (let i = 0; i < 5; i++) { const p = 0.82 + 0.18 * pop(t, 4.48 + Math.abs(i - 2) * 0.08, 0.35); const ang = (i - 2) * 13 * p; const dx = (i - 2) * 150 * p;
-    $('fc' + i).style.transform = `translate(${dx}px, ${Math.abs(i - 2) * 30 * p - 30}px) rotate(${ang}deg)`; $('fc' + i).style.zIndex = 10 - Math.abs(i - 2); }
+  // 1 · hook (real clock): headline + the finished videos on screen at frame 0; "video" fans them out, "frame" slams 0 FRAMES EDITED,
+  // "wild" punches in, "stay… exactly how" opens the loop that the rest of the reel pays off
+  $('h1').querySelectorAll('.w').forEach((w, i) => { const at = [0, 0, 0.56, 0.8][i]; const p = at ? pop(t, at, 0.28) : 1; w.style.transform = `scale(${1 + 0.12 * Math.sin(clamp((t - at) / 0.3) * Math.PI)})`; w.style.opacity = 1; });
+  $('acc1').style.setProperty('--k', 0.25 + 0.75 * inn(t, 1.0, 0.4));
+  const n1 = Math.floor(clamp((t - 0.15) / 1.1) * TY1.length); $('ty1').textContent = TY1.slice(0, n1); $('cu1').style.opacity = Math.floor(t * 3) % 2 ? 1 : 0.2;
+  const wild = t > 4.32 && t < 5.4 ? Math.sin((t - 4.32) * 14) * (1 - (t - 4.32) / 1.08) : 0;
+  for (let i = 0; i < 5; i++) { const p = 0.55 + 0.45 * pop(t, 1.44 + Math.abs(i - 2) * 0.08, 0.35); const ang = (i - 2) * 13 * p + wild * 6 * (i - 2); const dx = (i - 2) * 150 * p;
+    $('fc' + i).style.transform = `translate(${dx}px, ${Math.abs(i - 2) * 30 * p - 30 - Math.abs(wild) * 30}px) rotate(${ang}deg)`; $('fc' + i).style.zIndex = 10 - Math.abs(i - 2); }
+  const zs = (t - 3.6) / 0.2; $('z1').style.opacity = clamp(zs * 4); $('z1').style.transform = `rotate(-7deg) scale(${zs < 1 ? 2.4 - 1.4 * clamp(zs) : 1 + 0.03 * Math.sin(t * 7)})`;
+  $('how1').style.opacity = inn(t, 5.52, 0.2); $('how1').style.transform = `translateX(-50%) scale(${pop(t, 5.52, 0.3) * (t > 6.8 ? 1 + 0.07 * Math.abs(Math.sin((t - 6.8) * 6)) : 1)})`;
+  $('arr1').style.display = 'inline-block'; $('arr1').style.transform = `translateY(${Math.abs(Math.sin(t * 7)) * 10}px)`;
 
-  // 2 · no editor (timeline crossed), FREE stamp with confetti + ring
-  $('h2').querySelectorAll('.w').forEach((w, i) => { const at = [3.6, 3.84, 4.64, 4.88][i]; const p = pop(T, at, 0.28); w.style.transform = `scale(${0.5 + 0.5 * p})`; w.style.opacity = clamp((T - at) / 0.06); });
-  $('acc2').style.setProperty('--k', inn(T, 4.95, 0.3));
-  $('tl').style.transform = `translateY(${(1 - inn(T, 3.7, 0.3)) * 120}px)`; $('tl').style.opacity = inn(T, 3.7, 0.2) * (T > 7.2 ? 0.35 : 1);
-  $('x2a').style.transform = `rotate(-18deg) scaleX(${inn(T, 5.1, 0.2)})`; $('x2b').style.transform = `rotate(18deg) scaleX(${inn(T, 5.3, 0.2)})`;
-  const fs = (T - 7.28) / 0.22; $('free').style.opacity = clamp(fs * 4); $('free').style.transform = `rotate(-8deg) scale(${fs < 1 ? 2.6 - 1.6 * clamp(fs) : 1 + 0.02 * Math.sin(T * 6)})`;
-  const ck = T - 7.3; document.querySelectorAll('.cf').forEach((c, i) => { const [a, sp, rot] = CONF[i]; if (ck < 0 || ck > 1.4) { c.style.opacity = 0; return; }
+  // 2 · one free skill (real clock): words pop on the voice, FREE slams on "free", three numbered mystery cards on "three things"
+  $('h2').querySelectorAll('.w').forEach((w, i) => { const at = [8.32, 8.56, 8.8, 9.2][i]; const p = pop(t, at, 0.28); w.style.transform = `scale(${0.5 + 0.5 * p})`; w.style.opacity = clamp((t - at) / 0.06); });
+  $('acc2').style.setProperty('--k', inn(t, 8.6, 0.3));
+  const fs = (t - 8.56) / 0.22, fOut = clamp((t - 9.85) / 0.2); $('free').style.opacity = clamp(fs * 4) * (1 - fOut);
+  $('free').style.transform = `rotate(-8deg) scale(${fs < 1 ? 2.6 - 1.6 * clamp(fs) : 1 + 0.02 * Math.sin(t * 6) - 0.4 * fOut})`;
+  const ck = t - 8.58; document.querySelectorAll('.cf').forEach((c, i) => { const [a, sp, rot] = CONF[i]; if (ck < 0 || ck > 1.4) { c.style.opacity = 0; return; }
     c.style.opacity = 1 - ck / 1.4; c.style.transform = `translate(${540 + Math.cos(a) * sp * ck}px, ${860 + Math.sin(a) * sp * ck + 700 * ck * ck}px) rotate(${rot * ck}deg)`; });
-  const rk = (T - 7.28) / 0.5; $('ring').style.opacity = rk > 0 && rk < 1 ? 1 - rk : 0; $('ring').style.transform = `translate(${490}px, ${810}px) scale(${1 + rk * 9})`;
+  const rk = (t - 8.56) / 0.5; $('ring').style.opacity = rk > 0 && rk < 1 ? 1 - rk : 0; $('ring').style.transform = `translate(${490}px, ${810}px) scale(${1 + rk * 9})`;
+  [10.0, 10.12, 10.24].forEach((at, i) => { const q = $('q' + i); const p = clamp((t - at) / 0.4); q.style.opacity = clamp((t - at) / 0.08);
+    q.style.transform = `perspective(1200px) rotateY(${(1 - back(p)) * 80}deg) translateY(${t > 11.0 ? Math.sin((t - 11.0) * 5 + i) * 10 : 0}px)`; });
+  $('cant').style.opacity = inn(t, 11.36, 0.2); $('cant').style.transform = `scale(${pop(t, 11.84, 0.3) * 0.12 + 0.88})`;
 
-  // fill the two longer spoken stretches: "it's a Claude skill" lifts the crossed timeline; "a few questions first" re-ticks the checklist
-  if (t > 8.5 && t < 9.95) { const k = (t - 8.5) / 1.45; $('tl').style.transform = `translateY(${-90 * Math.sin(k * Math.PI)}px) rotate(${Math.sin(k * Math.PI * 3) * 4}deg) scale(${1 - 0.08 * Math.sin(k * Math.PI)})`;
-    $('h2').style.transform = `scale(${1 + 0.07 * Math.abs(Math.sin(k * Math.PI * 2))})`; } else $('h2').style.transform = '';
   // 3 · first objection → checklist
   $('c3').style.transform = `translateX(-50%) scale(${pop(T, 8.15, 0.3)})`;
   $('mt3').style.opacity = inn(T, 8.8, 0.2);
@@ -285,20 +290,27 @@ window.render = (t) => {
   [11.5, 12.8, 14.5].forEach((at, i) => { const r = $('r' + i); r.style.opacity = clamp((T - at) / 0.1); r.style.transform = `translateX(${(1 - pop(T, at, 0.35)) * -300}px)`;
     r.querySelector('.tick').style.transform = `scale(${pop(T, at + 0.15, 0.3)})`; });
 
-  if (t > 16.9 && t < 18.6) [0, 1, 2].forEach(i => { const k = clamp((t - 16.95 - i * 0.45) / 0.4); $('r' + i).style.transform = `translateX(0) scale(${1 + 0.06 * Math.sin(k * Math.PI)})`;
-    $('r' + i).querySelector('.tick').style.transform = `scale(${1 + 0.35 * Math.sin(k * Math.PI)})`; });
+  // fill the two quieter stretches: re-tick the checklist before the open loop; the format cards bounce in turn before "cartoon"
+  if (t > 18.6 && t < 19.9) [0, 1, 2].forEach(i => { const k = clamp((t - 18.6 - i * 0.35) / 0.45); $('r' + i).style.transform = `translateX(0) scale(${1 + 0.07 * Math.sin(k * Math.PI)})`;
+    $('r' + i).querySelector('.tick').style.transform = `scale(${1 + 0.4 * Math.sin(k * Math.PI)})`; });
+  const fillF = (t > 26.3 && t < 27.7) ? (i) => { const k = clamp((t - 26.3 - i * 0.32) / 0.45); return ` translateY(${-34 * Math.sin(k * Math.PI)}px) rotate(${(i % 2 ? 3 : -3) * Math.sin(k * Math.PI)}deg)`; } : () => '';
+  $('loop3').style.opacity = inn(t, 19.84, 0.2); $('loop3').style.transform = `translateX(-50%) scale(${pop(t, 19.84, 0.3) * (t > 20.88 ? 1 + 0.08 * Math.abs(Math.sin((t - 20.88) * 6)) : 1)})`;
+  [0, 1, 2].forEach(i => { if (t > 19.84) $('r' + i).style.opacity = 1 - 0.45 * inn(t, 19.84, 0.3); });
   // 4 · second objection → flap cards (3D fold-in)
   $('c4').style.transform = `translateX(-50%) scale(${pop(T, 16.5, 0.3)})`;
   $('bb4').style.transform = `scale(${pop(T, 17.3, 0.35)})`; $('bb4').style.transformOrigin = '80px 140px';
   $('x4').style.transform = `rotate(-5deg) scaleX(${inn(T, 19.1, 0.2)})`; $('bb4').style.opacity = T > 19.1 ? 0.5 : 1;
   [19.68, 20.4, 21.5, 23.2].forEach((at, i) => { const f = $('f' + i); const p = clamp((T - at) / 0.4);
-    f.style.opacity = clamp((T - at) / 0.08); f.style.transform = `perspective(1200px) rotateX(${(1 - back(p)) * 85}deg) scale(${0.9 + 0.1 * ease(p)})`; });
+    f.style.opacity = clamp((T - at) / 0.08); f.style.transform = `perspective(1200px) rotateX(${(1 - back(p)) * 85}deg) scale(${0.9 + 0.1 * ease(p)})` + (i < 3 ? fillF(i) : ''); });
   const LOOKS = ['founder', 'creator', 'cool', 'pro', 'thinker', 'entrepreneur', 'comedian', 'rockstar'];
   const lk = LOOKS[Math.max(0, Math.floor((T - 23.2) / 0.28)) % 8]; LOOKS.forEach(l => { $('lk_' + l).style.opacity = l === lk ? 1 : 0; });
   $('me').style.transform = `translateY(${(1 - pop(T, 23.9, 0.35)) * 120}px) rotate(${Math.sin(T * 4) * 3}deg)`;
 
   // 5 · it does the work: terminal types, voice bars, lip-sync counter, checks
   $('c5').style.transform = `translateX(-50%) scale(${pop(T, 24.75, 0.3)})`;
+  const hs = (t - 31.04) / 0.2, hOut = clamp((t - 33.2) / 0.2); $('hrs').style.opacity = clamp(hs * 4) * (1 - hOut);
+  $('hrs').style.transform = `rotate(-6deg) scale(${hs < 1 ? 2.4 - 1.4 * clamp(hs) : 1 + 0.03 * Math.sin(t * 7) - 0.4 * hOut})`;
+  $('t5').style.opacity = t < 33.2 ? 0.35 : 1;
   const starts = [24.96, 26.32, 27.36, 29.2]; let txt = '';
   TY5.forEach((l, i) => { const k = clamp((T - starts[i]) / 0.55); if (k > 0) txt += (txt ? '<br>' : '') + l.slice(0, Math.floor(k * l.length)).replace(/✓/, '<span style="color:#2BB673">✓</span>'); });
   $('ty5').innerHTML = txt;
@@ -306,7 +318,7 @@ window.render = (t) => {
   for (let i = 0; i < 46; i++) { const live = T > 26.3 && T < 30.6 ? 1 : 0.15; const h = 10 + live * (14 + 60 * Math.abs(Math.sin(T * 11 + i * 0.6) * Math.cos(T * 3.7 + i * 1.7)));
     const b = $('br' + i); b.style.height = h + 'px'; b.style.transform = `translateY(${-h / 2}px)`; }
   $('lp').style.opacity = inn(T, 27.36, 0.2); $('lp').style.transform = `translateY(${(1 - inn(T, 27.36, 0.3)) * 60}px)`;
-  $('cnt').textContent = Math.round(clamp((T - 27.4) / 2.2) * 196);
+  $('cnt').textContent = Math.round(clamp((T - 27.4) / 2.2) * 220);
   const cv = mouthAt(t); ['c', 'o', 'u'].forEach(n => { const on = cv === n && T > 27.36; $('ms_' + n).style.opacity = on ? 1 : 0.3;
     $('ms_' + n).style.transform = `scale(${on ? 1.12 : 1})`; });
   [29.2, 29.52, 29.84].forEach((at, i) => { const c = $('ck' + i); c.style.opacity = clamp((T - at) / 0.08); c.style.transform = `scale(${pop(T, at, 0.3)})`; });
@@ -333,10 +345,10 @@ window.render = (t) => {
 
   // avatar: pose swap with a squash pop, bob, walk between sections, lip-sync
   const [pose, pAt, pk] = poseAt(t);
-  POSES.forEach(p => { $('p_' + p).style.opacity = p === pose ? 1 : 0; }); $('p_arms').style.opacity = pose === 'arms' ? 1 : 0;
-  const mo = pose === 'arms' ? mouthAt(t) : 'c';
-  $('m_o').style.opacity = mo === 'o' ? 1 : 0; $('m_u').style.opacity = mo === 'u' ? 1 : 0;
-  $('blink').style.display = pose === 'arms' && ((t + 0.7) % 3.4) < 0.1 ? 'block' : 'none';
+  const mo = mouthAt(t);
+  POSES.forEach(p => { const on = p === pose; $('p_' + p).style.opacity = on ? 1 : 0;
+    $('mo_' + p).style.opacity = on && mo === 'o' ? 1 : 0; $('mu_' + p).style.opacity = on && mo === 'u' ? 1 : 0;
+    $('bl_' + p).style.display = on && ((t + 0.7) % 3.4) < 0.1 && t - pAt > 0.3 ? 'block' : 'none'; });
   const talk = mo !== 'c' ? 1 : 0;                       // tiny head dip on open syllables, like a nod while talking
   const sq = pop(t, pAt, 0.25); const bob = Math.sin(t * 2.4) * 6 + talk * 2; const sc = 1.12;
   $('avwrap').style.transform = `translate(${avxAt(t)}px, ${1920 - 444 * sc + 6 + bob}px)`;

@@ -11,7 +11,7 @@ ffmpeg -v error -y -framerate 30 -i "$FR/f%05d.png" -i "$SP" -i "$MU" -i "$FX" -
 [1:a]aresample=48000,${NORM}apad,atrim=0:$D,pan=stereo|c0=c0|c1=c0,asplit[sp][sc];\
 [2:a]volume=${MUSIC_DB:--16}dB[mu];[mu][sc]sidechaincompress=threshold=0.012:ratio=6:attack=15:release=400[duck];\
 [3:a]volume=-7dB[fx];\
-[duck][sp][fx]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000[a]" \
+[duck][sp][fx]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=192000,alimiter=limit=0.8:level=0,aresample=48000[a]" \
   -map 0:v -map "[a]" -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -c:a aac -b:a 256k -t $D -movflags +faststart \
   -color_primaries bt709 -color_trc bt709 -colorspace bt709 "$OUT"
 echo "wrote $OUT"; ffmpeg -hide_banner -i "$OUT" -af ebur128=peak=true -f null - 2>&1 | grep -E "^\s+(I:|Peak:)" | tail -2

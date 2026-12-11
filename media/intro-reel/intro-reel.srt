@@ -1,87 +1,103 @@
 1
-00:00:00,000 --> 00:00:01,540
-I didn't edit a single
+00:00:00,000 --> 00:00:02,020
+Claude made this entire video.
 
 2
-00:00:01,600 --> 00:00:03,060
-frame of this video. I
+00:00:02,080 --> 00:00:03,540
+I didn't edit a single
 
 3
-00:00:03,040 --> 00:00:04,979
-typed one line, and Claude
+00:00:03,600 --> 00:00:06,340
+frame. Wild, right? Stay, I'll
 
 4
-00:00:04,960 --> 00:00:06,500
-made all of it. No
+00:00:06,320 --> 00:00:08,340
+show you exactly how. It's
 
 5
-00:00:06,480 --> 00:00:08,580
-editor, no timeline. It's a
+00:00:08,320 --> 00:00:09,620
+one free Claude skill, and
 
 6
-00:00:08,560 --> 00:00:10,740
-Claude skill, and it's free.
+00:00:09,560 --> 00:00:11,140
+it does three things most
 
 7
-00:00:10,839 --> 00:00:12,259
-First, you might think it
+00:00:11,120 --> 00:00:13,620
+AI videos can't. One: it
 
 8
-00:00:12,240 --> 00:00:13,859
-can't know your product. It
+00:00:13,760 --> 00:00:15,540
+actually knows your product. It
 
 9
-00:00:13,839 --> 00:00:15,379
+00:00:15,520 --> 00:00:16,980
 reads your app, captures the
 
 10
-00:00:15,400 --> 00:00:16,980
+00:00:16,960 --> 00:00:18,500
 real screens, and asks you
 
 11
-00:00:16,960 --> 00:00:19,380
-a few questions first. Second,
+00:00:18,480 --> 00:00:20,100
+a few questions first. But
 
 12
-00:00:19,359 --> 00:00:20,660
-AI videos all look the
+00:00:20,080 --> 00:00:21,300
+that's not even the crazy
 
 13
-00:00:20,679 --> 00:00:22,287
-same? Pick a reel, a
+00:00:21,280 --> 00:00:23,620
+part. Two: it doesn't look
 
 14
-00:00:22,239 --> 00:00:24,260
-product video, an investor video,
+00:00:23,600 --> 00:00:25,300
+like AI. Pick a reel,
 
 15
-00:00:24,239 --> 00:00:25,780
-or your own cartoon, like
+00:00:25,240 --> 00:00:26,820
+a product video, an investor
 
 16
-00:00:25,800 --> 00:00:27,540
-me. It writes the script,
+00:00:26,880 --> 00:00:28,100
+video, or a cartoon of
 
 17
-00:00:27,679 --> 00:00:29,780
-records the voice, lip-syncs every
+00:00:28,080 --> 00:00:29,700
+you, like me. And the
 
 18
-00:00:29,760 --> 00:00:31,460
-word, and checks its own
+00:00:29,760 --> 00:00:31,700
+third one saves you hours.
 
 19
-00:00:31,440 --> 00:00:33,300
-work. Approve it once, and
+00:00:31,840 --> 00:00:33,460
+It does the boring work:
 
 20
-00:00:33,280 --> 00:00:34,820
-every next video keeps your
+00:00:33,600 --> 00:00:36,500
+script, voice, lip-sync, sound, and
 
 21
-00:00:34,920 --> 00:00:36,820
-style. Comment VIDEOS, and I'll
+00:00:36,560 --> 00:00:37,940
+it checks its own work
 
 22
-00:00:36,799 --> 00:00:38,179
-send you the GitHub link.
+00:00:37,920 --> 00:00:39,540
+before you see it. Approve
+
+23
+00:00:39,480 --> 00:00:40,900
+it once, and every next
+
+24
+00:00:40,880 --> 00:00:42,820
+video keeps your style. Comment
+
+25
+00:00:42,800 --> 00:00:44,020
+VIDEOS, and I'll send you
+
+26
+00:00:43,973 --> 00:00:44,980
+the GitHub link.

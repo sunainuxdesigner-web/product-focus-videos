@@ -3,7 +3,9 @@
 # Swapping only the mouth area (not the whole frame) stops hair and outline jitter between redraws.
 # This is the cartoon lip-sync method: base pose = mouth closed, patches = open / round, flipped on syllables.
 # Needs ffmpeg + numpy. Cut the strip first with avatar_cut.py (e.g. 3 1 closed,open,oh).
-# Usage: python talk_strip.py <cut-dir> <out-dir> <cx> <cy> <w> <h> [names=closed,open,oh]
+# Usage: python talk_strip.py <cut-dir> <out-dir> <cx> <cy> <w> <h> [names=closed,open,oh] [match=0]
+#   Make the box generous (nose to chin, cheek to cheek) so its soft edge falls in skin or beard that matches.
+#   match=1 shifts the patch colour to the base on the outer ring; leave it off on dark beards (it greys them).
 #   cx,cy,w,h: the mouth box in base-pose pixels (look at the base PNG once; include lips + a margin of beard/skin).
 import json, os, subprocess, sys
 import numpy as np
@@ -11,6 +13,7 @@ import numpy as np
 cut, out = sys.argv[1], sys.argv[2]
 cx, cy, bw, bh = (int(v) for v in sys.argv[3:7])
 names = (sys.argv[7] if len(sys.argv) > 7 else 'closed,open,oh').split(',')
+match = len(sys.argv) > 8 and sys.argv[8] == '1'
 os.makedirs(out, exist_ok=True)
 
 def load(p):
@@ -52,7 +55,8 @@ for n in names[1:]:
     patch = pad[20 + y0 + dy:20 + y0 + dy + bh, 20 + x0 + dx:20 + x0 + dx + bw].copy()
     under = base[y0:y0 + bh, x0:x0 + bw]
     # colour-match the patch to the base on the outer ring so the edge disappears
-    for ch in range(3): patch[..., ch] += under[..., ch][ring].mean() - patch[..., ch][ring].mean()
+    if match:
+        for ch in range(3): patch[..., ch] += under[..., ch][ring].mean() - patch[..., ch][ring].mean()
     patch[..., 3] = feather * np.minimum(patch[..., 3], under[..., 3])
     save(patch, os.path.join(out, n + '.png'))
     meta['patches'][n] = {'x': x0, 'y': y0, 'w': bw, 'h': bh, 'shift': [dx, dy], 'err': round(float(e), 2)}

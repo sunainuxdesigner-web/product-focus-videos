@@ -6,9 +6,9 @@
 
 ▶️ **[Watch it with sound (MP4, 25 s)](media/video/product-focus-videos.mp4).** Everything in it was made by the tools in this repo: the frames, the composed music, the sound effects, and the voice (Sarah). How it was made: [`media/video/source/`](media/video/source/).
 
-[![The 40-second intro reel: a talking cartoon avatar, made from photos, explains the skills](media/intro-reel/preview.gif)](media/intro-reel/intro-reel.mp4)
+[![The 47-second intro reel: a talking cartoon avatar, made from photos, explains the skills](media/intro-reel/preview.gif)](media/intro-reel/intro-reel.mp4)
 
-▶️ **[Watch the intro reel (MP4, 40 s, 9:16)](media/intro-reel/intro-reel.mp4).** A talking cartoon made from photos with `product-focus-avatar` (art from ChatGPT, everything else in code). The presenter pose has its own drawn mouths (closed, open, round), swapped in place on every syllable, with blinks, 8 gesture poses on the beats, 16 motion effects, one sound per on-screen event, and nothing still for more than a second. The voice is bismil. Captions: [intro-reel.srt](media/intro-reel/intro-reel.srt). Source: [`media/intro-reel/source/`](media/intro-reel/source/).
+▶️ **[Watch the intro reel (MP4, 47 s, 9:16)](media/intro-reel/intro-reel.mp4).** A talking cartoon made from photos with `product-focus-avatar` (art from ChatGPT, everything else in code). Every one of its 8 poses has its own drawn mouths (closed, open, round), swapped in place on every syllable, with blinks and a pose change on each beat, 16 motion effects, one sound per on-screen event, and nothing still for more than a second. The voice is bismil. Captions: [intro-reel.srt](media/intro-reel/intro-reel.srt). Source: [`media/intro-reel/source/`](media/intro-reel/source/).
 
 ---
 
@@ -478,7 +478,7 @@ product-focus-videos/
 ├── voices/                            the six voice samples + README
 ├── media/
 │   ├── video/                         the 25 s video at the top, its preview GIF, narration and source
-│   ├── intro-reel/                    the 40 s avatar reel, its GIF, narration, captions, the poses, the talking mouths and the source
+│   ├── intro-reel/                    the 47 s avatar reel, its GIF, narration, captions, the poses, the talking mouths and the source
 │   └── steps/                         still frames used in this README
 └── LICENSE                            MIT
 ```

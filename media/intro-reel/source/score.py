@@ -1,10 +1,10 @@
-# Music bed + SFX for the 40 s intro reel. Usage: python score.py <tools-dir> <music.wav> <sfx.wav>
+# Music bed + SFX for the 47 s intro reel. Usage: python score.py <tools-dir> <music.wav> <sfx.wav>
 # Every sound marks something that happens on screen (cut, pop, stamp, type, tick, ding).
 import sys; sys.path.insert(0, sys.argv[1])
 import numpy as np, soundfile as sf
 from synth_kit import SR, t_, filt, kick, hat, bass, pluck, hz, clap
 import sfx_kit as fx
-DUR = 40.2; N = int(SR * DUR); BPM = 120; BEAT = 60 / BPM
+DUR = 47.0; N = int(SR * DUR); BPM = 120; BEAT = 60 / BPM
 mus = np.zeros((N, 2)); sfx = np.zeros((N, 2))
 def add(buf, at, sig, g=1.0):
     if sig.ndim == 1: sig = np.stack([sig, sig], 1)
@@ -29,7 +29,7 @@ while b * bar < DUR - 1:
     b += 1
 fade = np.minimum(1, np.minimum(np.arange(N) / (SR * 0.02), (N - np.arange(N)) / (SR * 1.6)))
 mus *= fade[:, None]
-# scenes 2–7 keep their first-cut timings; WARP (data.js) maps the new voice onto them, so map each sound back too
+# scenes 1–2 run on the real clock; scenes 3–7 keep the first cut's animation timings, which WARP (data.js) maps onto this voice
 import json, os, re
 WARP = json.loads(re.search(r'window\.WARP=(\[.*?\]);', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data.js')).read()).group(1))
 def unwarp(old):
@@ -37,19 +37,27 @@ def unwarp(old):
         if old <= b1: return a0 + (a1 - a0) * (old - b0) / (b1 - b0)
     return WARP[-1][0]
 _add = add
-def addw(buf, at, sig, g=1.0): _add(buf, unwarp(at) if at >= 3.3 else at, sig, g)
+def addw(buf, at, sig, g=1.0): _add(buf, unwarp(at), sig, g)
 
+# ---- real clock ----
 add(sfx, 0.0, fx.bass_drop(), 0.45)                                                       # hook, frame one
-add(sfx, 1.6, fx.pop(1200), 0.3)                                                          # "frame" accent
-for i in range(33): add(sfx, 2.9 + i * 1.1 / 33, fx.click(), 0.1)                         # typing the line
-for i in range(5): add(sfx, 4.48 + abs(i - 2) * 0.08, fx.pop(700 + i * 90, (i - 2) / 3), 0.3)   # cards fan out
-add = addw   # everything below is on the first-cut clock
-for at in (3.55, 8.0, 16.35, 24.65, 30.6, 34.15): _add(sfx, unwarp(at) - 0.15, fx.whoosh(), 0.55); add(sfx, at, fx.glitch(0.2), 0.25)
-for i, at in enumerate((3.6, 3.84, 4.64, 4.88)): add(sfx, at, fx.swish(p=(-1) ** i * .3), 0.4)   # headline words
-for at in (5.1, 5.3): add(sfx, at, fx.scratch(0.2), 0.3)                                  # timeline crossed out
-add(sfx, 7.28, fx.thump(), 1.0); add(sfx, 7.28, fx.impact(), 0.5); add(sfx, 7.3, fx.chime_up(), 0.22)   # FREE stamp + confetti
+for i in range(33): add(sfx, 0.15 + i * 1.1 / 33, fx.click(), 0.1)                        # the one typed line
+for i in range(5): add(sfx, 1.44 + abs(i - 2) * 0.08, fx.pop(700 + i * 90, (i - 2) / 3), 0.3)   # "video": the cards fan out
+add(sfx, 3.6, fx.thump(), 1.0); add(sfx, 3.6, fx.impact(), 0.5)                           # 0 FRAMES EDITED stamp
+add(sfx, 4.32, fx.swish(p=-.3), 0.45); add(sfx, 4.5, fx.swish(p=.3), 0.35)                # "wild": cards wobble
+add(sfx, 5.52, fx.pop(1100), 0.4); add(sfx, 6.8, fx.pop(1300), 0.3)                       # "stay, here's how"
+for at in (7.85, 12.6, 21.9, 29.4, 39.2, 42.5): add(sfx, at - 0.15, fx.whoosh(), 0.55); add(sfx, at, fx.glitch(0.2), 0.25)   # cuts
+for i, at in enumerate((8.32, 8.56, 8.8, 9.2)): add(sfx, at, fx.swish(p=(-1) ** i * .3), 0.4)   # headline words
+add(sfx, 8.56, fx.thump(), 1.0); add(sfx, 8.56, fx.impact(), 0.5); add(sfx, 8.58, fx.chime_up(), 0.22)   # FREE stamp + confetti
+for i, at in enumerate((10.0, 10.12, 10.24)): add(sfx, at, fx.swish(p=(i - 1) * .4), 0.4); add(sfx, at + 0.3, fx.pop(800 + i * 120), 0.25)   # three cards
+add(sfx, 11.84, fx.scratch(0.25), 0.3)                                                    # "can't"
+add(sfx, 19.84, fx.pop(900), 0.4)                                                         # "not even the crazy part"
+add(sfx, 31.04, fx.thump(), 0.9); add(sfx, 31.04, fx.impact(), 0.45)                      # HOURS SAVED
+
+# ---- first-cut clock (scenes 3–7) ----
+add = addw
 for at in (8.15, 16.5, 24.75, 34.25): add(sfx, at, fx.pop(1100), 0.4)                   # step chips
-for at in (9.2, 17.3): add(sfx, at, fx.pop(600), 0.45)                                    # objection bubbles
+for at in (9.2, 17.3): add(sfx, at, fx.pop(600), 0.45)                                    # myth bubbles
 for at in (11.3, 19.1): add(sfx, at, fx.scratch(0.25), 0.35)                              # crossed out
 for i, at in enumerate((11.65, 12.95, 14.65)): add(sfx, at, fx.ding(84 + i * 3, 0.6), 0.3)   # checklist ticks
 for i, at in enumerate((19.68, 20.4, 21.5, 23.2)): add(sfx, at, fx.swish(p=(-1) ** i * .4), 0.45); add(sfx, at + 0.3, fx.pop(800 + i * 80), 0.25)
