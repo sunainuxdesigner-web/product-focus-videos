@@ -41,7 +41,7 @@
   #cap span.done { color: #141414; }
   #av { position: absolute; left: 0; top: 0; width: 444px; height: 444px; transform-origin: 222px 444px; }
   #av img { position: absolute; left: 0; top: 0; width: 444px; height: 444px; opacity: 0; }
-  #mouth { position: absolute; left: 0; top: 0; width: 120px; height: 80px; overflow: visible; }
+  #av img.mp { width: auto; height: auto; }
   #wipe, #glitch { position: absolute; inset: 0; pointer-events: none; }
   .corner { position: absolute; width: 60px; height: 60px; border: 6px solid #141414; opacity: .8; }
 </style>
@@ -105,7 +105,7 @@
     <div class="fmt" id="f0" style="left:110px;top:640px"><div class="t">📱 Reel</div><div class="s">Shorts · TikTok · skits</div><div id="f0v" class="abs" style="left:26px;right:26px;bottom:26px;height:150px;border-radius:16px;background:linear-gradient(135deg,#FFE3B0,#FFC6B5)"></div></div>
     <div class="fmt" id="f1" style="left:590px;top:640px"><div class="t">🎬 Product</div><div class="s">explainer · launch</div><div class="abs" style="left:26px;right:26px;bottom:26px;height:150px;border-radius:16px;background:#16161A"><div class="abs" style="left:20px;top:20px;width:60%;height:16px;border-radius:8px;background:#3a3a44"></div><div class="abs" style="left:20px;top:50px;width:40%;height:16px;border-radius:8px;background:#3a3a44"></div><div class="abs" style="left:20px;bottom:20px;width:110px;height:40px;border-radius:10px;background:#FFB547"></div></div></div>
     <div class="fmt" id="f2" style="left:110px;top:980px;height:230px"><div class="t">📈 Investor</div><div class="s">sent by email · 90 s</div></div>
-    <div class="fmt" id="f3" style="left:590px;top:980px;height:230px;overflow:hidden"><div class="t">🎭 Your cartoon</div><div class="s">from one photo</div><img id="me" src="../avatar/one.png" class="abs" style="right:-10px;bottom:-30px;width:150px"></div>
+    <div class="fmt" id="f3" style="left:590px;top:980px;height:230px;overflow:hidden"><div class="t">🎭 Your cartoon</div><div class="s">from one photo</div><div id="me" class="abs" style="right:-10px;bottom:-30px;width:150px;height:150px"><img class="lk" id="lk_founder" src="../avatar/looks/founder.png" style="position:absolute;left:0;bottom:0;width:150px;opacity:0"><img class="lk" id="lk_creator" src="../avatar/looks/creator.png" style="position:absolute;left:0;bottom:0;width:150px;opacity:0"><img class="lk" id="lk_cool" src="../avatar/looks/cool.png" style="position:absolute;left:0;bottom:0;width:150px;opacity:0"><img class="lk" id="lk_pro" src="../avatar/looks/pro.png" style="position:absolute;left:0;bottom:0;width:150px;opacity:0"><img class="lk" id="lk_thinker" src="../avatar/looks/thinker.png" style="position:absolute;left:0;bottom:0;width:150px;opacity:0"><img class="lk" id="lk_entrepreneur" src="../avatar/looks/entrepreneur.png" style="position:absolute;left:0;bottom:0;width:150px;opacity:0"><img class="lk" id="lk_comedian" src="../avatar/looks/comedian.png" style="position:absolute;left:0;bottom:0;width:150px;opacity:0"><img class="lk" id="lk_rockstar" src="../avatar/looks/rockstar.png" style="position:absolute;left:0;bottom:0;width:150px;opacity:0"></div></div>
   </div>
 
   <!-- 5 · it does the work -->
@@ -116,7 +116,7 @@
       <div class="mono abs" id="ty5" style="left:40px;top:70px;right:30px;font-size:28px;line-height:1.55;color:#EDEDED"></div>
     </div>
     <div class="card" id="wv" style="left:110px;top:730px;width:860px;height:150px"><div class="mono abs" style="left:26px;top:18px;font-size:22px;color:#8c8172">voice · deepak</div><div id="bars"></div></div>
-    <div class="card" id="lp" style="left:110px;top:905px;width:860px;height:150px"><div class="mono abs" style="left:26px;top:18px;font-size:22px;color:#8c8172">lip-sync · words synced</div><div class="abs" id="cnt" style="right:30px;top:40px;font-size:72px;font-weight:900;letter-spacing:-.03em">0</div><div id="mrow" class="abs" style="left:26px;top:62px;display:flex;gap:14px"></div></div>
+    <div class="card" id="lp" style="left:110px;top:905px;width:860px;height:150px"><div class="mono abs" style="left:26px;top:18px;font-size:22px;color:#8c8172">lip-sync · your own mouth, drawn 4 ways</div><div class="abs" id="cnt" style="right:30px;top:40px;font-size:72px;font-weight:900;letter-spacing:-.03em">0</div><div id="mrow" class="abs" style="left:26px;top:62px;display:flex;gap:14px"></div></div>
     <div class="abs" id="chk5" style="left:110px;top:1080px;display:flex;gap:16px"></div>
   </div>
 
@@ -175,9 +175,12 @@ $('dashes').innerHTML = SCENES.map((_, i) => `<i id="d${i}" style="display:block
 
 // avatar: 8 poses + a timeline of which pose, and where the mouth sits in each (pose pixels)
 const POSES = ['one', 'point', 'think', 'shock', 'wave', 'phone', 'thumb', 'wink'];
-const MOUTH = { one: [240, 246], point: [240, 249], think: [207, 234], shock: [235, 246], wave: [252, 234], phone: [240, 234], thumb: [240, 234], wink: [235, 234] };
-$('av').innerHTML = POSES.map(p => `<img id="p_${p}" src="../avatar/${p}.png">`).join('') +
-  `<svg id="mouth" viewBox="-60 -40 120 80"><g id="mg"></g></svg>`;
+// real drawn mouths (from the art itself, fitted per pose by mouth_fit.py): Rhubarb shape → which drawing
+const SHAPES = ['m_eh', 'm_ah', 'm_oo'];
+const VIS = { X: null, A: null, B: 'm_eh', G: 'm_eh', H: 'm_eh', C: 'm_ah', D: 'm_ah', E: 'm_oo', F: 'm_oo' };
+const MP = window.MOUTH_PATCHES;
+$('av').innerHTML = POSES.map(p => `<img id="p_${p}" src="../avatar/${p}.png">` +
+  SHAPES.map(n => { const q = MP[p][n]; return `<img class="mp" id="mp_${p}_${n}" src="../avatar/mouths/${p}_${n}.png" style="left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px">`; }).join('')).join('');
 const PT = [[0, 'one'], [1.6, 'point'], [3.6, 'shock'], [6.85, 'thumb'], [8.15, 'think'], [11.4, 'point'], [12.8, 'phone'], [14.5, 'one'],
             [16.5, 'think'], [19.3, 'point'], [23.85, 'wink'], [24.8, 'phone'], [27.3, 'one'], [29.15, 'thumb'], [30.7, 'think'], [31.15, 'thumb'],
             [32.1, 'point'], [34.2, 'phone'], [35.9, 'wink'], [37.2, 'wave']];
@@ -210,7 +213,9 @@ const CONF = Array.from({ length: 36 }, () => [rnd() * Math.PI * 2, 380 + rnd() 
 $('parts').innerHTML = Array.from({ length: 22 }, (_, i) => `<i class="abs" id="pt${i}" style="width:10px;height:10px;border-radius:50%;background:#E8B86A;opacity:.45;display:block"></i>`).join('');
 const PARTS = Array.from({ length: 22 }, () => [rnd() * 1080, rnd() * 1920, 6 + rnd() * 18, rnd() * 6]);
 $('bars').innerHTML = Array.from({ length: 46 }, (_, i) => `<i class="abs" id="br${i}" style="left:${30 + i * 17.6}px;top:95px;width:9px;border-radius:5px;background:#E07B00;display:block"></i>`).join('');
-$('mrow').innerHTML = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'].map(v => `<svg id="ms${v}" width="60" height="60" viewBox="-30 -30 60 60" style="opacity:.25">${mouthSVG(v === 'A' ? 'B' : v)}</svg>`).join('');
+const q0 = MP.one.m_eh;
+$('mrow').innerHTML = ['m_closed', ...SHAPES].map(n => `<div id="ms_${n}" style="width:${q0.w * 1.4}px;height:${q0.h * 1.4}px;border-radius:14px;overflow:hidden;opacity:.3;position:relative;background:url(../avatar/one.png) ${-q0.x * 1.4}px ${-q0.y * 1.4}px / ${444 * 1.4}px ${444 * 1.4}px">` +
+  (n === 'm_closed' ? '' : `<img src="../avatar/mouths/one_${n}.png" style="position:absolute;left:0;top:0;width:100%;height:100%">`) + '</div>').join('');
 $('chk5').innerHTML = ['−14 LUFS', 'pace ✓', 'transcript ✓'].map((s, i) => `<div id="ck${i}" class="chip" style="position:relative;font-size:30px">${s}</div>`).join('');
 $('orbit').innerHTML = ['📱', '🎬', '📈', '💼', '🎭'].map((e, i) => `<div class="abs" id="ob${i}" style="width:96px;height:96px;border-radius:50%;background:#fff;box-shadow:0 8px 24px rgba(60,40,10,.15);display:flex;align-items:center;justify-content:center;font-size:48px">${e}</div>`).join('');
 const HALF = Array.from({ length: 20 * 36 }, (_, i) => i);
@@ -219,7 +224,7 @@ $('glitch').innerHTML = Array.from({ length: 7 }, (_, i) => `<i class="abs" id="
 
 const LOCK = ['shape  9:16 · 39 s', 'hook   first word 0.0 s', 'voice  deepak', 'look   cream · amber', 'end    Comment VIDEOS'];
 const TY1 = '/product-focus-videos make a reel';
-const TY5 = ['$ write script     ✓ 101 words', '$ record voice     ✓ 36.7 s', '$ lip-sync          ✓ 221 mouth cues', '$ render + check   ✓ 1,170 frames'];
+const TY5 = ['$ write script     ✓ 101 words', '$ record voice     ✓ 36.7 s', '$ lip-sync          ✓ 221 real mouths', '$ render + check   ✓ 1,170 frames'];
 
 window.render = (t) => {
   // camera drift + push-in, snap zooms on accent words, shake on stamps
@@ -279,6 +284,8 @@ window.render = (t) => {
   $('x4').style.transform = `rotate(-5deg) scaleX(${inn(t, 19.1, 0.2)})`; $('bb4').style.opacity = t > 19.1 ? 0.5 : 1;
   [19.68, 20.4, 21.5, 23.2].forEach((at, i) => { const f = $('f' + i); const p = clamp((t - at) / 0.4);
     f.style.opacity = clamp((t - at) / 0.08); f.style.transform = `perspective(1200px) rotateX(${(1 - back(p)) * 85}deg) scale(${0.9 + 0.1 * ease(p)})`; });
+  const LOOKS = ['founder', 'creator', 'cool', 'pro', 'thinker', 'entrepreneur', 'comedian', 'rockstar'];
+  const lk = LOOKS[Math.max(0, Math.floor((t - 23.2) / 0.28)) % 8]; LOOKS.forEach(l => { $('lk_' + l).style.opacity = l === lk ? 1 : 0; });
   $('me').style.transform = `translateY(${(1 - pop(t, 23.9, 0.35)) * 120}px) rotate(${Math.sin(t * 4) * 3}deg)`;
 
   // 5 · it does the work: terminal types, voice bars, lip-sync counter, checks
@@ -291,8 +298,8 @@ window.render = (t) => {
     const b = $('br' + i); b.style.height = h + 'px'; b.style.transform = `translateY(${-h / 2}px)`; }
   $('lp').style.opacity = inn(t, 27.36, 0.2); $('lp').style.transform = `translateY(${(1 - inn(t, 27.36, 0.3)) * 60}px)`;
   $('cnt').textContent = Math.round(clamp((t - 27.4) / 2.2) * 101);
-  const cv = cueAt(t); ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'].forEach(v => { $('ms' + v).style.opacity = (cv === v && t > 27.36) ? 1 : 0.25;
-    $('ms' + v).style.transform = `scale(${cv === v && t > 27.36 ? 1.25 : 1})`; });
+  const cv = VIS[cueAt(t)] || 'm_closed'; ['m_closed', ...SHAPES].forEach(n => { const on = cv === n && t > 27.36; $('ms_' + n).style.opacity = on ? 1 : 0.3;
+    $('ms_' + n).style.transform = `scale(${on ? 1.12 : 1})`; });
   [29.2, 29.52, 29.84].forEach((at, i) => { const c = $('ck' + i); c.style.opacity = clamp((t - at) / 0.08); c.style.transform = `scale(${pop(t, at, 0.3)})`; });
 
   // 6 · versions → APPROVED → STYLE-LOCK + orbiting formats
@@ -325,12 +332,12 @@ window.render = (t) => {
   const sq = pop(t, pAt, 0.25); const bob = Math.sin(t * 2.4) * 6; const sc = 1.12;
   $('avwrap').style.transform = `translate(${avxAt(t) - 222 * (sc - 1) * 0}px, ${1920 - 444 * sc + 6 + bob}px)`;
   $('av').style.transform = `scale(${sc * (0.94 + 0.06 * sq)}, ${sc * (1.05 - 0.05 * sq)}) rotate(${Math.sin(t * 1.7) * 1.2}deg)`;
-  const m = MOUTH[pose]; const v = t < 36.85 ? cueAt(t) : 'X';
-  $('mouth').style.transform = `translate(${m[0] - 60}px, ${m[1] - 40}px)`; $('mg').innerHTML = mouthSVG(v);
+  const v = t < 36.85 ? VIS[cueAt(t)] : null;
+  POSES.forEach(p => SHAPES.forEach(n => { $('mp_' + p + '_' + n).style.opacity = (p === pose && n === v) ? 1 : 0; }));
 };
 window.ready = Promise.all([
   Promise.resolve().then(() => { WORDS = window.WORDS_DATA; CUES = window.CUES_DATA; }),
-  ...POSES.map(p => new Promise(r => { const im = $('p_' + p); im.complete ? r() : (im.onload = r, im.onerror = r); })),
+  ...[...document.images].map(im => new Promise(r => { im.complete ? r() : (im.onload = r, im.onerror = r); })),
   document.fonts.ready]);
 </script>
 </body>

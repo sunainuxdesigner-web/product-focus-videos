@@ -53,4 +53,4 @@ If it's unclear, ask **which platform and who will watch it**.
 - **Checks:** `references/shared/tools/check.sh`, a transcript, banned words, the real-product list.
 - **Never post or commit** unless asked; ask before downloads or spending credits; keep private data private; log every video in the brain.
 
-**Templates** (`references/templates/`): `script-sheet.md`, `series-plan.md`, `episode-brief.md`, `video-brief.md`, `style-lock.md`. **Tools** (`references/shared/tools/`): `render-film.mjs`, `mix.sh`, `check.sh`, `synth_kit.py`, `sfx_kit.py`, `distractatron.py`, `avatar_cut.py` (pose sheet → transparent poses).
+**Templates** (`references/templates/`): `script-sheet.md`, `series-plan.md`, `episode-brief.md`, `video-brief.md`, `style-lock.md`. **Tools** (`references/shared/tools/`): `render-film.mjs`, `mix.sh`, `check.sh`, `synth_kit.py`, `sfx_kit.py`, `distractatron.py`, `avatar_cut.py` (pose sheet → transparent poses), `mouth_fit.py` (real drawn mouths fitted onto every pose for lip-sync).

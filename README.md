@@ -8,7 +8,7 @@
 
 [![The 39-second intro reel: a cartoon avatar made from one photo explains the skills](media/intro-reel/preview.gif)](media/intro-reel/intro-reel.mp4)
 
-▶️ **[Watch the intro reel (MP4, 39 s, 9:16)](media/intro-reel/intro-reel.mp4).** A talking cartoon made from one photo with `product-focus-avatar`: 8 poses, every word lip-synced, 16 motion effects, one sound per on-screen event, and nothing still for more than a second. The voice is deepak. Source: [`media/intro-reel/source/`](media/intro-reel/source/).
+▶️ **[Watch the intro reel (MP4, 39 s, 9:16)](media/intro-reel/intro-reel.mp4).** A talking cartoon made from photos with `product-focus-avatar` (art from ChatGPT, everything else in code): 8 poses, 8 looks, its own drawn mouths swapped in on every word, 16 motion effects, one sound per on-screen event, and nothing still for more than a second. The voice is deepak. Source: [`media/intro-reel/source/`](media/intro-reel/source/).
 
 ---
 
@@ -139,7 +139,7 @@ Ten folders, one per skill. Each has a `SKILL.md` (the instructions) and a `refe
 | `shared/voices.json` | The six starter voices (section 9) |
 | `shared/SKILL-MAP.md` | Other skills that can help, if you have them installed |
 | `shared/BRAND-BRAIN-TEMPLATE.md` | The form Claude fills in about your product |
-| `shared/tools/` | `render-film.mjs` (draws frames), `mix.sh` (mixes and encodes), `check.sh` (checks the video), `synth_kit.py` (music), `sfx_kit.py` (sound effects), `distractatron.py` (finds boring still moments), `avatar_cut.py` (cuts a pose sheet into transparent poses) |
+| `shared/tools/` | `render-film.mjs` (draws frames), `mix.sh` (mixes and encodes), `check.sh` (checks the video), `synth_kit.py` (music), `sfx_kit.py` (sound effects), `distractatron.py` (finds boring still moments), `avatar_cut.py` (cuts a pose sheet into transparent poses), `mouth_fit.py` (fits your real drawn mouths onto every pose) |
 | `templates/` | `script-sheet.md`, `series-plan.md`, `episode-brief.md`, `video-brief.md`, `style-lock.md` |
 
 **What Claude creates in your product's folder** (nothing is created outside it):
@@ -351,8 +351,9 @@ Characters are optional. Claude asks about them in the kickoff, and again the fi
 
 1. **Claude asks first:** whose face (yours, or someone who said yes), where the art comes from, the outfit, your on-screen handle, the voice and the video.
 2. **You make the pose sheet** where it's free for you: Claude writes the exact prompt, you upload your photo to ChatGPT, Gemini or Canva and paste it. You get 8 poses on a magenta background (one finger up, pointing, thinking, shocked, waving, phone, thumbs up, wink). Already have an image API connected (for example Higgsfield)? Claude can do it there, after telling you the cost. No photo? Claude draws an original character in code.
-3. **Claude does the rest:** cuts the poses (`avatar_cut.py`), finds each mouth, lip-syncs every word, builds the reel with motion effects and sound, checks the pace, and shows you stills before the full render.
-4. **New outfit later?** Send a new sheet; the same reel re-renders with it.
+3. **One more image for real lip-sync:** Claude gives you a second prompt that redraws one pose 4 times with only the mouth changing (closed, "eh", "ah", "oo").
+4. **Claude does the rest:** cuts the poses (`avatar_cut.py`), fits your drawn mouths onto every pose (`mouth_fit.py`), lip-syncs every word, builds the reel with motion effects and sound, checks the pace, and shows you stills before the full render.
+5. **New outfit later?** Send a new sheet; the same reel re-renders with it.
 
 ```
 /product-focus-avatar

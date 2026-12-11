@@ -42,14 +42,26 @@ Bottom row: 5 waving, 6 holding a phone, 7 thumbs up, 8 winking with two finger-
 No text, no captions, no watermark, no border lines between cells.
 ```
 
+### The mouth-shapes prompt (do this too: it makes the lip-sync look real)
+
+Attach one front-facing pose from the sheet, cropped to one cell:
+
+```
+Keep this image exactly the same: same face, pose, outfit, lines, colours and framing. A 4 by 1 grid of four copies where ONLY the mouth changes:
+1 closed, soft smile  2 slightly open showing the top teeth, as if saying "eh"  3 wide open, as if saying "ah"  4 small and round, as if saying "oo".
+Flat pure magenta background (#FF00FF), no text, no borders.
+```
+
+The face shown in the mouth strip can be any front-facing cell. `mouth_fit.py` fits it onto every pose. If the face is turned in a pose, make a second strip from that pose.
+
 **Check the sheet before cutting:** 8 cells, same face and outfit in all, mouths closed, flat magenta with no magenta on the character. If one pose drifts, ask for that pose again rather than accepting it.
 
 ## Build
 
 1. **Cut the poses:** `python references/shared/tools/avatar_cut.py sheet.png avatar/` → `one.png … wink.png`, `poses.json` and two check sheets (light and dark). Look at both: no magenta fringe, nothing clipped. Grids other than 4×2 take `cols rows names`.
-2. **Find the mouths:** crop a gridded close-up of each pose's face and note the mouth centre in pose pixels. Save it in the cast entry (`video-brain/cast/<id>/mouths.json`).
+2. **Fit the real mouths:** cut the mouth strip too (`avatar_cut.py strip.png mouths/ 4 1 m_closed,m_eh,m_ah,m_oo`). Measure the mouth centre and a patch size (lips plus a little beard) in the closed cell from a gridded close-up. Then run `python references/shared/tools/mouth_fit.py poses/ mouths/ fit/ m_closed <cx> <cy> <w> <h>`. For every pose it finds the face (it refits poses where hands hide the face near the other poses), then writes a scaled, colour-matched, feathered patch per mouth shape plus `mouths.json` with where each goes. **Look at `check-mouths.png`** (one row per pose: closed, eh, ah, oo) before rendering. Never draw generic mouths over the art: they look pasted on. Save the fit in the cast entry (`video-brain/cast/<id>/`).
 3. **Voice:** generate or record the line. Get word timings (Whisper with word timestamps, or the TTS word timings), and align them to the exact script spelling so captions never show a mishearing.
-4. **Lip-sync:** run Rhubarb on a 16 kHz mono WAV with the script as dialog text (`rhubarb -f json -d script.txt voice.wav`). Draw the mouth shapes (A–H, X = rest) as a small overlay at each pose's mouth point; X shows the art's own closed mouth.
+4. **Lip-sync:** run Rhubarb on a 16 kHz mono WAV with the script as dialog text (`rhubarb -f json -d script.txt voice.wav`). Map Rhubarb's shapes to the drawn mouths: X and A → the pose's own closed mouth; B, G, H → `eh`; C, D → `ah`; E, F → `oo`. Show the pose, and on top only the patch for the current shape (opacity 0/1, no fades). Crop the mouth from 1 s of rendered frames and look at it before the full render.
 5. **Page:** a 1080×1920 HTML page (`PIPELINE.md` contract). The avatar stands bottom-centre, swaps poses on the beat of the words (a quick squash-pop on each swap) and walks a little between sections. Captions sit above the avatar with the spoken word highlighted. Choose effects from `MOTION-EFFECTS.md` that each explain one line.
 6. **Sound:** a ducked 120 bpm bed and one SFX per on-screen event (`SOUND.md`, `MOTION-EFFECTS.md` → "Sound events").
 7. **Stills first:** render 6–12 stills at key moments and look at them before the full render (overlaps, safe zones, faces cut off).
