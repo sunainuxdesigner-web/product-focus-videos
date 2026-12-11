@@ -7,13 +7,23 @@ Read `references/shared/CAST.md` (the rules, the entry format and the edge cases
 1. **Which product?** Ask it if there's more than one product or it isn't obvious from the folder. Load that product's `video-brain/CAST.md`. If there isn't one, create it from the entry format in `CAST.md`.
 2. **What's the job?** Add, edit, audition a voice, retire, list, or prepare the cast for a series.
 
+## No characters yet? Three ways in
+
+If the cast is empty, ask once: **"Do you already have characters or a mascot? If not, do you want one: no characters, Claude creates an original one, or suggest some?"** Follow the table in `CAST.md` → "Three ways to get a character".
+
+- **Claude creates one:** ask the four quick questions (kind, job, personality, audience). Then draw three original directions as layered SVG rigs in the product's colours, show them on a sheet, refine the chosen one into three poses with blinks and lip-sync mouths, and save it to `video-brain/cast/<id>/`.
+- **They have one:** collect the files and check them.
+
+Either way, finish with the voice audition, the screen test and approval, below.
+
 ## Add a character
 
 1. **Interview the founder** with the eight questions in `CAST.md` → "Adding a new character". Ask them in **one message**, with a suggested answer for each. Use the tool's question UI if there is one.
 2. **Check the art.**
    - List the files and the poses and expressions available.
    - Check transparent edges on a light and a dark stage.
-   - List missing poses as a request. **Never draw or AI-generate the character** unless the founder asks for it and approves the result.
+   - List missing poses as a request. **Never draw or AI-generate the character** unless the founder chose "create one" and approves the result.
+   - **If Claude is creating the character,** this step is the three-direction sheet → the founder picks → three poses.
 3. **Audition the voice.**
    - Generate the same 1–2 lines in 2–3 candidate voices (`SOUND.md` → voices). For a two-character duo on one voice, also try the pitch and speed split.
    - Say the credit cost first and keep inside the budget the founder set.

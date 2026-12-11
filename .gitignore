@@ -2,9 +2,15 @@
 __pycache__/
 *.pyc
 node_modules/
-*.mp4
 *.mov
 *.wav
+*.png
+*.mp4
 *.mp3
 *.jpg
-*.png
+*.gif
+!voices/*.mp3
+!media/**/*.mp4
+!media/**/*.mp3
+!media/**/*.jpg
+!media/**/*.gif

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Product Focus Videos: how it works</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0B0D12; }
+  body { font-family: -apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; color: #F4F5F7; }
+  .scene { position: absolute; inset: 0; opacity: 0; }
+  .kick { position: absolute; left: 140px; top: 96px; font-size: 26px; letter-spacing: .18em; text-transform: uppercase; color: #FFB547; font-weight: 700; }
+  .bar { position: absolute; left: 0; bottom: 0; height: 8px; background: #FFB547; }
+  .mono { font-family: "SF Mono", Menlo, Consolas, monospace; }
+  .h1 { font-size: 118px; font-weight: 800; letter-spacing: -.035em; line-height: 1.02; }
+  .h2 { font-size: 76px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
+  .amber { color: #FFB547; } .green { color: #3DDC84; } .dim { color: #8A90A0; }
+  .card { position: absolute; background: #151924; border: 2px solid #252B3A; border-radius: 28px; }
+  .chip { position: absolute; padding: 16px 26px; border-radius: 18px; background: #1B2030; border: 2px solid #2E3548; font-size: 28px; font-weight: 600; white-space: nowrap; }
+  .chip b { color: #FFB547; font-weight: 700; }
+  .q { position: absolute; left: 0; right: 0; height: 104px; display: flex; align-items: center; justify-content: space-between; padding: 0 44px; border-bottom: 2px solid #252B3A; font-size: 36px; }
+  .q .a { padding: 12px 24px; border-radius: 14px; background: #2A2112; color: #FFB547; font-weight: 700; font-size: 32px; }
+  .step { position: absolute; top: 300px; width: 380px; height: 470px; }
+  .step .ic { position: absolute; left: 30px; right: 30px; top: 30px; height: 300px; border-radius: 18px; background: #0F121A; overflow: hidden; }
+  .step .lb { position: absolute; left: 34px; bottom: 40px; font-size: 44px; font-weight: 800; letter-spacing: -.02em; }
+  .step .nb { position: absolute; right: 34px; bottom: 46px; font-size: 30px; color: #8A90A0; font-weight: 700; }
+  .chk { position: absolute; left: 0; height: 120px; display: flex; align-items: center; gap: 34px; font-size: 54px; font-weight: 700; }
+  .tick { width: 76px; height: 76px; border-radius: 50%; background: #3DDC84; color: #0B0D12; display: flex; align-items: center; justify-content: center; font-size: 46px; font-weight: 900; }
+  .ver { position: absolute; top: 330px; width: 330px; height: 420px; }
+  .ver .vt { position: absolute; left: 34px; top: 28px; font-size: 40px; font-weight: 800; }
+  .ver .vn { position: absolute; left: 34px; right: 34px; top: 100px; font-size: 26px; line-height: 1.5; color: #B9BFCC; }
+  .stamp { position: absolute; padding: 14px 30px; border: 6px solid #3DDC84; color: #3DDC84; border-radius: 16px; font-size: 44px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+
+<!-- 1 · hook -->
+<div class="scene" id="s1">
+  <div class="kick">Product Focus Videos</div>
+  <div class="h1" id="h1a" style="position:absolute;left:140px;top:330px">Want a video of your product,</div>
+  <div class="h1 amber" id="h1b" style="position:absolute;left:140px;top:470px">without editing anything?</div>
+  <div id="h1x" style="position:absolute;left:140px;top:700px;font-size:40px" class="dim">No timeline. No editor. No stock footage.</div>
+</div>
+
+<!-- 2 · install -->
+<div class="scene" id="s2">
+  <div class="kick">1 · Run one command</div>
+  <div class="card" id="term" style="left:140px;top:200px;width:1000px;height:700px;background:#0F121A">
+    <div style="position:absolute;left:30px;top:26px;display:flex;gap:14px"><i style="width:22px;height:22px;border-radius:50%;background:#FF5F57;display:block"></i><i style="width:22px;height:22px;border-radius:50%;background:#FEBC2E;display:block"></i><i style="width:22px;height:22px;border-radius:50%;background:#28C840;display:block"></i></div>
+    <div class="mono" style="position:absolute;left:44px;top:100px;right:40px;font-size:30px;line-height:1.75">
+      <div><span class="green">$</span> <span id="cmd"></span><span id="cur" style="background:#F4F5F7;color:#0F121A">&nbsp;</span></div>
+      <div id="o1" style="opacity:0">Installing Product Focus Videos (8 skills) ...</div>
+      <div id="o2" style="opacity:0">&nbsp;&nbsp;<span class="green">✓</span> Claude Code&nbsp;&nbsp;→&nbsp;&nbsp;~/.claude/skills</div>
+      <div id="o3" style="opacity:0">&nbsp;&nbsp;<span class="green">✓</span> Codex&nbsp;&nbsp;→&nbsp;&nbsp;~/.codex/skills</div>
+      <div id="o4" style="opacity:0;margin-top:24px">✅ Everything is done. Product Focus Videos is installed.</div>
+    </div>
+  </div>
+  <div id="chips"></div>
+</div>
+
+<!-- 3 · questions -->
+<div class="scene" id="s3">
+  <div class="kick">2 · Answer a few questions</div>
+  <div class="card" style="left:360px;top:220px;width:1200px;height:520px;overflow:hidden" id="qcard">
+    <div class="q" id="q0" style="top:52px">What are we making?<span class="a">An Instagram reel</span></div>
+    <div class="q" id="q1" style="top:156px">Which voice?<span class="a">Sarah</span></div>
+    <div class="q" id="q2" style="top:260px">Characters?<span class="a">Create one for us</span></div>
+    <div class="q" id="q3" style="top:364px;border:0">How much on your own?<span class="a">Show me the script first</span></div>
+  </div>
+  <div style="position:absolute;left:360px;top:790px;font-size:34px" class="dim">Asked once, in one message, each with a suggested answer.</div>
+</div>
+
+<!-- 4 · build -->
+<div class="scene" id="s4">
+  <div class="kick">3 · Claude builds it</div>
+  <div class="card step" id="st0" style="left:140px"><div class="ic" id="ic0"></div><div class="lb">Capture</div><div class="nb">01</div></div>
+  <div class="card step" id="st1" style="left:560px"><div class="ic" id="ic1"></div><div class="lb">Script</div><div class="nb">02</div></div>
+  <div class="card step" id="st2" style="left:980px"><div class="ic" id="ic2"></div><div class="lb">Voice</div><div class="nb">03</div></div>
+  <div class="card step" id="st3" style="left:1400px"><div class="ic" id="ic3"></div><div class="lb">Render</div><div class="nb">04</div></div>
+  <div id="sub4" style="position:absolute;left:140px;top:840px;font-size:40px;font-weight:600"></div>
+</div>
+
+<!-- 5 · checks -->
+<div class="scene" id="s5">
+  <div class="kick">4 · It checks its own work</div>
+  <div style="position:absolute;left:300px;top:250px;width:1400px;height:600px">
+    <div class="chk" id="c0" style="top:0"><span class="tick">✓</span>Loudness at −14 LUFS</div>
+    <div class="chk" id="c1" style="top:140px"><span class="tick">✓</span>Never still for more than 3 seconds</div>
+    <div class="chk" id="c2" style="top:280px"><span class="tick">✓</span>Transcript matches the script</div>
+    <div class="chk" id="c3" style="top:420px"><span class="tick">✓</span>Only your real product on screen</div>
+  </div>
+</div>
+
+<!-- 6 · versions + lock -->
+<div class="scene" id="s6">
+  <div class="kick">5 · You approve, it becomes your style</div>
+  <div class="card ver" id="v0" style="left:140px"><div class="vt">v1</div><div class="vn">“Hook is slow.”<br>“Music too loud.”</div></div>
+  <div class="card ver" id="v1" style="left:510px"><div class="vt">v2</div><div class="vn">Hook at 0.0 s<br>Music −20 dB<br>“Bigger captions.”</div></div>
+  <div class="card ver" id="v2" style="left:880px;border-color:#3DDC84"><div class="vt">v3</div><div class="vn">Captions 64 px<br>All notes fixed</div><div class="stamp" id="stamp" style="left:40px;top:300px">Approved</div></div>
+  <div class="card" id="lock" style="left:1290px;top:250px;width:520px;height:580px;background:#0F121A">
+    <div class="mono amber" style="position:absolute;left:34px;top:30px;font-size:26px">video-brain/STYLE-LOCK.md</div>
+    <div class="mono" id="lockl" style="position:absolute;left:34px;top:96px;right:30px;font-size:27px;line-height:1.85;color:#D6DAE3"></div>
+  </div>
+</div>
+
+<!-- 7 · end -->
+<div class="scene" id="s7">
+  <div class="h1" id="e1" style="position:absolute;left:0;right:0;top:300px;text-align:center">Product Focus Videos</div>
+  <div class="h2 amber" id="e2" style="position:absolute;left:0;right:0;top:450px;text-align:center">Free on GitHub</div>
+  <div class="mono" id="e3" style="position:absolute;left:0;right:0;top:600px;text-align:center;font-size:36px;color:#D6DAE3">github.com/sunainuxdesigner-web/product-focus-videos</div>
+  <div id="e4" style="position:absolute;left:0;right:0;top:690px;text-align:center;font-size:32px" class="dim">8 skills · Claude Code · Codex · any Agent Skills tool</div>
+</div>
+
+<div class="bar" id="bar"></div>
+
+<script>
+window.DURATION = 25.0;
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = (x) => { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+const back = (x) => { x = clamp(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const inn = (t, at, d = 0.22) => ease((t - at) / d);
+
+// scene windows [start, end]
+const S = [[0, 3.5], [3.5, 8.55], [8.55, 10.12], [10.12, 16.0], [16.0, 17.3], [17.3, 20.3], [20.3, 25.01]];
+const CMD = 'curl -fsSL …/product-focus-videos/main/install.sh | bash';
+const SK = ['<b>Start here</b> · videos', '<b>Plan</b> · hooks and scripts', '<b>Reels</b> · Shorts, TikTok', '<b>Product</b> videos',
+            '<b>Investor</b> videos', '<b>LinkedIn</b> / X videos', '<b>Founder</b> footage edits', '<b>Characters</b> and mascots'];
+$('chips').innerHTML = SK.map((s, i) => `<div class="chip" id="k${i}" style="left:1200px;top:${200 + i * 88}px">${s}</div>`).join('');
+const LOCK = ['Shape: 9:16 · 30 s', 'Hook: first word at 0.0 s', 'Voice: sarah', 'Music: −20 dB under voice', 'Captions: 64 px', 'End: Comment WORD'];
+
+// step icons
+$('ic0').innerHTML = `<div style="position:absolute;left:40px;top:44px;right:40px;bottom:44px;border:3px solid #2E3548;border-radius:12px">
+  <div style="height:34px;border-bottom:3px solid #2E3548"></div>
+  <div style="margin:22px;height:18px;width:60%;background:#2E3548;border-radius:6px"></div>
+  <div style="margin:0 22px;height:18px;width:40%;background:#2E3548;border-radius:6px"></div>
+  <div style="margin:22px;height:44px;width:46%;background:#FFB547;border-radius:10px"></div></div>
+  <div id="flash" style="position:absolute;inset:0;background:#fff;opacity:0"></div>
+  <div id="brk" style="position:absolute;left:24px;top:28px;right:24px;bottom:28px;border:4px dashed #FFB547;border-radius:14px;opacity:0"></div>`;
+$('ic1').innerHTML = `<div class="mono" id="scr" style="position:absolute;left:24px;top:24px;right:20px;font-size:21px;line-height:1.7;color:#D6DAE3"></div>`;
+$('ic2').innerHTML = Array.from({ length: 24 }, (_, i) => `<i id="w${i}" style="position:absolute;bottom:150px;left:${22 + i * 13.3}px;width:8px;border-radius:4px;background:#FFB547;display:block"></i>`).join('');
+$('ic3').innerHTML = `<div id="strip" style="position:absolute;top:80px;left:0;height:140px;display:flex;gap:12px">${Array.from({ length: 14 }, (_, i) =>
+  `<div style="width:100px;height:140px;border-radius:10px;background:${['#1B2030', '#2A2112', '#13261C'][i % 3]};border:2px solid #2E3548;flex:none"></div>`).join('')}</div>
+  <div class="mono" id="pct" style="position:absolute;left:24px;bottom:24px;font-size:24px;color:#3DDC84"></div>`;
+const SCRIPT = ['0.0s  HOOK', '“Want a video of', ' your product…”', '3.5s  INSTALL', '8.6s  QUESTIONS', '10s   BUILD'];
+
+window.render = (t) => {
+  // scene visibility with quick slide transitions
+  S.forEach(([a, b], i) => {
+    const el = $('s' + (i + 1)); const vin = i === 0 ? 1 : ease((t - a) / 0.25); const vout = i === S.length - 1 ? 0 : ease((t - b + 0.12) / 0.22);
+    const on = t >= a - 0.001 && t < b + 0.12;
+    el.style.opacity = on ? Math.min(vin, 1 - vout) : 0;
+    el.style.transform = `translateX(${(1 - vin) * 90 - vout * 90}px)`;
+  });
+  $('bar').style.width = (t / window.DURATION * 1920) + 'px';
+
+  // 1 · hook (line 1 fully formed at frame 0)
+  $('h1a').style.transform = `scale(${1 + t * 0.012})`; $('h1a').style.transformOrigin = 'left center';
+  $('h1b').style.opacity = inn(t, 1.8); $('h1b').style.transform = `translateY(${(1 - inn(t, 1.8)) * 40}px)`;
+  $('h1x').style.opacity = inn(t, 2.7);
+
+  // 2 · install
+  const n = Math.floor(clamp((t - 3.55) / 1.1) * CMD.length); $('cmd').textContent = CMD.slice(0, n);
+  $('cur').style.opacity = (t > 4.7 || Math.floor(t * 3) % 2 === 0) ? (t > 4.7 ? 0 : 1) : 0;
+  [[4.85, 'o1'], [5.35, 'o2'], [5.75, 'o3'], [7.75, 'o4']].forEach(([at, id]) => { $(id).style.opacity = inn(t, at, 0.15); });
+  SK.forEach((_, i) => { const p = back((t - (5.05 + i * 0.3)) / 0.3); const k = $('k' + i);
+    k.style.opacity = clamp((t - (5.05 + i * 0.3)) / 0.1); k.style.transform = `translateX(${(1 - p) * 120}px) scale(${0.85 + 0.15 * p})`; });
+
+  // 3 · questions
+  for (let i = 0; i < 4; i++) { const at = 8.7 + i * 0.3; const q = $('q' + i); q.style.opacity = inn(t, at, 0.15);
+    q.querySelector('.a').style.transform = `scale(${0.6 + 0.4 * back((t - at - 0.08) / 0.25)})`; q.querySelector('.a').style.opacity = clamp((t - at - 0.08) / 0.1); }
+
+  // 4 · build: each step lights on its word
+  const lit = [10.5, 12.35, 13.45, 14.7];
+  lit.forEach((at, i) => { const s = $('st' + i); const p = inn(t, at, 0.25);
+    s.style.borderColor = p > 0.5 ? '#FFB547' : '#252B3A'; s.style.transform = `translateY(${-p * 24}px)`; s.style.opacity = 0.45 + 0.55 * p; });
+  $('flash').style.opacity = clamp(1 - Math.abs(t - 10.75) / 0.12) * 0.85;
+  $('brk').style.opacity = inn(t, 10.5, 0.2); $('brk').style.transform = `scale(${1.15 - 0.15 * inn(t, 10.5, 0.3)})`;
+  const lines = Math.floor(clamp((t - 12.35) / 1.3) * SCRIPT.length); $('scr').innerHTML = SCRIPT.slice(0, lines).map((l, i) => i % 3 === 0 ? `<span class="amber">${l}</span>` : l).join('<br>');
+  for (let i = 0; i < 24; i++) { const live = t > 13.45 ? 1 : 0.15; const h = 14 + live * (40 + 80 * Math.abs(Math.sin(t * 9 + i * 0.7) * Math.cos(t * 3.1 + i * 1.3)));
+    $('w' + i).style.height = h + 'px'; $('w' + i).style.transform = `translateY(${h / 2}px)`; }
+  $('strip').style.transform = `translateX(${-Math.max(0, t - 14.7) * 260}px)`;
+  $('pct').textContent = t > 14.7 ? `rendering… ${Math.min(100, Math.round((t - 14.7) / 1.1 * 100))}%` : '';
+  const sub = t < 12.35 ? 'Your real product, captured from the running app' : t < 13.45 ? 'A timed script, hook first' : t < 14.7 ? 'The voice, generated for you' : 'Every frame rendered in code';
+  $('sub4').textContent = sub; $('sub4').style.opacity = t > 10.3 ? 1 : 0;
+
+  // 5 · checks
+  for (let i = 0; i < 4; i++) { const at = 16.1 + i * 0.28; const c = $('c' + i); c.style.opacity = inn(t, at, 0.12);
+    c.querySelector('.tick').style.transform = `scale(${back((t - at) / 0.22)})`; }
+
+  // 6 · versions + lock
+  [17.4, 17.75, 18.1].forEach((at, i) => { const v = $('v' + i); const p = back((t - at) / 0.3); v.style.opacity = clamp((t - at) / 0.12);
+    v.style.transform = `translateY(${(1 - p) * 80}px)`; });
+  const sp = (t - 18.24) / 0.18; $('stamp').style.opacity = clamp(sp * 3); $('stamp').style.transform = `rotate(-8deg) scale(${sp < 1 ? 1.8 - 0.8 * clamp(sp) : 1})`;
+  const lp = inn(t, 18.55, 0.3); $('lock').style.opacity = lp; $('lock').style.transform = `translateX(${(1 - lp) * 100}px)`;
+  const ll = Math.floor(clamp((t - 18.7) / 1.3) * LOCK.length); $('lockl').innerHTML = LOCK.slice(0, ll).join('<br>');
+
+  // 7 · end
+  $('e1').style.transform = `scale(${1 + (t - 20.3) * 0.008})`;
+  $('e2').style.opacity = inn(t, 21.95, 0.2); $('e2').style.transform = `translateY(${(1 - inn(t, 21.95, 0.3)) * 30}px)`;
+  const u = 'github.com/sunainuxdesigner-web/product-focus-videos'; $('e3').textContent = u.slice(0, Math.floor(clamp((t - 22.4) / 0.9) * u.length));
+  $('e4').style.opacity = inn(t, 23.4, 0.3);
+};
+window.ready = document.fonts.ready;
+</script>
+</body>
+</html>

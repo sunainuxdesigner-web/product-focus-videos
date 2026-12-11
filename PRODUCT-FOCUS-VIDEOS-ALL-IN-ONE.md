@@ -28,12 +28,12 @@ You've installed the skills (`./install.sh` or the one-line curl). Open **Claude
 /product-focus-videos
 
 Get ready to make videos for the product in this folder.
-1. Read the product-focus-videos skill and everything in its references (rules, workflow, cast, craft, pipeline, sound, skill map, templates).
+1. Read the product-focus-videos skill and everything in its references (rules, workflow, cast, craft, pipeline, sound, voices, skill map, templates).
 2. Build the brand brain (video-brain/BRAND-BRAIN.md) from this repo and the live site [YOUR URL]: name and pronunciation, colours, fonts, logo, who it's for, what's LIVE today and what isn't. Never guess.
 3. Check for video-brain/CAST.md (characters/mascots) and video-brain/STYLE-LOCK.md (approved patterns) and load them if they exist.
 4. Find where the real product can be captured and test one screenshot.
 5. Check the video tools and the voice options you can use (connector, API key or a free local voice).
-6. Ask me the kickoff questions you can't answer yourself — in one message, with a suggested answer for each — including how much you should do on your own and my credit budget.
+6. Ask me the kickoff questions you can't answer yourself — in one message, with a suggested answer for each — including characters (do I have any, or should you create one?), voice, how much you should do on your own, and my credit budget.
 Then reply "done" and ask which video to make first.
 ```
 
@@ -96,11 +96,18 @@ Plan a [reel series / content month / launch] for [product] aimed at [who]. Give
 
 Characters are saved per product in `video-brain/CAST.md`. Every video uses the cast of the product it's for, and casts never mix between products.
 
+**No characters yet?** Claude asks: *do you already have characters or a mascot? If not, do you want one?* Answer with one of these:
+
+- "No characters": nothing is added.
+- "We have them, files are in [folder]": your art is used as it is, never redrawn.
+- "Create one for us: a [kind], [personality]": Claude designs three original options in code, you pick one, then it makes poses, a voice audition and a screen test.
+- "Not sure": you get three ideas to pick from.
+
 ### Add a character (the first one, or another one later)
 
 ```
 /product-focus-cast
-Add a character for [product]: [name], a [kind: cartoon person / animal / 3D mascot / object] who is the [sceptic / believer / guide / narrator]. Art is in [folder] (or tell me the poses to commission). Audition 2–3 voices for them within [credit budget], then make a 10–15 s screen test with the rest of the cast and the real product.
+Add a character for [product]: [name], a [kind: cartoon person / animal / 3D mascot / object] who is the [sceptic / believer / guide / narrator]. Art is in [folder] — or create an original one for us (show me three designs first). Audition 2–3 voices for them within [credit budget], then make a 10–15 s screen test with the rest of the cast and the real product.
 ```
 
 ### Use the cast in a video
@@ -702,13 +709,23 @@ Read `references/shared/CAST.md` (the rules, the entry format and the edge cases
 1. **Which product?** Ask it if there's more than one product or it isn't obvious from the folder. Load that product's `video-brain/CAST.md`. If there isn't one, create it from the entry format in `CAST.md`.
 2. **What's the job?** Add, edit, audition a voice, retire, list, or prepare the cast for a series.
 
+## No characters yet? Three ways in
+
+If the cast is empty, ask once: **"Do you already have characters or a mascot? If not, do you want one: no characters, Claude creates an original one, or suggest some?"** Follow the table in `CAST.md` → "Three ways to get a character".
+
+- **Claude creates one:** ask the four quick questions (kind, job, personality, audience). Then draw three original directions as layered SVG rigs in the product's colours, show them on a sheet, refine the chosen one into three poses with blinks and lip-sync mouths, and save it to `video-brain/cast/<id>/`.
+- **They have one:** collect the files and check them.
+
+Either way, finish with the voice audition, the screen test and approval, below.
+
 ## Add a character
 
 1. **Interview the founder** with the eight questions in `CAST.md` → "Adding a new character". Ask them in **one message**, with a suggested answer for each. Use the tool's question UI if there is one.
 2. **Check the art.**
    - List the files and the poses and expressions available.
    - Check transparent edges on a light and a dark stage.
-   - List missing poses as a request. **Never draw or AI-generate the character** unless the founder asks for it and approves the result.
+   - List missing poses as a request. **Never draw or AI-generate the character** unless the founder chose "create one" and approves the result.
+   - **If Claude is creating the character,** this step is the three-direction sheet → the founder picks → three poses.
 3. **Audition the voice.**
    - Generate the same 1–2 lines in 2–3 candidate voices (`SOUND.md` → voices). For a two-character duo on one voice, also try the pitch and speed split.
    - Say the credit cost first and keep inside the budget the founder set.
@@ -736,41 +753,794 @@ Every format skill does this before scripting:
 ---
 
 <!-- file: shared/BRAND-BRAIN-TEMPLATE.md -->
+# Brand brain: fill this in once per product (the video skills read it before every video)
+
+Save the filled copy in the product's repo, as `video-brain/BRAND-BRAIN.md` (the folder every skill looks in), and point the skills at it. **Anything left blank is a question for the founder, never a guess.** One brain per product. Never reuse another product's values.
+
+## 1 · Product truth
+
+- **Product name**, how it's **written**, and how it's **said** (pronunciation for TTS: spell it the way it sounds if the voice gets it wrong):
+- **One-line promise** (the after-state for the customer, not a feature list):
+- **Tagline used in videos:**
+- **Who it's for** (the ICPs, in priority order):
+- **Where the real product lives:** live URL, sample/demo workspace URL, local dev command, repo path:
+- **What is LIVE today** (date checked, commit). Only these may be shown working:
+  - …
+- **What is NOT live** (never show as working; label as roadmap if mentioned at all):
+  - …
+- **Claims we must never make** (legal or platform policy, e.g. review gating, fake reviews, rankings):
+- **Price and trial** (exact, with source page):
+- **Numbers we can quote, each with its source** (market size, traction). No source, no number:
+
+## 2 · People
+
+| Name | Role on screen (exact wording) | Appears in videos? | Notes (how to recognise them in footage) |
+|---|---|---|---|
+
+- **People never shown:**
+- **Who may be named or tagged** (consent on camera):
+
+## 3 · Brand
+
+- **Colours** (exact hex): canvas / text / brand / CTA / accent / dark stage (if any):
+- **Fonts** (headings, body) and where the font files are:
+- **Logo files** (the current one only) and any **retired logo** that must never appear:
+- **Motion tokens** (durations, easing), if the product has a design system:
+- **Design-system source of truth** (file paths):
+
+## 4 · Words
+
+- **Banned on screen and in voice** (default: demo, sample, practice preview, example, illustration; add more):
+- **Words for investors only / never for investors:**
+- **Languages** per platform:
+
+## 5 · Formats and voices
+
+| Format | Platform(s) | Audience | Language | Voice (provider + voice_id + settings) | Characters (ids from `video-brain/CAST.md`) | CTA (exact words) |
+|---|---|---|---|---|---|---|
+| Short reel | Instagram / Shorts | | | | | |
+| Founder video | LinkedIn / X | | | founders' own voices | | |
+| Investor video | email / LinkedIn | | | | | "Let's talk" |
+| Product video | everywhere | | | **choose and record here** | | |
+
+## 6 · Assets and footage
+
+- **Raw footage folder** and clip table (clip, what it is, orientation, HDR?, audio track to use, usable lines with seconds):
+- **Product captures** (file, date or commit, what claim it supports):
+- **Capture scripts:**
+- **Music and SFX:** composed in code (`tools/synth_kit.py`, `tools/sfx_kit.py`) unless the founder supplies licensed tracks:
+
+## 7 · Working rules for this product
+
+- **Autonomy** (from the kickoff): full auto / script gate / every step:
+- **Cast file:** `video-brain/CAST.md` (see `CAST.md`). **Style lock:** `video-brain/STYLE-LOCK.md` (written after the first approved video of each format).
+
+- **Who approves before voice or render:**
+- **Post or deliver?** Default: deliver files privately; the founders post.
+- **Commit policy:**
+- **Credit or budget limits** (TTS credits):
+- **Where decisions are logged:**
 
 
 ---
 
 <!-- file: shared/CAST.md -->
+# Characters and mascots (the cast)
+
+Use this whenever a video has a recurring character: a skit duo, a mascot, a 3D character or a narrator with a face.
+
+**Each product has its own cast.** A business with several products keeps one cast file per product and never mixes them. The `product-focus-cast` skill adds, edits and retires characters. Every format skill reads the cast before it scripts.
+
+## Where the cast lives
+
+- **The cast file:** `video-brain/CAST.md` in the product's repo, next to `BRAND-BRAIN.md`.
+- **Art:** `video-brain/cast/<character-id>/`.
+- **Several products in one repo:** `video-brain/<product>/CAST.md`.
+- **Always confirm the product first.** Ask "Which product is this video for?" before loading a cast. Never assume the product from the character's name.
+
+## One entry per character
+
+```
+### <Display name>  (id: <lowercase-id>, product: <product>, status: active | retired | draft)
+- Kind: human cartoon | animal | object/mascot | 3D character | abstract shape | real person (consented)
+- Role in the story: sceptic | believer | guide | narrator | comic relief | customer-type stand-in (never a fake real customer)
+- One-line personality, plus 3 traits, and what they would never do or say
+- Look: approved art files (paths), the poses/expressions available, the colours they own, scale on a 1080×1920 frame
+- Voice: provider + voice_id + model, pitch/speed/style settings, language(s), accent, a 1-line sample read, or "silent" (speaks only through captions, sounds or gestures)
+- Catchphrase(s) (optional, used sparingly) and words they never use
+- Relationship to the other characters (who teases whom, who explains)
+- Allowed formats: reel / product / investor (bridge only) / LinkedIn / none
+- On-screen rules: where they stand, how they enter and leave, shrinking to a corner avatar when the real product is on screen
+- Consent and rights: who owns the art, licence, consent if a real person, date approved
+- Series they belong to, and first episode
+```
+
+## Rules for every character
+
+1. **Characters are clearly characters.** A character is never presented as a real customer, a real review or a real result. When a character speaks a customer's words, the words come from real feedback that the founder confirmed. Otherwise they're the character's own lines.
+2. **Approved art only.** Use the files listed in the cast entry.
+   - Never redraw, restyle or "improve" a character.
+   - Create a new character (in code or with an image generator) only when the founder chose "create one" (see "Three ways to get a character"), and use it only after they approve it and it's in the cast.
+   - A missing pose or expression is a question, not a drawing.
+3. **One voice per character, locked.** Generate every line with the same voice_id, model and settings, and audition before the first episode. A character's voice never changes mid-series unless the founder says so; then re-voice that series and log it.
+4. **One character speaks at a time.** Each line has a speaker id. Mouths or emphasis follow only that character.
+5. **The real product stays the hero.** During product shots the characters step aside (corner avatars or off screen). They may point at, tap or react to the real screen; they never cover it.
+6. **No borrowed characters.** Never use or resemble another company's mascot, a film or cartoon franchise, a celebrity or a real public figure.
+7. **Consistency beats novelty.** Size, position, colours, voice, catchphrases and the stage stay the same across episodes. Only the situation and the hook change.
+8. **Products never mix.** A character from one product never appears in another product's video, unless the founder explicitly makes a crossover and both casts record it.
+
+## Three ways to get a character
+
+Ask this in the kickoff (`WORKFLOW.md` §1A, question 5), and again whenever someone asks for a character video and the cast is empty.
+
+| The founder says | What you do |
+|---|---|
+| **"We have characters"** | Ask for the files, or a link or description. Check them (see "Check the art" in `product-focus-cast`). Write one cast entry each with `status: draft`, audition the voices, run the screen test, then set `active`. Never redraw them |
+| **"No characters"** | Don't add any. Use the product, a narrator, the founders or text. Don't ask again unless they bring it up, or a format needs one (then offer once) |
+| **"Create one for us"** | Ask the four quick questions: kind, job next to the product, personality in three words, audience. Then design an **original** character **in code**: a layered SVG rig with body, head, eyes that blink, brows, and 6–9 mouth shapes for lip-sync, drawn from simple shapes in the product's colours. Show a sheet of **three different directions** (shape, proportion, colour) on the product's light and dark backgrounds. The founder picks one; refine it into front, three-quarter and one action pose. Then run the voice audition and the screen test |
+| **"Not sure"** | Suggest three ideas that fit the product and audience (for example: a sceptical owner and a believing helper; a small mascot built from the logo's shapes; no character, with the founder on camera), each in one line with why. Let them pick, or choose "none" |
+| **"Use an image generator"** | Only if a tool is connected and the founder asks for it. First lock one reference sheet (front, side, back, 4 expressions), then generate every pose from that sheet. Check consistency yourself (face, colours, proportions) before showing anything, and reject drifting images. The approved sheet becomes the cast's art |
+
+**When Claude creates a character:** it's original, never a lookalike of a known mascot or franchise. The design is a proposal until the founder approves it. The approved files are saved in `video-brain/cast/<id>/` (the SVG rig, a PNG of each pose, and the sheet), and are never redrawn after that.
+
+## Adding a new character
+
+When the founder says "add a character", ask these together, in one message, with suggested answers:
+
+1. Which product is it for, and which series or formats?
+2. What's their name, what kind of character are they, and what's their role next to the existing cast (sceptic, believer, guide, narrator…)?
+3. What's their personality in three words, and what would they never say?
+4. **Art:** do you have approved art (files, poses, expressions, a 3D model or turnaround), or should I list the exact poses we need for you to commission?
+5. **Voice:** pick from 2–3 auditioned voices, a shifted version of an existing cast voice, or silent?
+6. **Language and accent?**
+7. Should they replace someone, join the existing duo, or start their own series?
+8. **Rights:** who owns the art, and if it's based on a real person, do we have their consent?
+
+**Then:**
+
+1. Write the entry with `status: draft`.
+2. Run a 10–15 s **screen test**: the new character with the existing cast, one line each, at the final size, with the real product run.
+3. Show it to the founder. Only an approved screen test changes the status to `active`.
+4. Log it in the brain's decision log.
+
+## Edge cases (decide these, never improvise them)
+
+| Situation | What to do |
+|---|---|
+| **One character only** (a solo mascot) | Use a narrator-and-mascot structure, or the mascot talking to the camera. The open loops come from on-screen questions instead of a second character |
+| **Three or more characters** | At most two speak in any one beat. Each speaker gets a different screen side and a name tag in the first episode. Give the new one a clear job, or the scene gets crowded |
+| **A silent or non-speaking mascot** (a 3D logo, an object, an animal) | It communicates through expressions, gestures, sound cues and captions. A narrator or a second character does the talking. Never invent a voice for it |
+| **A 3D or animated mascot** | Use only renders or animation clips the founder supplies or approves (turntables, poses, loops). Light and place it to match the product's look; check the edges on both light and dark stages |
+| **Characters in several languages** | The same voice_id with a multilingual model, or a second voice approved per language. The subtitle language follows the platform's audience. Re-audition the name's pronunciation in each language |
+| **A character added in the middle of a series** | Introduce them on screen, with a name tag and one line of "who I am" in their first episode. The existing cast reacts. Never assume viewers know them |
+| **Retiring or replacing a character** | Set `status: retired` with the date and reason. Never delete the entry. Don't show them again unless the founder says so, and never re-voice old episodes |
+| **The founder asks for a crossover** (a character from another product) | Confirm it's on purpose. Both products' casts record the crossover. Each product's brand and real product stay separate in the frame |
+| **Art is missing a pose, angle or expression** | Ask. Offer the closest existing pose or a camera framing that avoids it. Never draw or AI-generate it silently |
+| **Kids or a vulnerable audience** | No scary, mocking or unsafe actions. No pressure-to-buy lines. Characters don't ask viewers for personal data |
+| **A real person as a character** (a founder playing a role) | Label it as a skit. Get consent on file. Never present it as an unscripted customer moment |
+| **The voice provider or voice is unavailable** | Stop and tell the founder. Offer the closest audition. Never swap voices silently |
+| **The character's catchphrase gets repetitive** | Use it at most once per episode, and not in every episode |
+| **Sensitive topics** (health, money, religion, politics) | Characters don't joke about them, and they make no claims about them beyond what the product does |
+| **The founder has only a logo** | Offer a mascot built from the logo's shapes and colours (proposal sheet first), or no character |
+| **The founder has one flat image** (no layers, one pose) | Animate it as a cut-out: gentle bob, squash on emphasis, a blink and mouth overlay drawn to match. Ask for layered art or more poses for a longer series. Never redraw the face |
+| **The founder sends a sketch or photo of a costume or toy** | Treat it as the brief. Propose a clean code-drawn version that keeps its features, and use it only after approval |
+| **The founder wants a famous or another brand's character** | Say no, explain rule 6, and offer an original character with the same energy |
+| **The founder wants a cartoon of themselves or a real person** | Only with that person's consent, recorded in the cast entry. Label skits as skits. Use their own voice only if they record it or consent to a clone |
+| **The founder wants a cloned voice** (their own) | Only their own voice, with their consent and a voice slot on their account. Otherwise pick from library voices |
+| **The founder changes their mind about a character mid-series** | Retire it (never delete it), introduce the replacement on screen, and update `STYLE-LOCK.md` |
+| **The voice doesn't support the character's language** | Audition a multilingual model or a second voice for that language. Never ship a mispronounced line; check it with a transcript |
+| **A character conflicts with the product's brand look** | The brand wins. Place the character on the product's colours; don't recolour the product to suit the character |
+
+## How each format uses the cast
+
+| Format | Characters |
+|---|---|
+| Instagram reel or Short | The main use: a skit series with the cast. In product runs, they become corner avatars |
+| Product video | Optional host or guide: an intro line, reactions, an outro. The real product fills the screen |
+| Investor video | Only as a short bridge between chapters or in a product clip. The founders present, and characters never state numbers |
+| LinkedIn / X | Usually none. Founders are the voice. A character may appear in a clip that's reused from a reel |
+| Founder edit | None, unless the edit inserts a reel clip |
 
 
 ---
 
 <!-- file: shared/PIPELINE.md -->
+# The video pipeline (any product)
+
+Every video is code: an HTML page draws any moment with `window.render(t)`, Playwright screenshots it frame by frame, Python composes the voice spine, music and SFX, and ffmpeg mixes and encodes. It's deterministic, reviewable and needs no editor. The portable tools are in `tools/` next to this file. In the commands below, `tools/` means that folder: use its full path, or copy it into the product's `video/` folder first. They're proven on real reels and investor films.
+
+**Alternative:** Remotion (React video). Use the installed `remotion-*` skills if the founder asks for Remotion or the product team already uses it. Don't mix both pipelines in one video, and check `remotion-license` before a commercial render.
+
+## Setup (once per machine or product)
+
+| Need | Install / check |
+|---|---|
+| ffmpeg | `ffmpeg -version` (with libx264 and the loudnorm, ebur128 and sidechaincompress filters) |
+| Node + Playwright + Chrome | In the product repo or a `video/` folder: `npm i -D playwright react react-dom qrcode.react` (react and qrcode only for `data-qr`). Chrome is used via `channel: 'chrome'`, or set `CHROME_PATH` |
+| Python 3.10+ venv | `numpy scipy soundfile`. Use `mlx_whisper` (Apple silicon) or `faster-whisper` for transcripts and word timings. Run scripts with `python -I` |
+| Optional | Rhubarb Lip Sync (character mouths), Demucs (voice clean-up), Kokoro ONNX (free narrator) |
+| TTS | ElevenLabs (connector `creative_*` tools; **costs credits**) or Kokoro (free, local) |
+
+**Every install is a download:** ask the founder first, and state the package, its source and its size.
+
+## The page contract (`render-film.mjs`)
+
+- `window.DURATION = <seconds>`
+- `window.ready`: a Promise that resolves when fonts and images have loaded (`document.fonts.ready` + image decode)
+- `window.render(t)`: a **pure function of t.** Set every element's style for time t; no CSS transitions, no timers, no randomness without a seed.
+- Any `<div data-qr>` is filled with a real QR to `QR_URL`. Put it inside a white box with a quiet zone so it scans.
+- Load the timeline (lines, word timings, phrases) from a generated `<name>-data.js`.
+
+```bash
+PAGE=$PWD/video/ep1.html W=1080 H=1920 QR_URL=https://product.site/ node tools/render-film.mjs work/ep1/frames 30
+```
+
+Render long videos in 3 parallel parts by passing `[from] [to]`.
+
+## The voice spine
+
+1. **One TTS take per line.** Save `<id>.mp3` and the word timings (ElevenLabs returns them; otherwise run Whisper with word timestamps).
+2. **Build `speech.wav`.** Place lines with natural gaps (0.15–0.35 s), apply per-character pitch and speed when one voice plays two characters (e.g. pitch 0.94 for the elder, 1.035 with 1.09 speed for the younger), and level each line.
+3. **Write `timeline.json`**: duration, and per line the start, end, words with times, and subtitle phrases. Export `<name>-data.js` for the page, and the `.srt`.
+4. **For characters:** run Rhubarb (`-r phonetic` for non-English) per line, and draw the mouth shape over the approved character art at its mouth point every frame. Never redraw the characters.
+
+## Music and SFX
+
+Write a `<name>_music.py` that reads `timeline.json` and writes `music.wav` (stereo bed) and `sfx.wav`, placing each SFX at **word times** (`W(line, word)`), not at guessed seconds. Use `tools/synth_kit.py` for the bed and `tools/sfx_kit.py` for effects. See `SOUND.md`.
+
+## Mix
+
+```bash
+OUT=out/ep1.mp4 DURATION=42.4 MUSIC_DB=-20 bash tools/mix.sh work/ep1/frames work/ep1/speech.wav work/ep1/music.wav work/ep1/sfx.wav
+```
+
+What the mix does:
+
+- the voice is levelled to −16 LUFS;
+- the music is sidechain-ducked under it;
+- the SFX go in at −7 dB;
+- the final file is −14 LUFS, true peak −1.5;
+- H.264 CRF 18, AAC 256k, bt709, faststart.
+
+Make a mobile copy with: `ffmpeg -i X.mp4 -vf scale=720:-2 -c:v libx264 -crf 26 -c:a aac -b:a 128k -movflags +faststart X-mobile.mp4`.
+
+## Raw footage traps
+
+- **iPhone HDR (bt2020):** `scale=in_color_matrix=bt2020:out_color_matrix=bt709,eq=saturation=1.08:contrast=1.04:gamma=0.97`.
+- **Newer iPhones may record a near-silent spatial track 0:** probe every audio stream and use the stereo one (`-map 0:a:1`).
+- **Vertical clips stored rotated:** read the rotation side data before cropping.
+
+## Checks (before anything is delivered)
+
+```bash
+PY=<venv python> bash tools/check.sh out/ep1.mp4 3
+```
+
+It reports loudness, the attention check (`distractatron.py`) and a frame sheet, and greps the `.srt` for banned words. Then:
+
+- **look at the frame sheet** (crops, overlaps, logo, label words, tap landing);
+- **transcribe the final mix** and compare it with the script, including the product name's pronunciation;
+- **grep the page source** for banned words;
+- **list every product frame's source.**
+
+## Gotchas
+
+- Set `page.setDefaultTimeout(5000)` in capture scripts, or one missing button hangs the run.
+- z-index every overlay above the character cutouts.
+- Never leave the stage empty while a line plays.
+- Write Whisper output to a file and read the file.
 
 
 ---
 
 <!-- file: shared/RULES.md -->
+# Video rules for any product (every format, every time)
+
+How every video gets made (ask → build → self-review → founder rounds → style lock) is in `WORKFLOW.md`; characters are in `CAST.md`. These rules are product-agnostic and were learned making a real startup's reels, product films and investor videos. The product's own **brand brain** (`BRAND-BRAIN-TEMPLATE.md`, filled in) supplies the specifics. **If the brain is missing or blank on something a video needs, ask the founder; never guess.**
+
+## 0 · The real-product rule (the strictest one)
+
+**Every product screen in every video is the real product.** This includes cartoons, skits and reels.
+
+- **Allowed:**
+  - Captures from the running app (live, its sample workspace, or local dev).
+  - The app's own components rendered from its source.
+  - Earlier captures checked against the live app.
+- **Never:**
+  - Invented or "faux" screens presented as the product.
+  - Mockup generators or AI-drawn UI.
+  - Features that aren't live, shown working.
+  - Fake numbers, customers, reviews or testimonials.
+- **Framing around a real capture is fine:** a device frame, browser chrome, a cursor, a zoom, a highlight or a callout. Changing what the screen says is not.
+- **A screen the story needs that doesn't exist** means you stop and ask.
+- **Before every script,** re-check what is live: the brain's "LIVE today" list, recent commits, the live site.
+
+## 1 · Brand
+
+- **Only the brain's colours, fonts and current logo.** Never invent brand colours, and never show a retired logo.
+- **Pronounce the product name as the brain says.** Spell it phonetically in TTS text if needed, and check every take.
+- **One tagline,** the brain's.
+- **A skill's or tool's house style never replaces the brand.**
+
+## 2 · Honesty
+
+1. **Every number has a source;** no source, no number.
+2. **Never label a founder or team member as a customer.**
+3. **A skit is a skit;** characters are clearly characters.
+4. **Drawn or AI faces never stand in for real customers;** use real photos or clearly fictional characters.
+5. **Never use footage** that describes the product breaking a platform policy (e.g. review gating).
+6. **Name or tag people only with their consent.**
+7. **Investor application videos** that ask for "founders talking" (e.g. YC) are never produced or edited.
+
+## 3 · On screen
+
+1. **No "demo", "sample", "practice preview", "example" or "illustration" wording** anywhere: UI badges, overlays, subtitles, voice or CTA. Crop badges out; never paint over UI.
+2. **Investor videos never say "pitch", "pitch deck" or "pre-seed pitch".**
+3. **Avatars.**
+   - The brand's characters or mascots may host reels, product videos and investor videos, clearly as characters. In product moments they shrink to corner avatars; in investor videos the founders stay the presenters.
+   - **Customer avatars are real, licensed photos.** Never initials circles ("PR", "SM"); never AI or drawn faces as customers.
+4. **Nothing overlaps or crops badly.** The tap lands exactly on the button it presses.
+5. **One focal component per shot,** shown whole with margins.
+6. **Every chapter gets a spoken intro,** ideally a question.
+7. **Real platform icons** when talking about platforms.
+8. **The CTA is a clickable-looking button** in the brand's CTA colour, clicked by a cursor.
+9. **Text, faces and buttons stay inside the platform safe zone.** For 9:16: x 60–1020, y 285–1635. Text hook in the top third, eyes near the middle, captions lower-middle, nothing under the right-hand buttons.
+
+## 4 · Attention (the dopamine loop)
+
+1. **Frame 0 is complete:** motion, the hook line on screen, and the voice saying the same idea at 0.0 s. Picture, title and voice must each carry the idea alone (the mute test and the eyes-closed test). No logo intro on social.
+1a. **The lean inside 3 s:** proof, a pain, a benefit or a surprise. For anything over 25 s, a lock-in promise of what's coming by ~8 s.
+2. **Something new every 2–3 s** (a cut, an element landing, a pill changing, a camera move). Check with `tools/distractatron.py`. **Every cut adds information;** no logo stings or unrelated B-roll.
+3. **Open loops:** pose a question on screen and answer it a few seconds later; open the next straight away.
+4. **A visible progress device:** numbered chapter tags, a counter, a timer.
+5. **Re-hook every 5–8 s.**
+6. **Answer every question you opened** before the CTA.
+7. **One CTA,** aligned with what the video just gave, and someone ready to deliver it.
+8. **One or two techniques per video,** chosen on purpose from `SHORT-FORM-CRAFT.md`, with a note of how each changes the edit. Never stack every trick.
+
+The full craft (hook shapes, story structures, retention diagnosis, series design) is in `SHORT-FORM-CRAFT.md`.
+
+## 5 · Sound
+
+- **Music and SFX composed in code** (`tools/synth_kit.py`, `tools/sfx_kit.py`) unless the founder supplies licensed tracks. Never rip music from a reference.
+- **The voice leads.** Music is ducked under it (−20 dB for talky reels).
+- **SFX have meanings** (see `SOUND.md`). Use them consistently; no constant whoosh.
+- **Levels:** each voice line at −16 LUFS; the final file at **−14 LUFS**, true peak ≤ −1.5 dBTP.
+
+## 6 · Working rules
+
+- **Never post.** Deliver the files privately; the founders post.
+- **Don't commit** unless asked.
+- **Ask before any download** (file, source, size), and **before spending TTS credits** beyond re-takes.
+- **Keep private data private;** never send personal details to outside services.
+- **Reference videos from other creators** are studied for principles only. Downloads stay private and are deleted after analysis; never reuse their footage, audio, scripts or look, and never put their frames in a deliverable or a public repo.
+- **No AI-sounding words** in scripts, captions or on screen (seamless, delve, game-changing, unlock, elevate, leverage…; see `SHORT-FORM-CRAFT.md` §7).
+- **Verify before claiming:** frame sheet, attention check, loudness, a transcript of the final mix, a banned-word grep, a real-product audit.
+- **Log every decision and every delivered video** in the product's brain.
 
 
 ---
 
 <!-- file: shared/SHORT-FORM-CRAFT.md -->
+# Short-form craft: hooks, story, retention, series (any product)
+
+Distilled on 11 Dec 2026 from a frame-by-frame and line-by-line study of 26 top-performing Instagram reels about making reels (transcripts, scene cuts, loudness, speech share and sound accents measured). Only the principles are written here, in our own words. It covers **teaching reels, talking-head reels, faceless explainers, story reels, branded stories and product reels**. Character skits follow the same rules.
+
+These are craft rules, not brand rules. `RULES.md` and the product's brand brain always win (the real product only, no demo wording, no invented numbers). **Borrow principles, never another creator's footage, audio, script, layout or look.**
+
+## 1 · The hook (0–3 s)
+
+### 1.1 Align three channels on one idea
+
+At frame 0 the **picture, the on-screen title and the first spoken words all say the same thing**. Delaying context is the most common cause of an early drop. Check by muting the video (does the picture + title alone say it?) and by closing your eyes (does the voice alone say it?).
+
+### 1.2 The three-part hook
+
+1. **Context:** what this is about, said plainly in the first sentence.
+2. **The lean:** a reason to care right now. Pick one: proof (a real number, a real result), a pain the viewer has, a benefit they want, or something surprising.
+3. **The snapback:** a turn against what they expect ("…but that's not the problem"). Optional, and it must be true.
+
+### 1.3 Hook shapes that keep working (fill the slot, keep it true)
+
+| Shape | Pattern |
+|---|---|
+| Expertise | "[N years] of [topic] in [N] seconds" |
+| Warning | "Never [do X] until you've [done Y]" / "Don't [X] until you've done this one thing" |
+| List | "[N] [things] that [result]" (and deliver every one) |
+| Ranking | "Rating [X] from worst to best" |
+| Desire | "This is exactly what you want to see when [moment]" |
+| Promise | "By the end of this you'll [result]" |
+| Self-demonstrating | "This is why [audience] [problem]" said over the problem happening |
+| Countdown | "[N] [things] in the next [N] seconds" with a visible timer |
+| Series | "[Series name], part [N]" (only once the series exists) |
+
+**One power word** turns a flat title into a curiosity gap ("habits that hurt your sleep" → "**hidden** habits…"). Use at most one, and only if it is true: hidden, overlooked, costly, unexpected, actually, finally, mistake, myth, shortcut.
+
+### 1.4 Visual hooks (motion at frame 0)
+
+The first frame must already be moving. Options seen working: walking toward the camera, sliding into frame, a fast zoom out or pull back, turning a laptop or phone to camera, a top-down or side angle, tearing or flipping paper away from the lens, an object held as a microphone, a physical timer, a split screen, doing an unrelated action while talking, talking from a moving car or a plane seat. **Pick one; it must fit the idea.**
+
+### 1.5 Proof inside the hook
+
+The strongest hooks show the receipt in the first 3 seconds: the real screen, the real result, the real customer moment. For a product, that's the real product doing the thing. Never a number without a source.
+
+## 2 · The body: structures that hold attention
+
+Attention is borrowed again every few seconds. Every sentence must cause the next ("but", "so", "which means"); "and then" sentences are where people leave.
+
+| Structure | Beats | Best for |
+|---|---|---|
+| **Story arc** | Hook → Context → Tension → Pivot → Payoff | Founder stories, customer stories, product origin |
+| **Script format** | Hook → **lock-in zone** (2–3 sentences that promise what's coming and why it's worth staying) → Body 1 → Re-hook → Body 2 → Re-hook → (Body 3) → (Closing) → CTA aligned with what you give | Teaching, explainers, product how-tos |
+| **Lead + loops** | Hook → Lead (carries them to ~10 s) → Body → **Open loop** ("but that's not the biggest one…") → Body → Open loop → Body → CTA | Lists, tips, comparisons |
+| **Dopamine loop** | Stakes (a character to root for, something at risk, urgency) → the Big Question → the Head Fake (they expect A, you go to B) → Re-hook → repeat, loops cascading | Longer stories (60–120 s) |
+| **Numbered list** | Promise N → deliver 1…N with a visible counter → recap | Utility and save-bait posts |
+| **Branded story** | A person and their life → their burden (one vivid metaphor, one sourced stat) → the product enters late, as the relief → the "after" (what they now have time or freedom for) | Product films that shouldn't feel like ads |
+| **Sell the after** | The viewer's better version of themselves → what stands in the way → the product as the bridge | Any product video. People buy the after, not the features |
+
+**Payoff rules:** answer every question you opened, before the CTA. A self-demonstrating payoff ("that's what I just did to you") works once per series, not every episode.
+
+## 3 · Reading the retention graph
+
+| Where the curve drops | What's broken | Fix |
+|---|---|---|
+| Steep in the first 3 s | The hook | Re-align picture, title and voice; add the lean; move proof earlier |
+| Slow decline through the middle | The build-up | Add a re-hook or open loop every 5–8 s; cut "and then" sentences; make each cut add information |
+| A cliff near the end | The payoff | Pay off what the hook promised; shorten the gap between the last loop and its answer |
+
+**Hook asks a question, build-up strengthens it, payoff answers it.** Test hooks with the body identical (see §8).
+
+## 4 · Frame and edit
+
+- **Safe zone (9:16):** the text hook sits in the top third (below the platform top bar), the eyes around the middle, captions in the lower-middle. Keep everything off the right-hand button column, the very top and the bottom caption area. Use `RULES.md`'s pixel box.
+- **Something new every 2–3 s.** A cut is one way; others are an overlay landing, a diagram growing, a chapter label, a counter, a camera move, a prop entering, a location change. Some of the biggest reels in the study had **zero hard cuts**.
+- **Each cut adds information.** No logo stings, no unrelated B-roll.
+- **Captions:** one to three words at a time, centred low, the key word highlighted in one accent colour. Large, high-contrast, no shadow soup.
+- **Chapter labels** ("#1 Repetition", "01 · …") double as a progress device. A full progress bar is a choice per series, not a default; some briefs ban it.
+- **Proof inserts:** a real screen, a real result, a real photo, cut in for 1–2 s while the voice continues.
+- **Handmade beats AI-looking.** Paper, notebooks, props, real places and real hands read as lived-in; generic stock and AI imagery read as fake.
+- **Light the face.** The same reel with warm key light and a separated background looks far more watchable than flat light (a 4-second side-by-side made this point on its own).
+- **Visual variety, consistent style:** new places and angles each episode, the same captions, colours and closing card.
+
+## 5 · Sound
+
+Measured across the 26 (see `SOUND.md` for targets):
+
+- **The first word at 0.0 s** in every talking reel. No music intro.
+- **Delivery is fast and conversational:** 200–260 words a minute for teaching, ~130–150 for calm explainers. Write for the ear; read it aloud.
+- **Music sits under the voice** (typically 15–25 dB below for teaching, ~10–13 dB for emotional stories). **No music** works when the words carry it.
+- **Accents match the format:** one per item for lists and quick tips; a handful per video for stories and authority pieces.
+- **Pick music by job, not by trend:** informational → light, steady, unobtrusive; motivational → building; storytelling → warm, piano or soft strings; emotional → sparse; challenge or fast tips → upbeat. Compose it or license it; never rip it.
+- **Let silence work** before a reveal and after a payoff.
+
+## 6 · Series (why people follow)
+
+A one-off reel gets a view; a series gets a follow. A series needs:
+
+1. **Repetition and branding:** a name and a number ("Day 4 of 30", "Part 6").
+2. **The appointment effect:** say when the next one is coming.
+3. **Browsability:** covers that look alike, so the profile grid reads as a set.
+4. **Visual variety:** new places, angles and props each time.
+5. **A distinct editing style:** captions, colours, sounds and end card that are yours.
+6. **Lived experience:** real stories, real people, the founders' own words. It must not sound like AI.
+
+Change the situation and the hook each episode, not just the caption.
+
+## 7 · Writing voice
+
+- **Ban AI-sounding words** in scripts, captions and on-screen text: seamless, delve, game-changing, unlock, elevate, leverage, revolutionise, robust, "in today's fast-paced world", em-dash chains, "not just X, it's Y" templates.
+- Write like a person explaining to a friend over coffee: short sentences, contractions, concrete nouns.
+- **Facts tell, stories sell:** show how one person's day changed.
+- Specific beats general ("Tuesday's cold brew" beats "great products").
+
+## 8 · CTAs and testing
+
+- **One CTA.** The keyword comment ("Comment [WORD]") drives comments but only if someone really replies with the promised thing. Other single CTAs: follow for the next part, save, send to a friend, a link.
+- **Align the CTA with the body:** the thing you offer must be the next step of what they just watched.
+- **Test plan:** keep the body identical and swap only the first ~3–5 s. Judge on 3-second hold and completion first, then qualified replies (the right people commenting the keyword, asking for the setup), then clicks. Views alone don't count.
+
+## 9 · Quality gate (run before delivering any short)
+
+1. Muted: do picture + title say the idea at frame 0? Eyes closed: does the voice?
+2. Is the lean (proof, pain, benefit or surprise) inside the first 3 s?
+3. Is there a lock-in promise in the first ~8 s for anything over 25 s?
+4. Does something change every 2–3 s (`tools/distractatron.py`)? Does every cut add information?
+5. Is every opened loop answered before the CTA?
+6. Is everything inside the safe zone? Are captions readable on a phone?
+7. One CTA, aligned with the body, and someone is ready to deliver it?
+8. Banned words (brand and AI) grepped? Every number sourced? Every product screen real?
+9. −14 LUFS, voice clear over music, first word at 0 s?
+10. Which **one or two** techniques from this guide did this video use, and how did each change the edit? Don't stack every trick in one video.
 
 
 ---
 
 <!-- file: shared/SKILL-MAP.md -->
+# Which skill to use, for which job (any product)
+
+The list below is the set this pack was built with. **On every machine or project, run `ls .claude/skills ~/.claude/skills ~/.codex/skills ~/.agents/skills` first and drop every row whose skill isn't there.**
+
+Use only the skills below. **If a skill isn't in this table, it isn't installed:** don't pretend to use it, and don't invent its rules. Check with `ls .claude/skills ~/.claude/skills ~/.codex/skills ~/.agents/skills` when in doubt.
+
+The pipeline in `PIPELINE.md` (HTML page → Playwright frames → ffmpeg) is the default. Skills help you **design and check** what goes on the page. They never replace the product's brand (from the brand brain) or the real-product rule.
+
+## The map
+
+| Need | Skill (location) | How to use it here | Don't |
+|---|---|---|---|
+| Series, hooks, scripts, cut lists, captions, hook tests, retention diagnosis, the quality gate | `product-focus-strategy` (this pack) | Run it before any format skill; it writes the script sheet the format skill builds from | Skip the founder's OK on the script sheet |
+| Strategy, hooks, scripts, captions, posting plan, quality gate for any short video | `short-form-video-engine` | Its `templates/brand-brain.md` and `video-brief.md`, and its references: hooks, scripts, formats, sound, platforms, quality-gate. Run its quality gate on every reel | Let its generic advice override the founder's rules |
+| Motion for one element (entrances, pops, a button press, a card landing) | `animate` | Decide purpose, property, curve, duration. Use the brand brain's motion tokens (a good default: 140/220/420 ms, `cubic-bezier(.2,.7,.2,1)`), transform/opacity only | Animate layout properties |
+| Several elements moving together (lists landing one by one, a phone and its caption, the CTA group) | `choreograph` | Stagger, overlap and what stays still | Move everything at once |
+| "Framer Motion / Motion" style springs and gestures ("free motion") | `animate` + `choreograph` + `gestures` | These cover the Motion (Framer Motion) library's way of thinking: springs, interruptible motion, drag. **There is no separate "free motion" or "framer motion" skill installed** | Claim a skill by that name |
+| Premium polish, Emil Kowalski's craft ("Emil" skills) | `emil-design-eng` (philosophy) and `review-animations` (strict review against Emil's bar) | Review every animated page before rendering | Skip the review on a CTA or a tap |
+| Apple-like fluid, physical motion, springs and materials | `apple-design` | Phone and sheet motion, momentum, depth | |
+| Find where motion would help a still stretch | `find-animation-opportunities` (read-only) | Run it on the page when `distractatron.py` flags a still gap | |
+| Critique existing motion; plans to fix it | `review-animations`, `improve-animations` | After the first render | |
+| Jank or dropped frames in the page | `animation-performance` | Composite-only properties | |
+| Name an effect | `animation-vocabulary` | | |
+| Framing around **real** product captures (phone frame, browser window, cursor walkthrough, bento of real screens) | `stageshow` (`.claude/skills/stageshow`, see its `references/looks.md`) | Use its frames, masks, crops and cursor choreography **around real captures**, mapped to the brand's tokens | **Never use its faux UI as the product.** Every screen inside the frame must be a real capture or the app's own component (real-product rule) |
+| Technical anatomy or spec sheet film | `dimensional-drawing` → `dimensional-drawing-motion` | Only for a physical or component anatomy piece | |
+| Visual quality of a page or frame | `impeccable` (`critique`, `polish`, `audit`), `ui-review` | Critique the frame sheet like a designer | Let it restyle the brand |
+| A different art direction for a marketing piece | `design-taste-frontend`, `oil-ui` | Explore, then map back to the brand's tokens | Import its system wholesale |
+| Remotion (React video), when a video is built in Remotion instead of the HTML pipeline | `remotion-best-practices` (router), `remotion-create`, `remotion-markup`, `remotion-captions`, `remotion-multimedia`, `remotion-elements`, `remotion-render`, `remotion-studio`, `remotion-docs`, `remotion-interactivity`, `remotion-upgrade`, `remotion-license` | Only when the founder asks for Remotion or a new project starts in it. **Check `remotion-license` before any commercial render** | Mix Remotion and the HTML pipeline in one video |
+| Browser automation for captures | `playwright-cli` (`~/.claude/skills/`) and the repo's own capture scripts | Capturing the real app | Sign in with real customer accounts (use a sample workspace or local dev) |
+| Data visuals (market size, numbers on screen) | `dataviz` (a built-in skill) | Investor charts, with every number sourced | Invent figures |
+| Brand identity | `brand-identity` | Only for deliberate brand work, never as a side effect of a video | |
+
+## Skills the founder named that are NOT installed
+
+| Name the founder used | What it actually is | Status | What to do instead |
+|---|---|---|---|
+| "UI mockup video" | `ui-mockup-video` from the MIT-licensed repo `github.com/jerelvelarde/demo-skills` | **Not installed** (the 11 Dec audit reviewed it and didn't install it) | `stageshow` for the framing + `animate`/`choreograph` for the action → state change → result sequence, with **real captures inside**. Install it only if the founder asks; that's a download, so ask first |
+| "SaaS product video demo" / launch video | `launch-video` from the same `demo-skills` repo | **Not installed** | `product-focus-product-video` (this pack) + `short-form-video-engine` + the Remotion skills |
+| "free motion" | Most likely "Framer Motion" (the Motion library) | No skill by that name | `animate`, `choreograph`, `gestures` |
+| "Emily Covers Slicky" | Emil Kowalski's skills | Installed as `emil-design-eng`, `review-animations` (and `animate`/`choreograph`/`gestures` follow the same school) | Use them |
+
+## Retired
+
+- **Cardboard** (the `.cardboard` editor, `cb` CLI): retired by the founder on 11 Dec 2026. Never use it for these videos, even where it is still installed.
+
+## Not for video
+
+Native iOS/Swift skills, product-code skills, `awwwards-*` (web references only; never copy a site), `token-mapping`, `migrate-design-system`, `build-design-system`.
 
 
 ---
 
 <!-- file: shared/SOUND.md -->
+# Sound (any product)
+
+## Per-format targets
+
+| | Character reel (Instagram, Shorts) | Founder video (LinkedIn, X) | Investor video | Product video |
+|---|---|---|---|---|
+| Music | A warm groove matched to the setting (e.g. a 92 BPM café Rhodes groove with short bass, rim and soft hats). Low-passed in tense moments; opens fully on the product | Quiet or none when founders talk. Minimal electronic for a lesson, airy for a story | Composed score: sub kick, clap on 2 and 4, soft hats, a pad. Drops out on the twist; the beat drops on the reveal | Minimal groove; silence before the CTA |
+| `MUSIC_DB` | −20 | −20 | −12 / −13 | about −16 |
+| SFX a minute | 30–60 (every listed item and every loop) | 1–8 | Few: card pops, chapter tick, the end sting | About 8 in 50 s |
+| First sound | The first word at 0.0 s, with a low-passed `bass_drop` + soft `ding` | The hook line at 0 s | A short logo sting, then the founders | The hook at 0 s |
+
+**The research behind it** (26 top reels studied, 25 measured):
+
+- The first word lands at 0.0 s in every talking reel.
+- Talking reels run at 200–260 words a minute for teaching and ~130–160 for calm explainers and stories. Write for that pace; never pad with pauses.
+- Music sits 15–25 dB under the voice for teaching, ~10–13 dB for emotional stories; **no music** works when the words carry it (one of the biggest reels in the set, about 450K likes, had none).
+- Accents follow the format: one per item for lists and quick tips (up to ~70 a minute), a handful per video for stories and authority pieces.
+- A change every 2–3 s doesn't have to be a cut; 9 of 26 had no hard cuts.
+- Platforms play at about −14 LUFS.
+
+**Music by job:** informational → light and steady; challenge or quick tips → upbeat; motivational → building; storytelling → warm (piano, soft strings); emotional or deep → sparse; day-in-the-life → easy groove. Compose it (`tools/synth_kit.py`) or license it.
+
+## The SFX vocabulary (`tools/sfx_kit.py`): one meaning each
+
+| Sound | Means |
+|---|---|
+| `pop(f)` (rising `f` per item) | An item in a list lands; a loop question opens (`pop(620)`) |
+| `ding(n)` | A loop is answered (`88`); something arrives (`91`); the CTA (`96`) |
+| `chime_up()` | Five stars, "all of them", the outro sting |
+| `click()` | A real, visible tap or click |
+| `thump()` / `impact()` | A prop or phone landing; the CTA slamming in |
+| `whoosh()` / `swish()` | A real camera move only, at most one every few seconds |
+| `riser(d≤1.4)` | The run-up to a scan or reveal |
+| `bass_drop()` | Under frame 0 only (low-passed) |
+
+## Choosing a voice (record the choice in the brand brain)
+
+**Start with the starter roster:** `voices.json` lists six voices with a short sample of each in the repo's `voices/` folder: four in Indian English (one female, three male) and two American women. Play them to the founder (or link the samples), let them pick, and copy `voices.json` into `video-brain/` with their choice as `default`. If a listed voice isn't in their account, add it from the ElevenLabs Voice Library or pick the closest one. Then follow the steps below for anything the roster doesn't cover (another language, a character voice).
+
+1. **Shortlist 4–6 voices** with `creative_list_voices`:
+   - filter by language (and accent) and use case (advertisement, informative, social_media);
+   - include at least one local-accent voice and one for international viewers.
+2. **Audition first.** Ask the founder before spending credits. Generate the same two lines with each candidate: one with the product name, one in the second language if there is one.
+3. **The founder picks.** Record the voice_id, model and settings (pitch, speed) in the brain. Never pick silently, and never reuse another product's character voice.
+4. **One take per line.** Re-take only for a pronunciation error.
+
+Free option: Kokoro (local). A blend of two voices sounds less robotic (e.g. 55% `af_kore` + 45% `af_aoede` for a warm narrator).
+
+### A roster of switchable voices
+
+If the founder wants to keep several voices and switch between them, keep a roster file in the brand brain. It's a `voices.json` with, for each voice: a short name, the voice_id, the model, the accent and what it's best for. Keep one audition take per voice, all reading the same lines, plus a small listening page.
+
+- **Each brief names its voice.** Keep the script lines in the build folder.
+- **To switch voices,** regenerate the same lines with the new voice_id, re-mix, and re-check the beat timings.
+
+## Mixing
+
+All of this is built into `tools/mix.sh`:
+
+- each line levelled to −16 LUFS;
+- music sidechain-ducked (threshold 0.012, ratio 6, attack 15 ms, release 400 ms);
+- SFX at −7 dB;
+- the final file at −14 LUFS, true peak −1.5.
 
 
 ---
 
 <!-- file: shared/WORKFLOW.md -->
+# How every video gets made: ask, build, improve, lock
+
+Every format skill follows these four stages. The founder answers questions once and approves at the gates they chose. Claude does everything else: research, script, capture, voice, music, render, checks and fixes.
+
+```
+1 ASK (kickoff questions)  →  2 BUILD v1  →  3 IMPROVE (self-review loop, then founder rounds)  →  4 LOCK (STYLE-LOCK.md)
+```
+
+## 1 · Ask: the kickoff questions
+
+**When:**
+
+- the first video of a product;
+- the first video of a new format or series;
+- whenever the request leaves a real decision open.
+
+**How:**
+
+- Ask everything in **one message** (or one question form if the tool has one).
+- Ask at most 8 questions, each with a **suggested answer** so the founder can just reply "ok".
+- Never ask what the repo, the live site, the brand brain, the cast or `STYLE-LOCK.md` already answer.
+- Save the answers in the brand brain or the video brief so nobody is asked twice.
+
+### A · Always (first video for a product)
+
+1. **Product, audience and goal.** Which product, who should watch, and what should they do afterwards (follow, comment, book, sign up, reply to the email)?
+2. **Where it goes.** The platform(s) and shape (9:16, 16:9, 1:1), the length, and the language(s) of voice and captions.
+3. **Look and feel.** Calm and premium, energetic, playful, or serious? Any video they love? (Links are studied for principles only, never copied.)
+4. **Voice.** Founders' own voices, a narrator, characters from the cast, or no voice (text and music)? For a narrator, offer the six starter voices in `voices.json` (ameya, aryan, deepak, mayur, bella, sarah; samples in the repo's `voices/` folder), or another voice they name.
+5. **Characters.** Branch on the answer (full flow: `CAST.md` → "Three ways to get a character"):
+   - **"Do you already have characters or a mascot?"** If yes: which ones, and where are the files (images, layered art, a 3D model, a link) or a description? Load or create the cast entry.
+   - **If not: "Do you want one?"** Options: *no characters* (product, narrator and text only); *yes, Claude creates an original one*; *not sure, suggest some*.
+   - **If Claude creates one:** what kind (person, animal, object or mascot, robot, something abstract), its job next to the product (sceptic, believer, guide, narrator), its personality in three words, and who it's for (kids, shop owners, developers…). Then follow `product-focus-cast`.
+6. **The real product.** Where to capture it (live URL, a test account, local dev command), and which features must or must not appear?
+7. **How much I do alone** (pick one; it applies until changed):
+   - **Full auto:** I build, self-review and deliver. You review the finished video.
+   - **Script gate (recommended):** you approve the script and the voice before I render; everything else is automatic.
+   - **Every step:** you approve the script, voice, first cut and final.
+8. **Budget.** The maximum voice or AI credits I may spend on this video without asking again.
+
+### B · Extra questions per format (only the ones not already answered)
+
+| Format | Ask |
+|---|---|
+| **Instagram reel / Short** | Which reel family (character skit, real moment, founder talking head, faceless explainer, numbered list)? A one-off or a series (name, number, posting day)? The CTA keyword, and who sends the promised thing? |
+| **Product video** | Which feature or flow is the story? Which customer type is the hero? One cut or several (16:9 + 9:16, 30 s + 60 s)? Is a URL or QR in the end card? |
+| **Investor video** | Cold email cut (75–90 s) or full film (2–4 min)? The stage and the ask, if it's to be shown at all? Which numbers are confirmed, with their sources? Who presents, and is there raw founder footage? |
+| **Founder video (LinkedIn / X)** | Which story or lesson? Raw footage to use (path), or record new takes (I'll write a shot list)? Is it in a series ("Day N of …")? Who posts it, and when? |
+| **Founder edit** | Where is the raw footage? What's the final piece (reel, LinkedIn episode, insert for another video)? Any lines that must stay in or must go? |
+| **Character video** | Which characters from the cast? The situation and setting? Is anything new needed (a pose, a voice line, a prop)? |
+
+## 2 · Build v1
+
+1. **Plan.** Use `product-focus-strategy` to write hooks, the script sheet, the claims list and the techniques chosen (one or two).
+2. **Gate (if the founder chose script gate or every step).** Show the script sheet, the hook options and the voice plan, then wait.
+3. **Capture** the real product (`PIPELINE.md`) and look at every capture.
+4. **Voice.** Generate it yourself (see "Voices without the founder" below). Check the pronunciation of the product and character names with a transcript.
+5. **Sound.** Compose music and SFX in code (`tools/synth_kit.py`, `tools/sfx_kit.py`).
+6. **Render and mix** with `tools/render-film.mjs` and `tools/mix.sh`.
+7. **Version.** Name the file `v1`.
+
+## 3 · Improve: the loop
+
+### 3a · The self-review loop (before the founder sees anything)
+
+Repeat **up to 3 rounds**, until every check passes:
+
+1. Run `tools/check.sh <video> 3`. It checks loudness, still stretches and the frame sheet.
+2. **Look at the frame sheet yourself.** Check that nothing overlaps or crops, text is inside the safe zone, taps land on the real button, the logo is right and every product screen is real.
+3. **Transcribe the final mix.** Check the names are said right, there are no banned or AI-sounding words, and the timing matches the captions.
+4. Run the quality gate in `SHORT-FORM-CRAFT.md` §9 and the rules in `RULES.md`.
+5. **Compare against `STYLE-LOCK.md`,** if the series has one. Every locked value must match.
+6. Fix everything found and re-render as v1.1, v1.2, and so on.
+
+Then deliver the best version with a short report:
+
+- what was checked;
+- what was fixed;
+- anything you couldn't fix, and why.
+
+**Never claim a check you didn't run.**
+
+### 3b · Founder rounds
+
+1. **Turn each note into a concrete change and a rule.** For example, "too fast" becomes: hold every product shot at least 2.5 s.
+2. Apply the change and run the self-review loop again.
+3. **Deliver v2, v3 and so on,** each with a one-line changelog.
+4. Write every new rule into the brain's founder-taste or decision log, so the next video starts with it.
+5. **Keep going until the founder approves.** If two rounds pull in opposite directions, show both versions side by side and ask which way to go.
+
+## 4 · Lock: make the approved pattern the standard
+
+When the founder approves a video, write or update `video-brain/STYLE-LOCK.md` (template: `references/templates/style-lock.md`). It has one section per format or series, holding the exact values that made it work:
+
+- length and pace;
+- layout zones;
+- type sizes;
+- colours;
+- motion timings and easing;
+- transitions;
+- caption style;
+- cast size and position;
+- voices with their settings;
+- music BPM, style and level;
+- the SFX map;
+- the end card and CTA;
+- the hook pattern.
+
+**From then on:**
+
+- **Every new video in that format loads `STYLE-LOCK.md` first and matches it.** Only the content changes: the situation, hook, product moment and lines.
+- **A lock value changes only when the founder asks.** Update the lock, note the date and reason, and apply it to future videos. Never quietly re-edit approved old videos.
+- **A new format starts its own lock.** It never copies another format's values blindly; shared brand values (colours, fonts, logo) still come from the brand brain.
+
+## Voices without the founder
+
+Claude generates every voice line itself, using the first of these that's available:
+
+1. **A voice connector** in the tool (for example ElevenLabs).
+2. **An API key** in the environment (`ELEVENLABS_API_KEY`, `OPENAI_API_KEY`).
+3. **A local free voice** (Kokoro).
+
+**The voice comes from:**
+
+- the cast entry;
+- or the brand brain's voice table;
+- or the kickoff answer.
+
+**Rules:**
+
+- Estimate the credit cost first and stay inside the budget. Ask only when a job would go over it.
+- Never repeat a paid generation just to retry. Re-take only the line that failed.
+- With no voice provider at all, say so once. Then offer the local voice or captions-only, and continue with the founder's choice.
+
+## Which skill for which video
+
+In Claude Code, type the slash command, or just describe the video: `product-focus-videos` routes it. Codex and other tools choose the skill from the request.
+
+| You want | Command | What it does |
+|---|---|---|
+| Not sure, or several videos | `/product-focus-videos` | Asks the kickoff questions, then routes to the right skill |
+| Ideas, hooks, a script, a series plan, or why a video lost viewers | `/product-focus-strategy` | Plans and writes. It renders nothing |
+| Instagram reel, Short or TikTok | `/product-focus-reel` | Skit, real moment, founder talking head, faceless explainer or list |
+| Product, feature, explainer or launch video | `/product-focus-product-video` | The real product, told as a story, 16:9 + 9:16 |
+| Investor video | `/product-focus-pitch` | Founders open it, hooked in 30 s, "Let's talk" |
+| Founder video for LinkedIn or X | `/product-focus-linkedin-x` | The founders' own voices, a "Day N" series, plus the post text |
+| Edit raw founder footage | `/product-focus-founder-edit` | Transcripts, cuts on word boundaries, levelled voice, captions |
+| Add, change or retire a character or mascot | `/product-focus-cast` | Interview, art check, voice audition, screen test |
+
+## Edge cases for the whole workflow
+
+| Situation | What to do |
+|---|---|
+| **No brand brain yet** | Build it first from the repo and live site, and ask only the blanks |
+| **The product can't be captured** (no URL, needs a login, app not running) | Ask once for a test account or the dev command. Never draw the UI instead |
+| **A feature in the script isn't live** | Cut it, or show it as clearly labelled roadmap, never as working (investor video only) |
+| **The founder wants something that breaks a rule** (fake numbers, "demo" labels, unreleased features as live) | Say which rule and why, and offer the closest honest version |
+| **The founder gives a reference video** | Analyse it for structure, pacing and sound only (START-PROMPT part C). Keep the analysis in the brain. Never copy its footage, music or look, never publish its frames, and delete downloads afterwards |
+| **There are several products** | Ask which product. Load only that product's brain, cast and lock |
+| **Two requests at once** (reel + product video) | Do them one at a time. Share the captures, keep separate locks |
+| **The budget runs out mid-video** | Stop before going over it. Say what's left and the cost to finish |
+| **A tool is missing** (ffmpeg, Playwright, Python packages) | Say exactly what's missing and the install command. Install only after the founder says yes |
+| **The founder goes quiet at a gate** | Wait. Never post, publish or spend past the gate |
+| **An approved series needs a fresh look** | Only on the founder's request. Start a new lock version (v2) and leave the old one in history |
 
 
 ---

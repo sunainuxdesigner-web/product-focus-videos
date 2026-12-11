@@ -21,12 +21,12 @@ You've installed the skills (`./install.sh` or the one-line curl). Open **Claude
 /product-focus-videos
 
 Get ready to make videos for the product in this folder.
-1. Read the product-focus-videos skill and everything in its references (rules, workflow, cast, craft, pipeline, sound, skill map, templates).
+1. Read the product-focus-videos skill and everything in its references (rules, workflow, cast, craft, pipeline, sound, voices, skill map, templates).
 2. Build the brand brain (video-brain/BRAND-BRAIN.md) from this repo and the live site [YOUR URL]: name and pronunciation, colours, fonts, logo, who it's for, what's LIVE today and what isn't. Never guess.
 3. Check for video-brain/CAST.md (characters/mascots) and video-brain/STYLE-LOCK.md (approved patterns) and load them if they exist.
 4. Find where the real product can be captured and test one screenshot.
 5. Check the video tools and the voice options you can use (connector, API key or a free local voice).
-6. Ask me the kickoff questions you can't answer yourself — in one message, with a suggested answer for each — including how much you should do on your own and my credit budget.
+6. Ask me the kickoff questions you can't answer yourself — in one message, with a suggested answer for each — including characters (do I have any, or should you create one?), voice, how much you should do on your own, and my credit budget.
 Then reply "done" and ask which video to make first.
 ```
 
@@ -89,11 +89,18 @@ Plan a [reel series / content month / launch] for [product] aimed at [who]. Give
 
 Characters are saved per product in `video-brain/CAST.md`. Every video uses the cast of the product it's for, and casts never mix between products.
 
+**No characters yet?** Claude asks: *do you already have characters or a mascot? If not, do you want one?* Answer with one of these:
+
+- "No characters": nothing is added.
+- "We have them, files are in [folder]": your art is used as it is, never redrawn.
+- "Create one for us: a [kind], [personality]": Claude designs three original options in code, you pick one, then it makes poses, a voice audition and a screen test.
+- "Not sure": you get three ideas to pick from.
+
 ### Add a character (the first one, or another one later)
 
 ```
 /product-focus-cast
-Add a character for [product]: [name], a [kind: cartoon person / animal / 3D mascot / object] who is the [sceptic / believer / guide / narrator]. Art is in [folder] (or tell me the poses to commission). Audition 2–3 voices for them within [credit budget], then make a 10–15 s screen test with the rest of the cast and the real product.
+Add a character for [product]: [name], a [kind: cartoon person / animal / 3D mascot / object] who is the [sceptic / believer / guide / narrator]. Art is in [folder] — or create an original one for us (show me three designs first). Audition 2–3 voices for them within [credit budget], then make a 10–15 s screen test with the rest of the cast and the real product.
 ```
 
 ### Use the cast in a video

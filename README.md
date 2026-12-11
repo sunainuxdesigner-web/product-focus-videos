@@ -1,30 +1,76 @@
 # Product Focus Videos
 
-**Agent skills for making videos about your product, with your real product on screen.** Install them in Claude Code, Codex or any tool that supports Agent Skills, then ask for a video:
+**Make videos about your product just by asking.** Claude does the work for you: it writes, records, edits and checks the video. You answer a few questions and say "yes" or "change this".
 
-| Format | What you get |
-|---|---|
-| 📱 **Instagram reel** (and Shorts) | A recurring character-skit series: a hook at frame 0, open loops that keep people watching, sound effects that mean something, composed music, the real product, and a "Comment WORD" call to action |
-| 💼 **LinkedIn / X video** | A founder-led "Day N of 10" series: real founders, real customer conversations, the real product, captions, and the post text |
-| 📈 **Investor video** | A video you can send cold by email: the founders open it, it hooks in 30 s, the whole idea lands in 90 s, and it closes on "Let's talk" |
-| 🎬 **Product video** | An explainer, feature or launch video told as a short story with stakes, in 16:9 and 9:16 |
-| ✂️ **Founder edit** | Your raw phone recordings turned into a clean edit: transcripts, cuts on word boundaries, levelled voice, name cards, captions |
-| 🎭 **Characters and mascots** | A cast for each product, saved in a file: add a character, audition their voice, screen-test them, and keep them consistent across every video |
+[![A 25-second video made with these skills: how Product Focus Videos works](media/video/preview.gif)](media/video/product-focus-videos.mp4)
 
-**What makes it different:**
+▶️ **[Watch it with sound (MP4, 25 s)](media/video/product-focus-videos.mp4).** Everything in it was made by the tools in this repo: the frames, the composed music, the sound effects, and the voice (Sarah). How it was made: [`media/video/source/`](media/video/source/).
 
-- **The product on screen is always real:** captured from your running app or rendered from its own components, never mocked-up UI. The skills also refuse "demo" or "example" labels and unreleased features shown as working.
-- **Claude does the whole job:** it asks a few questions once, then captures, scripts, generates the voices, composes music and SFX, renders, checks its own work and fixes it. You approve at the points you choose.
-- **Approved videos become the standard.** The pattern you approve is saved in `video-brain/STYLE-LOCK.md`, and every later video in that format follows it.
-- **Built in code:** HTML → Playwright → ffmpeg, with music composed in code too, so nothing needs a licence.
+---
 
-## Install (one command)
+## Contents
+
+1. [What is this? (the simple version)](#1--what-is-this-the-simple-version)
+2. [What you can make](#2--what-you-can-make)
+3. [Install it (one command)](#3--install-it-one-command)
+4. [What gets installed](#4--what-gets-installed)
+5. [Start: the first prompt](#5--start-the-first-prompt)
+6. [How a video gets made, step by step](#6--how-a-video-gets-made-step-by-step)
+7. [Prompts for every kind of video](#7--prompts-for-every-kind-of-video)
+8. [Characters and mascots](#8--characters-and-mascots)
+9. [Voices (listen here)](#9--voices-listen-here)
+10. [Slash commands: which one for which video](#10--slash-commands-which-one-for-which-video)
+11. [Which AI tools it works with](#11--which-ai-tools-it-works-with)
+12. [What you need on your computer](#12--what-you-need-on-your-computer)
+13. [What's in this repo](#13--whats-in-this-repo)
+14. [Rules it always follows](#14--rules-it-always-follows)
+15. [Questions and problems](#15--questions-and-problems)
+
+---
+
+## 1 · What is this? (the simple version)
+
+- **A "skill" is a set of instructions an AI assistant can learn.** This repo has **8 skills** that teach Claude (or Codex) to make videos.
+- **You install them once** with one command.
+- **Then you talk to Claude** in your product's folder: "Make an Instagram reel about my app."
+- **Claude asks you a few questions,** like "Which voice do you like?" or "Do you want a character?"
+- **Claude makes the video by itself:**
+  - takes pictures and recordings of your real app;
+  - writes the script;
+  - makes the voice;
+  - makes the music;
+  - puts it all together.
+- **Claude watches its own video** and fixes mistakes before you see it.
+- **You say what to change.** It makes a new version, and repeats until you're happy.
+- **When you say "approved",** it remembers that style, and your next videos look and sound the same.
+
+That's it. You don't need to know video editing.
+
+---
+
+## 2 · What you can make
+
+| | Video | What you get |
+|---|---|---|
+| 📱 | **Instagram reel, YouTube Short, TikTok** | A vertical video of up to about 60 s with a strong first second, captions and a call to action. Five styles: a **character skit**, a **real customer moment**, a **founder talking to camera**, a **faceless explainer**, and a **numbered list** |
+| 🎬 | **Product video** | An explainer, feature or launch video (20–90 s) in wide 16:9 and vertical 9:16, told as a short story with your real app on screen |
+| 📈 | **Investor video** | A 75–90 s video you can send to investors by email: the founders open it, it hooks in 30 s, and it ends with "Let's talk" |
+| 💼 | **LinkedIn / X founder video** | A founder-led series ("Day 1 of 10"), with captions and the post text written for you |
+| ✂️ | **Founder footage edit** | Your phone recordings turned into a clean edit: cut on words, levelled voice, name cards, captions |
+| 🎭 | **Characters and mascots** | Your own characters, or brand-new ones Claude designs, kept the same in every video |
+| 🧠 | **Plans and scripts** | Series ideas, hooks, timed scripts, captions, and "why did people stop watching?" fixes |
+
+---
+
+## 3 · Install it (one command)
+
+**Open a terminal inside your product's folder** (the code of the app the videos are about), then paste:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/sunainuxdesigner-web/product-focus-videos/main/install.sh | bash
 ```
 
-Or from a clone:
+**Or clone it first:**
 
 ```bash
 git clone https://github.com/sunainuxdesigner-web/product-focus-videos.git && cd product-focus-videos && ./install.sh
@@ -32,105 +78,388 @@ git clone https://github.com/sunainuxdesigner-web/product-focus-videos.git && cd
 
 **What the installer does:**
 
-1. It finds the AI tools on your machine and installs all 8 skills for each one:
-   - Claude Code: `~/.claude/skills`;
-   - Codex: `~/.codex/skills`;
-   - Agent Skills tools: `~/.agents/skills`.
-2. If you already have a skill with the same name, it keeps it as a backup.
-3. It checks the video tools (ffmpeg, Node + Playwright, Python + numpy/soundfile). It tells you what's missing and never installs anything itself.
-4. It says **"✅ Everything is done"**, then offers to open Claude Code or Codex in your current folder with a kickoff prompt. **Run it from your product's folder** so it can start right away.
+1. It finds the AI tools on your computer and installs the 8 skills for each one:
+   - **Claude Code:** `~/.claude/skills`;
+   - **Codex:** `~/.codex/skills`;
+   - **other Agent Skills tools:** `~/.agents/skills`.
+2. If you already have a skill with the same name, it keeps a backup of it.
+3. It checks the video tools (ffmpeg, Node + Playwright, Python). It tells you what's missing and how to install it, but never installs anything by itself.
+4. It says **"✅ Everything is done"**, then offers to open Claude Code or Codex right there with the first prompt already typed.
 
-**Options:**
+**Installer options:**
 
-| Flag | Does |
+| Flag | What it does |
 |---|---|
 | `--claude` / `--codex` / `--agents` | Install only for that tool |
 | `--project [DIR]` | Install into one project (`DIR/.claude/skills` + `DIR/.agents/skills`) instead of your home folder |
 | `--start claude\|codex\|none` | Choose what opens after installing |
-| `--yes` | Ask nothing |
+| `--yes` | Don't ask anything |
 | `--uninstall` | Remove the skills |
 
-Pass flags through curl like this: `curl -fsSL …/install.sh | bash -s -- --codex --start codex`.
+Pass options through curl like this: `curl -fsSL …/install.sh | bash -s -- --codex --start codex`.
 
-**Other AI tools** (claude.ai, ChatGPT, Gemini, Cursor without skills): upload `PRODUCT-FOCUS-VIDEOS-ALL-IN-ONE.md` and paste the prompt from [START-PROMPT.md](START-PROMPT.md).
+**Updating:** run the same command again. **Removing:** add `--uninstall`.
 
-## Use
+---
 
-**Open your product's repo in Claude Code or Codex and run `/product-focus-videos`.** (In Codex, say "Use the product-focus-videos skill".) The full first prompt, and one prompt for each kind of video, are in **[START-PROMPT.md](START-PROMPT.md)**.
+## 4 · What gets installed
 
-**What happens:**
+Eight folders, one per skill. Each has a `SKILL.md` (the instructions) and a `references/` folder (guides, templates and tools).
 
-1. **Brand brain.** It builds one for your product from your repo and live site: name and pronunciation, colours, fonts, logo, audience, what's live today and what isn't.
-2. **Kickoff questions,** asked once in one message, each with a suggested answer:
-   - platform and length;
-   - look and feel;
-   - voice;
-   - characters;
-   - where to capture the product;
-   - **how much it does on its own** (full auto, script gate, or every step);
-   - your **credit budget**.
-3. **Build:** script, real-product captures, voice, music, render.
-4. **Self-review loop:** loudness, still stretches, frame sheet, transcript, banned words, the quality gate. It fixes what it finds, for up to 3 rounds, before you see anything.
-5. **Your rounds:** v2, v3 … each with a changelog, until you approve.
-6. **Lock:** the approved pattern goes into `video-brain/STYLE-LOCK.md`, and every later video matches it.
+| Skill | Slash command | What it does |
+|---|---|---|
+| **product-focus-videos** | `/product-focus-videos` | **Start here.** It reads your product, asks the kickoff questions, and sends each request to the right playbook. It holds all the shared guides, templates and tools |
+| **product-focus-strategy** | `/product-focus-strategy` | Plans before building: series ideas, hooks, timed scripts, captions, hook A/B tests, retention fixes |
+| **product-focus-reel** | `/product-focus-reel` | Instagram reels, Shorts and TikTok |
+| **product-focus-product-video** | `/product-focus-product-video` | Product, explainer, feature and launch videos |
+| **product-focus-pitch** | `/product-focus-pitch` | Investor videos sent by email (the word "pitch" is only in the skill name, never on screen) |
+| **product-focus-linkedin-x** | `/product-focus-linkedin-x` | LinkedIn and X founder videos, plus the post text |
+| **product-focus-founder-edit** | `/product-focus-founder-edit` | Editing founders' raw recordings |
+| **product-focus-cast** | `/product-focus-cast` | Characters and mascots: add, create, voice, test, retire |
 
-**It never posts anything,** never commits unless you ask, and stays inside your credit budget.
+**Inside every skill's `references/`:**
 
-## The skills (slash commands in Claude Code)
-
-| Command | Use it for |
+| File | What it's for |
 |---|---|
-| `/product-focus-videos` | **Start here.** Asks the kickoff questions and routes any request. Holds the rules, workflow, cast guide, craft guide, pipeline, sound, skill map, templates and tools |
-| `/product-focus-strategy` | **Before you build:** series plans, hooks, timecoded scripts and cut lists, captions, hook A/B tests, retention-graph diagnosis, the quality gate |
-| `/product-focus-reel` | Instagram reels, Shorts, TikTok: character skits, real moments, founder talking heads, faceless explainers, numbered lists |
-| `/product-focus-product-video` | Product, explainer, feature and launch videos |
-| `/product-focus-pitch` | Investor videos sent cold |
-| `/product-focus-linkedin-x` | LinkedIn and X founder videos, plus the post text |
-| `/product-focus-founder-edit` | Editing founders' raw recordings |
-| `/product-focus-cast` | Adding, voicing, screen-testing and retiring characters and mascots |
+| `shared/RULES.md` | The rules every video follows (section 14) |
+| `shared/WORKFLOW.md` | How every video is made: ask → build → self-review → your notes → lock |
+| `shared/CAST.md` | How characters and mascots work, with every edge case |
+| `shared/SHORT-FORM-CRAFT.md` | The craft of short videos: hooks, structure, retention, editing, sound, series, a 10-point quality gate |
+| `shared/PIPELINE.md` | The video pipeline, step by step |
+| `shared/SOUND.md` | Voice, music, sound effects and loudness |
+| `shared/voices.json` | The six starter voices (section 9) |
+| `shared/SKILL-MAP.md` | Other skills that can help, if you have them installed |
+| `shared/BRAND-BRAIN-TEMPLATE.md` | The form Claude fills in about your product |
+| `shared/tools/` | `render-film.mjs` (draws frames), `mix.sh` (mixes and encodes), `check.sh` (checks the video), `synth_kit.py` (music), `sfx_kit.py` (sound effects), `distractatron.py` (finds boring still moments) |
+| `templates/` | `script-sheet.md`, `series-plan.md`, `episode-brief.md`, `video-brief.md`, `style-lock.md` |
 
-**Characters and mascots** are kept per product in `video-brain/CAST.md`, so products with their own mascots never get mixed up. The rules cover the edge cases:
+**What Claude creates in your product's folder** (nothing is created outside it):
 
-- a solo mascot, or three or more characters;
-- a silent or 3D mascot;
-- several languages;
-- a character joining mid-series, or being retired;
-- missing art, or a voice that isn't available.
+```
+video-brain/
+├── BRAND-BRAIN.md     your product: name, colours, fonts, logo, audience, what's live today
+├── CAST.md            your characters and mascots (if any)
+├── STYLE-LOCK.md      the approved style of each format, written after you approve a video
+├── voices.json        your chosen voices
+└── cast/<name>/       character art (yours, or the ones Claude designs and you approve)
+```
 
-**What each skill folder contains:**
+The videos themselves go in a build folder Claude tells you about (for example `videos/<name>/`), with an MP4 for each size, captions (`.srt`) and a cover image.
 
-- `SKILL.md`;
-- `references/shared/`:
-  - guides: `RULES.md`, `WORKFLOW.md`, `CAST.md`, `SHORT-FORM-CRAFT.md`, `PIPELINE.md`, `SOUND.md`, `SKILL-MAP.md`, `BRAND-BRAIN-TEMPLATE.md`;
-  - `tools/`: `render-film.mjs`, `mix.sh`, `check.sh`, `synth_kit.py`, `sfx_kit.py`, `distractatron.py`;
-- `references/templates/`: `script-sheet.md`, `series-plan.md`, `episode-brief.md`, `video-brief.md`, `style-lock.md`.
+---
 
-## The craft behind it
+## 5 · Start: the first prompt
 
-`references/shared/SHORT-FORM-CRAFT.md` holds the principles, in our own words, from studying top-performing short videos line by line and frame by frame:
+Open **Claude Code** in your product's folder and paste this. Change `[YOUR URL]` to your website, or delete that part.
 
-- **the hook:** picture, title and voice on one idea at frame 0; context, then a lean (proof, pain, benefit or surprise), then an optional snapback;
-- **the body:** seven structures (story arc, script format with a lock-in zone and re-hooks, lead + open loops, the dopamine loop, numbered list, branded story, sell the after);
-- **retention:** what an early drop, a middle decline and an end cliff each mean;
-- **the edit:** safe zones, a change every 2–3 s, every cut adds information, captions, proof inserts, lighting;
-- **sound:** first word at 0 s, pace by format, music by job and level;
-- **series:** what makes people follow;
-- **writing:** no AI-sounding words;
-- **a 10-point quality gate,** and "one or two techniques per video, never all of them".
+```
+/product-focus-videos
 
-## Works best with (optional)
+Get ready to make videos for the product in this folder.
+1. Read the product-focus-videos skill and everything in its references (rules, workflow, cast, craft, pipeline, sound, voices, skill map, templates).
+2. Build the brand brain (video-brain/BRAND-BRAIN.md) from this repo and the live site [YOUR URL]: name and pronunciation, colours, fonts, logo, who it's for, what's LIVE today and what isn't. Never guess.
+3. Check for video-brain/CAST.md (characters/mascots) and video-brain/STYLE-LOCK.md (approved patterns) and load them if they exist.
+4. Find where the real product can be captured and test one screenshot.
+5. Check the video tools and the voice options you can use (connector, API key or a free local voice).
+6. Ask me the kickoff questions you can't answer yourself — in one message, with a suggested answer for each — including characters, voice, how much you should do on your own, and my credit budget.
+Then reply "done" and ask which video to make first.
+```
 
-The skills name other skills for motion and polish and use them only if they're installed: `animate`, `choreograph`, `gestures`, `emil-design-eng`, `review-animations`, `apple-design`, `stageshow` (for framing real captures only), `impeccable`, `playwright-cli`, `dataviz`, and the Remotion skills. `references/shared/SKILL-MAP.md` explains what each one is for.
+**In Codex or another tool without slash commands,** delete the first line and start with: *"Use the product-focus-videos skill."*
 
-## Requirements
+**The kickoff questions it will ask** (only the ones it can't answer from your repo):
 
-- **For rendering:**
-  - ffmpeg with `loudnorm`;
-  - Node 18+ with Playwright and Chromium;
-  - Python 3 with numpy, scipy and soundfile;
-  - optionally Whisper (`mlx_whisper` on Apple Silicon, or `openai-whisper`) for transcript checks.
-- **For voices:** any text-to-speech service you have, such as ElevenLabs, or Kokoro run locally. The skills ask before spending credits.
+| # | Question | Example answer |
+|---|---|---|
+| 1 | Who's the video for, and what should they do after watching? | "Salon owners; try the free plan" |
+| 2 | Where will it be posted, how long, and in what language? | "Instagram, 30 s, English" |
+| 3 | What should it look and feel like? | "Our brand colours, calm and premium" |
+| 4 | Whose voice? (founders, one of the six voices, a character, or none) | "sarah" |
+| 5 | **Characters:** do you have any? If not, do you want one? | "No, create one for us: a friendly robot" |
+| 6 | Where can it capture the real product? | "The local dev server, logged in as the test user" |
+| 7 | **How much should it do on its own?** Full auto, show me the script first, or ask at every step | "Show me the script first" |
+| 8 | **Credit budget** for paid voices | "Up to 2,000 ElevenLabs credits a month" |
 
-## License
+The format you pick adds a few questions of its own. For a reel, for example: which reel style, a one-off or a series, and the CTA keyword.
 
-MIT. See [LICENSE](LICENSE).
+---
+
+## 6 · How a video gets made, step by step
+
+These pictures are frames from the video at the top of this page.
+
+| | |
+|---|---|
+| ![Run one command](media/steps/2-install.jpg) | **1 · Install.** One command installs the 8 skills into Claude Code and Codex. |
+| ![Answer a few questions](media/steps/3-questions.jpg) | **2 · Questions.** Claude asks what it can't find out itself, once, in one message, with a suggested answer for each. |
+| ![Claude builds it](media/steps/4-build.jpg) | **3 · Build.** It captures your real product, writes a timed script, generates the voice, composes the music and renders every frame in code. |
+| ![It checks its own work](media/steps/5-checks.jpg) | **4 · Self-review.** It checks its own video (loudness, no still moments longer than 3 s, the transcript matches the script, no banned words, only the real product), fixes what it finds, and repeats up to 3 times before you see it. |
+| ![You approve, it becomes your style](media/steps/6-approve-and-lock.jpg) | **5 · Your notes, then lock.** You say what to change; you get v2, v3… each with a one-line changelog. When you say "approved", the exact style goes into `video-brain/STYLE-LOCK.md`, and every later video in that format matches it. |
+
+**What happens behind the scenes:**
+
+```
+your words ──► brand brain + kickoff answers ──► brief / script sheet
+                                                    │
+   real product captures (Playwright) ◄─────────────┤
+   voice (ElevenLabs, or a free local voice) ◄──────┤
+   music + sound effects composed in code ◄─────────┤
+                                                    ▼
+          HTML page with window.render(t) ──► frames (Playwright) ──► ffmpeg mix at −14 LUFS ──► MP4
+                                                    │
+                    check.sh: loudness · still stretches · frame sheet · transcript · banned words
+                                                    │
+                          you: notes ──► v2, v3 … ──► "approved" ──► STYLE-LOCK.md
+```
+
+**What it never does without asking:** post anything, commit to git, spend more credits than your budget, download files, or show features that aren't live.
+
+---
+
+## 7 · Prompts for every kind of video
+
+Fill in the brackets, or leave them out and Claude will ask. All of these are also in [START-PROMPT.md](START-PROMPT.md).
+
+**📱 Instagram reel / Short / TikTok**
+
+```
+/product-focus-reel
+Make an Instagram reel for [product] aimed at [who]. Style: [character skit / real customer moment / founder talking head / faceless explainer / numbered list — or suggest one]. Idea: [one line, or "suggest three"]. Language: [ ]. CTA: [Comment WORD / follow / link].
+Ask me anything the brain, cast and style lock don't answer, then build it, self-review it, and send me v1.
+```
+
+**🎬 Product video**
+
+```
+/product-focus-product-video
+Make a [30 / 60 / 90] s product video for [product] showing [feature or flow], with [customer type] as the hero. Sizes: [16:9 + 9:16]. Voice: [narrator name / founder / character / none]. End card: [URL or QR].
+Only the real product on screen. Ask what's missing, then build, self-review and send me v1.
+```
+
+**📈 Investor video**
+
+```
+/product-focus-pitch
+Make an investor video for [product]: [a 75–90 s cold-email cut / a full 2–4 min film]. Founders: [names and roles], raw takes in [folder] (or write us a shot list). Numbers we can show, with sources: [ ]. Ask: [show it or not].
+Founders open it, hook in 30 s, close on "Let's talk". Ask what's missing, then build it.
+```
+
+**💼 LinkedIn / X founder video**
+
+```
+/product-focus-linkedin-x
+Make a founder video for LinkedIn and X about [story or lesson] — [Day N of our series / a one-off]. Footage: [folder], or write us a shot list and we'll record it. Write the post text too.
+```
+
+**✂️ Edit raw founder footage**
+
+```
+/product-focus-founder-edit
+Edit the raw footage in [folder] into [a 60 s founders reel / a LinkedIn episode / an insert for the investor video]. Keep: [lines]. Cut: [anything]. Transcribe everything first and show me the chosen lines before cutting.
+```
+
+**🧠 Plan first**
+
+```
+/product-focus-strategy
+Plan a [reel series / content month / launch] for [product] aimed at [who]. Give me 3 series ideas, 3 hooks each, and a full script sheet for the best episode. Nothing rendered yet.
+```
+
+**🔁 Notes, approval and changing the style**
+
+```
+v[N] notes: [what's wrong, in your words]. Fix these, self-review again, and send v[N+1] with a one-line changelog.
+```
+
+```
+Approved. Lock this as the pattern for [format/series] in video-brain/STYLE-LOCK.md and use it for every future [format] video.
+```
+
+```
+Change the lock: [value] → [new value], because [reason]. Apply it from the next video on.
+```
+
+**👀 "Make one like this video I saw"**
+
+```
+Analyse this video for structure, pacing and sound only — not its footage, music or look: the hook, the beat sheet with timestamps, cuts a minute, the music level, every sound effect, the voice and the CTA. Tell me the one or two techniques worth using for [product], write the brief, and wait for my OK. Keep the analysis private and delete any download afterwards.
+```
+
+---
+
+## 8 · Characters and mascots
+
+Characters are optional. Claude asks about them in the kickoff, and again the first time a video could use one.
+
+**Claude asks:** "Do you already have characters or a mascot? If not, do you want one?"
+
+| Your answer | What happens |
+|---|---|
+| **"Yes, we have them"** | Share the files (images, layered art, a 3D model, a link) or describe them. Claude checks the art, writes one cast entry per character, auditions 2–3 voices for each, and makes a 10–15 s **screen test**. Your characters are never redrawn |
+| **"No characters"** | None are added. Videos use the product, a narrator, the founders or text |
+| **"Create one for us"** | Claude asks 4 quick questions (what kind: person, animal, object, robot…; its job; personality in three words; who it's for). Then it **designs an original character in code**: a layered drawing with blinking eyes and lip-sync mouths, in your colours. You get **three different designs** to pick from, then three poses, a voice audition and a screen test |
+| **"Not sure"** | Claude suggests three ideas that fit your product, or "none", and you pick |
+| **"Use an image generator"** | Only if you have one connected and ask for it. Claude locks one reference sheet first, then checks every image matches it |
+
+**After that:**
+
+- Nothing is used until you approve the screen test.
+- Approved characters are saved in `video-brain/CAST.md` and `video-brain/cast/<name>/`, and look and sound the same in every video.
+- **Add one later** with `/product-focus-cast`:
+
+  ```
+  /product-focus-cast
+  Add a character for [product]: [name], a [kind] who is the [sceptic / believer / guide / narrator]. Art is in [folder] — or create one for us. Audition 2–3 voices within [budget], then make a 10–15 s screen test with the rest of the cast and the real product.
+  ```
+
+- **Several products, each with its own mascots?** Each product's folder has its own `video-brain/CAST.md`, so they never mix. With more than one product, start each request with its name: "For [product B], …".
+
+**Edge cases it already handles:**
+
+- **The size of the cast:**
+  - a single mascot;
+  - three or more characters, with at most two talking at once.
+- **The kind of character:**
+  - a silent mascot (no invented voice);
+  - a 3D mascot;
+  - only a logo, which becomes a mascot made from its shapes;
+  - one flat image, animated as a cut-out with a matched blink and mouth;
+  - a sketch or photo of a toy, used as the brief.
+- **Changes over time:**
+  - a character joining mid-series, introduced on screen;
+  - retiring a character (kept on record, never deleted).
+- **Voices and languages:**
+  - several languages;
+  - a voice that's unavailable (it asks you, and never swaps silently);
+  - a cloned voice (only your own, with consent).
+- **Things it refuses or limits:**
+  - a famous or another brand's character: it says no and offers an original one;
+  - a cartoon of a real person: only with their consent;
+  - kids as the audience: nothing scary and no pressure to buy;
+  - sensitive topics: no jokes.
+
+---
+
+## 9 · Voices (listen here)
+
+Claude can generate every voice line itself. These six are the starter voices. Click to listen:
+
+| Voice | Listen | Sounds like | Good for |
+|---|---|---|---|
+| **ameya** | [▶︎ ameya.mp3](voices/ameya.mp3) | Female, Indian English, energetic | Reels and promos |
+| **aryan** | [▶︎ aryan.mp3](voices/aryan.mp3) | Male, Indian English, clear teacher | Step-by-step explainers, Hinglish |
+| **deepak** | [▶︎ deepak.mp3](voices/deepak.mp3) | Male, Indian English, confident | Tech, AI and launch videos |
+| **mayur** | [▶︎ mayur.mp3](voices/mayur.mp3) | Male, Indian English, calm | Calm narration, investor videos |
+| **bella** | [▶︎ bella.mp3](voices/bella.mp3) | Female, American, bright and warm | Friendly product videos |
+| **sarah** | [▶︎ sarah.mp3](voices/sarah.mp3) | Female, American, mature and reassuring | Trustworthy product films |
+
+🎧 **[All six, one after another](voices/all-six.mp3)** · voice IDs and setup: [voices/README.md](voices/README.md)
+
+**To switch voices,** just say so: "Use mayur for this one." Claude regenerates the lines and re-mixes.
+
+**Where the voice comes from:**
+
+- **ElevenLabs:** through its Claude connector or an `ELEVENLABS_API_KEY`. The free plan gives 10,000 credits a month; about 13 credits make one second of speech, so a 30 s reel costs roughly 400. Claude tells you the cost first and stays inside your budget.
+- **Kokoro:** a free voice that runs on your own computer.
+- **Your own recording.**
+
+---
+
+## 10 · Slash commands: which one for which video
+
+| You want | Claude Code | Codex / other tools (say this) |
+|---|---|---|
+| Not sure, or start here | `/product-focus-videos` | "Use the product-focus-videos skill …" |
+| Ideas, hooks, scripts, a series | `/product-focus-strategy` | "Use product-focus-strategy …" |
+| Reel, Short, TikTok | `/product-focus-reel` | "Use product-focus-reel …" |
+| Product or launch video | `/product-focus-product-video` | "Use product-focus-product-video …" |
+| Investor video | `/product-focus-pitch` | "Use product-focus-pitch …" |
+| LinkedIn / X founder video | `/product-focus-linkedin-x` | "Use product-focus-linkedin-x …" |
+| Edit raw founder footage | `/product-focus-founder-edit` | "Use product-focus-founder-edit …" |
+| Add, create or change a character | `/product-focus-cast` | "Use product-focus-cast …" |
+
+**You don't have to remember these.** `/product-focus-videos` picks the right one for you. Even without a slash command, Claude Code loads the right skill on its own when you ask for a video.
+
+---
+
+## 11 · Which AI tools it works with
+
+| Tool | How |
+|---|---|
+| **Claude Code** (terminal, desktop app, IDE) | Installed to `~/.claude/skills`; use the slash commands |
+| **Codex** | Installed to `~/.codex/skills`; say "Use the product-focus-… skill" |
+| **Other Agent Skills tools** | Installed to `~/.agents/skills` |
+| **claude.ai, ChatGPT, Gemini** (chat only, no skills) | Upload [`PRODUCT-FOCUS-VIDEOS-ALL-IN-ONE.md`](PRODUCT-FOCUS-VIDEOS-ALL-IN-ONE.md) and paste the prompt from [START-PROMPT.md](START-PROMPT.md) §6. A chat can plan and script; rendering needs a tool that can run commands |
+
+**Optional helpers** (used only if you have them):
+
+- **ElevenLabs connector:** voices.
+- **Playwright:** product captures and frames.
+- **Whisper:** transcript checks.
+- **Motion and design skills:** `animate`, `choreograph`, `stageshow`, `impeccable` and more. [`SKILL-MAP.md`](skills/product-focus-videos/references/shared/SKILL-MAP.md) says what each is for.
+
+Claude does all the work with its own tools; there are no extra agents to set up.
+
+---
+
+## 12 · What you need on your computer
+
+| For | You need | Check |
+|---|---|---|
+| Making video | **ffmpeg** with `loudnorm` | `ffmpeg -filters \| grep loudnorm` |
+| Drawing frames and capturing the product | **Node 18+**, **Playwright** and Chrome or Chromium | `npx playwright --version` |
+| Music, sound effects and checks | **Python 3** with `numpy`, `scipy`, `soundfile` | `python3 -c "import numpy, scipy, soundfile"` |
+| Transcript checks (optional) | **Whisper** (`mlx_whisper` on Apple Silicon, or `openai-whisper`) | |
+| Voices | ElevenLabs (free plan works), or Kokoro locally, or your own voice | |
+
+The installer checks all of this and prints the exact install command for anything missing.
+
+---
+
+## 13 · What's in this repo
+
+```
+product-focus-videos/
+├── README.md                          you are here
+├── START-PROMPT.md                    every prompt, ready to copy
+├── install.sh                         the one-command installer
+├── AGENTS.md                          notes for AI tools working on this repo
+├── PRODUCT-FOCUS-VIDEOS-ALL-IN-ONE.md everything in one file, for chat-only AIs
+├── skills/                            the 8 skills (this is what gets installed)
+├── voices/                            the six voice samples + README
+├── media/
+│   ├── video/                         the 25 s video at the top, its preview GIF, narration and source
+│   └── steps/                         still frames used in this README
+└── LICENSE                            MIT
+```
+
+**The installer copies only `skills/`.** The voices and media stay on GitHub, so the install stays small.
+
+---
+
+## 14 · Rules it always follows
+
+1. **Only the real product.** Screens are captured from your running app or rendered from its own code, never mocked up. Features that aren't live are never shown as working.
+2. **No "demo", "sample", "example" or "illustration" labels** on screen, and never the word "pitch".
+3. **A hook at frame 0:** the first word is spoken at 0.0 s, and the picture is never still for more than 3 s.
+4. **Sound is part of the story:** composed music, sound effects that mark something on screen, and a final mix at −14 LUFS.
+5. **Characters are clearly characters,** never fake customers or fake reviews.
+6. **Your approval sets the style:** approved videos are locked in `STYLE-LOCK.md` and followed every time.
+7. **Never posts, commits, downloads or spends credits** beyond what you said.
+
+---
+
+## 15 · Questions and problems
+
+| Problem | Fix |
+|---|---|
+| `/product-focus-videos` isn't found | Restart Claude Code after installing. Check `ls ~/.claude/skills` shows the 8 folders, or re-run the installer |
+| "ffmpeg not found" / "no loudnorm" | Install ffmpeg (`brew install ffmpeg` on Mac, `sudo apt install ffmpeg` on Linux) |
+| Playwright can't find a browser | `npx playwright install chromium` |
+| A voice isn't in my ElevenLabs account | Add it from the ElevenLabs Voice Library, or say "use the closest voice I have" |
+| I don't want to pay for voices | Say "use a free local voice (Kokoro)" or "no voice, text and music only" |
+| I have two products | Run Claude in each product's folder; each gets its own `video-brain/` |
+| I want to change an approved style | "Change the lock: [value] → [new value]" |
+| I want it to stop and ask me more | In the kickoff, choose "ask at every step", or say it any time |
+
+**License:** MIT. See [LICENSE](LICENSE).

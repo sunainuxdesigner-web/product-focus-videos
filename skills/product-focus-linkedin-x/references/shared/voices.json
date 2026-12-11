@@ -1,0 +1,13 @@
+{
+  "_note": "Starter voice roster (ElevenLabs, model eleven_v4). Listen to each one in the repo's voices/ folder (voices/<name>.mp3), then pick by name in the kickoff or in a brief's Voice: line. sarah and bella are ElevenLabs default voices, so every account has them. The other four are from the ElevenLabs Voice Library: if creative_list_voices doesn't show one, add it in the Voice Library by searching its label, or pick the closest voice the account has. Copy this file to video-brain/voices.json and change it freely: add your own voices, remove these, set a default.",
+  "default": null,
+  "model_id": "eleven_v4",
+  "voices": {
+    "ameya":  {"voice_id": "ykb88DAudn0qYahWNIXF", "label": "Ameya - Energetic, Indian Social Media", "gender": "female", "accent": "Indian English", "best_for": "Reels and energetic promos", "sample": "voices/ameya.mp3"},
+    "aryan":  {"voice_id": "ElIc9v5XQ6ti2wNsviQz", "label": "Aryan - Clear Indian English Teacher", "gender": "male", "accent": "Indian English", "best_for": "Step-by-step explainers, Hinglish", "sample": "voices/aryan.mp3"},
+    "deepak": {"voice_id": "kl7otY2fICBwLVzeNEb6", "label": "Deepak - Confident Indian AI & Tech Expert", "gender": "male", "accent": "Indian English", "best_for": "Tech, AI and launch videos", "sample": "voices/deepak.mp3"},
+    "mayur":  {"voice_id": "9IAi5SvX5bAamiDIdLdI", "label": "Mayur - Clear Indian English Narrator", "gender": "male", "accent": "Indian English", "best_for": "Calm narration, investor videos", "sample": "voices/mayur.mp3"},
+    "bella":  {"voice_id": "hpp4J3VqNfWAUOO0d1Us", "label": "Bella - Professional, Bright, Warm", "gender": "female", "accent": "American", "best_for": "Bright, friendly product videos", "sample": "voices/bella.mp3"},
+    "sarah":  {"voice_id": "EXAVITQu4vr4xnSDxMaL", "label": "Sarah - Mature, Reassuring, Confident", "gender": "female", "accent": "American", "best_for": "Trustworthy product films, investor videos", "sample": "voices/sarah.mp3"}
+  }
+}
