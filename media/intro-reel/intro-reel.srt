@@ -1,0 +1,87 @@
+1
+00:00:00,000 --> 00:00:01,540
+I didn't edit a single
+
+2
+00:00:01,600 --> 00:00:03,060
+frame of this video. I
+
+3
+00:00:03,040 --> 00:00:04,979
+typed one line, and Claude
+
+4
+00:00:04,960 --> 00:00:06,500
+made all of it. No
+
+5
+00:00:06,480 --> 00:00:08,580
+editor, no timeline. It's a
+
+6
+00:00:08,560 --> 00:00:10,740
+Claude skill, and it's free.
+
+7
+00:00:10,839 --> 00:00:12,259
+First, you might think it
+
+8
+00:00:12,240 --> 00:00:13,859
+can't know your product. It
+
+9
+00:00:13,839 --> 00:00:15,379
+reads your app, captures the
+
+10
+00:00:15,400 --> 00:00:16,980
+real screens, and asks you
+
+11
+00:00:16,960 --> 00:00:19,380
+a few questions first. Second,
+
+12
+00:00:19,359 --> 00:00:20,660
+AI videos all look the
+
+13
+00:00:20,679 --> 00:00:22,287
+same? Pick a reel, a
+
+14
+00:00:22,239 --> 00:00:24,260
+product video, an investor video,
+
+15
+00:00:24,239 --> 00:00:25,780
+or your own cartoon, like
+
+16
+00:00:25,800 --> 00:00:27,540
+me. It writes the script,
+
+17
+00:00:27,679 --> 00:00:29,780
+records the voice, lip-syncs every
+
+18
+00:00:29,760 --> 00:00:31,460
+word, and checks its own
+
+19
+00:00:31,440 --> 00:00:33,300
+work. Approve it once, and
+
+20
+00:00:33,280 --> 00:00:34,820
+every next video keeps your
+
+21
+00:00:34,920 --> 00:00:36,820
+style. Comment VIDEOS, and I'll
+
+22
+00:00:36,799 --> 00:00:38,179
+send you the GitHub link.

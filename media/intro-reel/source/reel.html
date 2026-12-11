@@ -64,7 +64,7 @@
   <!-- 1 · hook -->
   <div class="scene" id="s1">
     <div class="chip" id="k1" style="left:50%;top:345px;transform:translateX(-50%)"><span style="color:#E07B00">✳</span> a Claude skill</div>
-    <div class="head" id="h1" style="top:430px"><span class="w">one</span> <span class="w">line</span> <span class="w">→</span><br><span class="w serif hl" id="acc1">a full video</span></div>
+    <div class="head" id="h1" style="top:430px"><span class="w">0</span> <span class="w">frames</span><br><span class="w serif hl" id="acc1">edited by me</span></div>
     <div id="fan"></div>
     <div class="term" id="t1" style="left:150px;top:960px;width:780px;height:200px">
       <div class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div>
@@ -115,8 +115,8 @@
       <div class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div>
       <div class="mono abs" id="ty5" style="left:40px;top:70px;right:30px;font-size:28px;line-height:1.55;color:#EDEDED"></div>
     </div>
-    <div class="card" id="wv" style="left:110px;top:730px;width:860px;height:150px"><div class="mono abs" style="left:26px;top:18px;font-size:22px;color:#8c8172">voice · deepak</div><div id="bars"></div></div>
-    <div class="card" id="lp" style="left:110px;top:905px;width:860px;height:150px"><div class="mono abs" style="left:26px;top:18px;font-size:22px;color:#8c8172">lip-sync · your own mouth, drawn 4 ways</div><div class="abs" id="cnt" style="right:30px;top:40px;font-size:72px;font-weight:900;letter-spacing:-.03em">0</div><div id="mrow" class="abs" style="left:26px;top:62px;display:flex;gap:14px"></div></div>
+    <div class="card" id="wv" style="left:110px;top:730px;width:860px;height:150px"><div class="mono abs" style="left:26px;top:18px;font-size:22px;color:#8c8172">voice · bismil</div><div id="bars"></div></div>
+    <div class="card" id="lp" style="left:110px;top:905px;width:860px;height:150px"><div class="mono abs" style="left:26px;top:18px;font-size:22px;color:#8c8172">lip-sync · your own mouth, on every syllable</div><div class="abs" id="cnt" style="right:30px;top:40px;font-size:72px;font-weight:900;letter-spacing:-.03em">0</div><div id="mrow" class="abs" style="left:26px;top:62px;display:flex;gap:14px"></div></div>
     <div class="abs" id="chk5" style="left:110px;top:1080px;display:flex;gap:16px"></div>
   </div>
 
@@ -157,7 +157,7 @@
 
 <script src="data.js"></script>
 <script>
-const D = window.DURATION = 39.0;
+const D = window.DURATION = 40.2;
 const $ = (id) => document.getElementById(id);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
@@ -168,39 +168,42 @@ let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 214748364
 
 // data: words (whisper timings aligned to the script) and mouth cues (Rhubarb)
 let WORDS = [], CUES = [];
-const SCENES = [['s1', 0, 3.55, '// 01 — the hook'], ['s2', 3.55, 8.0, '// 02 — no editor'], ['s3', 8.0, 16.35, '// 03 — first'],
-                ['s4', 16.35, 24.65, '// 04 — second'], ['s5', 24.65, 30.6, '// 05 — the work'], ['s6', 30.6, 34.15, '// 06 — your style'], ['s7', 34.15, 39.1, '// 07 — get it']];
+const SCENES = [['s1', 0, 6.2, '// 01 — the hook'], ['s2', 6.2, 10.75, '// 02 — no editor'], ['s3', 10.75, 18.52, '// 03 — first'],
+                ['s4', 18.52, 26.36, '// 04 — second'], ['s5', 26.36, 32.15, '// 05 — the work'], ['s6', 32.15, 35.6, '// 06 — your style'], ['s7', 35.6, 40.3, '// 07 — get it']];
+// scenes 2–7 were timed to the first narration: WARP maps the new voice's word times onto them
+const WARP = window.WARP;
+const warpT = (t) => { if (t <= WARP[0][0]) return WARP[0][1] + (t - WARP[0][0]);
+  for (let i = 1; i < WARP.length; i++) if (t <= WARP[i][0]) { const [a0, b0] = WARP[i - 1], [a1, b1] = WARP[i]; return b0 + (b1 - b0) * (t - a0) / (a1 - a0); }
+  return WARP[WARP.length - 1][1]; };
 const CUTS = SCENES.slice(1).map(s => s[1]);
 $('dashes').innerHTML = SCENES.map((_, i) => `<i id="d${i}" style="display:block;width:56px;height:8px;border-radius:4px;background:#d9cfbf"></i>`).join('');
 
-// avatar: 8 poses + a timeline of which pose, and where the mouth sits in each (pose pixels)
+// avatar: the talking pose (arms crossed) has its own drawn mouths, swapped in place (talk_strip.py);
+// the 8 gesture poses pop in briefly on accent beats. Mouth track: 30 fps, c closed / o open / u round.
 const POSES = ['one', 'point', 'think', 'shock', 'wave', 'phone', 'thumb', 'wink'];
-// real drawn mouths (from the art itself, fitted per pose by mouth_fit.py): Rhubarb shape → which drawing
-const SHAPES = ['m_eh', 'm_ah', 'm_oo'];
-const VIS = { X: null, A: null, B: 'm_eh', G: 'm_eh', H: 'm_eh', C: 'm_ah', D: 'm_ah', E: 'm_oo', F: 'm_oo' };
-const MP = window.MOUTH_PATCHES;
-$('av').innerHTML = POSES.map(p => `<img id="p_${p}" src="../avatar/${p}.png">` +
-  SHAPES.map(n => { const q = MP[p][n]; return `<img class="mp" id="mp_${p}_${n}" src="../avatar/mouths/${p}_${n}.png" style="left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px">`; }).join('')).join('');
-const PT = [[0, 'one'], [1.6, 'point'], [3.6, 'shock'], [6.85, 'thumb'], [8.15, 'think'], [11.4, 'point'], [12.8, 'phone'], [14.5, 'one'],
-            [16.5, 'think'], [19.3, 'point'], [23.85, 'wink'], [24.8, 'phone'], [27.3, 'one'], [29.15, 'thumb'], [30.7, 'think'], [31.15, 'thumb'],
-            [32.1, 'point'], [34.2, 'phone'], [35.9, 'wink'], [37.2, 'wave']];
+const AK = 444 / 583, AT = 444 - 665 * AK;      // arms pose drawn 583×665, shown 444 wide, feet on the same line
+const box = (x, y, w, h) => `left:${x * AK}px;top:${AT + y * AK}px;width:${w * AK}px;height:${h * AK}px`;
+$('av').innerHTML = POSES.map(p => `<img id="p_${p}" src="../avatar/${p}.png">`).join('') +
+  `<div id="p_arms" class="abs" style="left:0;top:0;width:444px;height:444px">
+     <img src="../avatar/arms/closed.png" style="opacity:1;${box(0, 0, 583, 665)}">
+     <img class="mp" id="m_o" src="../avatar/arms/open.png" style="${box(220, 272, 150, 104)}">
+     <img class="mp" id="m_u" src="../avatar/arms/oh.png" style="${box(220, 272, 150, 104)}">
+     <svg id="blink" class="abs" viewBox="0 0 583 665" style="${box(0, 0, 583, 665)};display:none">
+       <defs><filter id="lid" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.6"/></filter></defs>
+       ${[[252, 228], [335, 228]].map(([x, y]) => `<ellipse cx="${x}" cy="${y - 1}" rx="22" ry="11" fill="#B77A4D" filter="url(#lid)"/>
+         <path d="M${x - 21} ${y + 2} Q${x} ${y + 9} ${x + 21} ${y + 2}" stroke="#1E1210" stroke-width="3.6" fill="none" stroke-linecap="round"/>`).join('')}
+     </svg></div>`;
+const TRACK = window.TRACK;
+const mouthAt = (t) => TRACK[Math.min(TRACK.length - 1, Math.max(0, Math.floor(t * 30)))] || 'c';
+// gesture pops on beats (mouth stays closed in these, so they sit on word ends and pauses)
+const PT = [[0, 'arms'], [10.2, 'thumb'], [10.8, 'arms'], [18.48, 'point'], [19.05, 'arms'], [20.7, 'shock'], [21.26, 'arms'],
+            [25.9, 'wink'], [26.42, 'arms'], [35.6, 'phone'], [36.2, 'arms'], [38.12, 'wave']];
 const poseAt = (t) => { let p = PT[0], k = 0; PT.forEach((x, i) => { if (t >= x[0]) { p = x; k = i; } }); return [p[1], p[0], k]; };
 // avatar x position per scene ("walk" between sections)
-const AVX = [[0, 318], [3.55, 380], [8.0, 300], [16.35, 360], [24.65, 318], [30.6, 340], [34.15, 318]];
+const AVX = [[0, 318], [6.2, 380], [10.75, 300], [18.52, 360], [26.36, 318], [32.15, 340], [35.6, 318]];
 const avxAt = (t) => { let a = AVX[0], b = null; for (let i = 0; i < AVX.length; i++) if (t >= AVX[i][0]) { a = AVX[i]; b = AVX[i - 1]; }
   if (!b) return a[1]; return b[1] + (a[1] - b[1]) * ease((t - a[0]) / 0.5); };
 
-const MS = { // mouth shapes, drawn in comic ink to sit on the beard
-  B: { w: 30, h: 7, teeth: 1 }, C: { w: 34, h: 15, teeth: 1 }, D: { w: 40, h: 22, teeth: 1, tongue: 1 }, E: { w: 24, h: 17 },
-  F: { w: 17, h: 14 }, G: { w: 32, h: 9, teeth: 2 }, H: { w: 30, h: 14, tongue: 1 } };
-const mouthSVG = (v) => { const m = MS[v]; if (!m) return '';
-  const rx = m.w / 2, ry = m.h / 2;
-  let s = `<ellipse cx="0" cy="0" rx="${rx + 3}" ry="${ry + 3}" fill="#B9614A"/>`;                       // lips
-  s += `<ellipse cx="0" cy="0" rx="${rx}" ry="${ry}" fill="#3A120E" stroke="#120806" stroke-width="2.4"/>`;
-  if (m.teeth) s += `<rect x="${-rx * 0.72}" y="${-ry + 0.5}" width="${rx * 1.44}" height="${Math.max(2.5, ry * (m.teeth === 2 ? 0.9 : 0.45))}" rx="2" fill="#F4EEE6"/>`;
-  if (m.tongue) s += `<ellipse cx="0" cy="${ry * 0.45}" rx="${rx * 0.55}" ry="${ry * 0.38}" fill="#C8584E"/>`;
-  return s; };
-const cueAt = (t) => { for (const c of CUES) if (t >= c.start && t < c.end) return c.value; return 'X'; };
 
 // static decorations
 $('fan').innerHTML = [0, 1, 2, 3, 4].map(i => `<div class="card fc" id="fc${i}" style="left:390px;top:700px;width:300px;height:220px;padding:18px">
@@ -213,23 +216,24 @@ const CONF = Array.from({ length: 36 }, () => [rnd() * Math.PI * 2, 380 + rnd() 
 $('parts').innerHTML = Array.from({ length: 22 }, (_, i) => `<i class="abs" id="pt${i}" style="width:10px;height:10px;border-radius:50%;background:#E8B86A;opacity:.45;display:block"></i>`).join('');
 const PARTS = Array.from({ length: 22 }, () => [rnd() * 1080, rnd() * 1920, 6 + rnd() * 18, rnd() * 6]);
 $('bars').innerHTML = Array.from({ length: 46 }, (_, i) => `<i class="abs" id="br${i}" style="left:${30 + i * 17.6}px;top:95px;width:9px;border-radius:5px;background:#E07B00;display:block"></i>`).join('');
-const q0 = MP.one.m_eh;
-$('mrow').innerHTML = ['m_closed', ...SHAPES].map(n => `<div id="ms_${n}" style="width:${q0.w * 1.4}px;height:${q0.h * 1.4}px;border-radius:14px;overflow:hidden;opacity:.3;position:relative;background:url(../avatar/one.png) ${-q0.x * 1.4}px ${-q0.y * 1.4}px / ${444 * 1.4}px ${444 * 1.4}px">` +
-  (n === 'm_closed' ? '' : `<img src="../avatar/mouths/one_${n}.png" style="position:absolute;left:0;top:0;width:100%;height:100%">`) + '</div>').join('');
+const MZ = 1.5, tile = (n) => `<div id="ms_${n}" style="width:${150 * MZ}px;height:${104 * MZ}px;border-radius:14px;overflow:hidden;opacity:.3;position:relative;background:url(../avatar/arms/closed.png) ${-220 * MZ}px ${-272 * MZ}px / ${583 * MZ}px ${665 * MZ}px">` +
+  (n === 'c' ? '' : `<img src="../avatar/arms/${n === 'o' ? 'open' : 'oh'}.png" style="position:absolute;left:0;top:0;width:100%;height:100%">`) + '</div>';
+$('mrow').innerHTML = ['c', 'o', 'u'].map(tile).join('');
 $('chk5').innerHTML = ['−14 LUFS', 'pace ✓', 'transcript ✓'].map((s, i) => `<div id="ck${i}" class="chip" style="position:relative;font-size:30px">${s}</div>`).join('');
 $('orbit').innerHTML = ['📱', '🎬', '📈', '💼', '🎭'].map((e, i) => `<div class="abs" id="ob${i}" style="width:96px;height:96px;border-radius:50%;background:#fff;box-shadow:0 8px 24px rgba(60,40,10,.15);display:flex;align-items:center;justify-content:center;font-size:48px">${e}</div>`).join('');
 const HALF = Array.from({ length: 20 * 36 }, (_, i) => i);
 $('wipe').innerHTML = `<svg width="1080" height="1920"><g id="hd"></g></svg>`;
 $('glitch').innerHTML = Array.from({ length: 7 }, (_, i) => `<i class="abs" id="gl${i}" style="left:0;width:1080px;display:block;opacity:0"></i>`).join('');
 
-const LOCK = ['shape  9:16 · 39 s', 'hook   first word 0.0 s', 'voice  deepak', 'look   cream · amber', 'end    Comment VIDEOS'];
+const LOCK = ['shape  9:16 · 40 s', 'hook   first word 0.0 s', 'voice  bismil', 'look   cream · amber', 'end    Comment VIDEOS'];
 const TY1 = '/product-focus-videos make a reel';
-const TY5 = ['$ write script     ✓ 101 words', '$ record voice     ✓ 36.7 s', '$ lip-sync          ✓ 221 real mouths', '$ render + check   ✓ 1,170 frames'];
+const TY5 = ['$ write script     ✓ 110 words', '$ record voice     ✓ 38.0 s', '$ lip-sync          ✓ 196 mouth moves', '$ render + check   ✓ 1,206 frames'];
 
 window.render = (t) => {
+  const T = warpT(t);   // scenes 2–7 run on the warped clock
   // camera drift + push-in, snap zooms on accent words, shake on stamps
-  const snaps = [1.6, 4.9, 7.28, 10.5, 18.72, 31.2]; let snap = 0; snaps.forEach(s => { const k = t - s; if (k >= 0 && k < 0.35) snap = Math.max(snap, 0.06 * (1 - k / 0.35)); });
-  const shakeAt = [7.28, 31.2]; let sx = 0, sy = 0; shakeAt.forEach(s => { const k = t - s; if (k >= 0 && k < 0.3) { const a = 16 * (1 - k / 0.3); sx += Math.sin(k * 90) * a; sy += Math.cos(k * 70) * a; } });
+  const snaps = [[1.6, t], [4.48, t], [4.9, T], [7.28, T], [10.5, T], [18.72, T], [31.2, T]]; let snap = 0; snaps.forEach(([s, c]) => { if (s > 4.6 && t < 6.2) return; const k = c - s; if (k >= 0 && k < 0.35) snap = Math.max(snap, 0.06 * (1 - k / 0.35)); });
+  const shakeAt = [7.28, 31.2]; let sx = 0, sy = 0; shakeAt.forEach(s => { const k = (t < 6.2 ? -9 : T) - s; if (k >= 0 && k < 0.3) { const a = 16 * (1 - k / 0.3); sx += Math.sin(k * 90) * a; sy += Math.cos(k * 70) * a; } });
   $('cam').style.transform = `translate(${Math.sin(t * 0.35) * 8 + sx}px, ${Math.cos(t * 0.27) * 10 + sy}px) scale(${1 + t * 0.0012 + snap})`;
   $('b1').style.transform = `translate(${-120 + Math.sin(t * 0.3) * 80}px, ${200 + Math.cos(t * 0.25) * 60}px)`;
   $('b2').style.transform = `translate(${620 + Math.cos(t * 0.22) * 90}px, ${720 + Math.sin(t * 0.3) * 70}px)`;
@@ -253,90 +257,93 @@ window.render = (t) => {
       g.style.opacity = 0.8; g.style.top = ((s * 337) % 1920) + 'px'; g.style.height = (8 + (s * 53) % 40) + 'px';
       g.style.background = ['#FF2D55', '#00E5FF', '#141414'][i % 3]; g.style.transform = `translateX(${((s * 97) % 120) - 60}px)`; } else g.style.opacity = 0; }
 
-  // 1 · hook: headline fully on screen at frame 0, the line types, the videos fan out
-  $('h1').querySelectorAll('.w').forEach((w, i) => { const at = 0; const p = at === 0 ? 1 : pop(t, at, 0.3); w.style.transform = `scale(${0.6 + 0.4 * p}) rotate(${(1 - p) * -6}deg)`; w.style.opacity = at === 0 ? 1 : clamp((t - at) / 0.08); });
+  // 1 · hook: headline on screen at frame 0; "frame" lands the accent, the line types on "typed one line", the videos fan out on "Claude made all of it"
+  $('h1').querySelectorAll('.w').forEach((w) => { w.style.transform = 'scale(1)'; w.style.opacity = 1; });
   $('acc1').style.setProperty('--k', 0.35 + 0.65 * inn(t, 1.6, 0.3));
-  const n1 = Math.floor(clamp(t / 1.1) * TY1.length); $('ty1').textContent = TY1.slice(0, n1); $('cu1').style.opacity = Math.floor(t * 3) % 2 ? 1 : 0.2;
-  for (let i = 0; i < 5; i++) { const p = 0.82 + 0.18 * pop(t, 1.6 + Math.abs(i - 2) * 0.08, 0.35); const ang = (i - 2) * 13 * p; const dx = (i - 2) * 150 * p;
+  const n1 = Math.floor(clamp((t - 2.9) / 1.1) * TY1.length); $('ty1').textContent = TY1.slice(0, n1); $('cu1').style.opacity = Math.floor(t * 3) % 2 ? 1 : 0.2;
+  for (let i = 0; i < 5; i++) { const p = 0.82 + 0.18 * pop(t, 4.48 + Math.abs(i - 2) * 0.08, 0.35); const ang = (i - 2) * 13 * p; const dx = (i - 2) * 150 * p;
     $('fc' + i).style.transform = `translate(${dx}px, ${Math.abs(i - 2) * 30 * p - 30}px) rotate(${ang}deg)`; $('fc' + i).style.zIndex = 10 - Math.abs(i - 2); }
 
   // 2 · no editor (timeline crossed), FREE stamp with confetti + ring
-  $('h2').querySelectorAll('.w').forEach((w, i) => { const at = [3.6, 3.84, 4.64, 4.88][i]; const p = pop(t, at, 0.28); w.style.transform = `scale(${0.5 + 0.5 * p})`; w.style.opacity = clamp((t - at) / 0.06); });
-  $('acc2').style.setProperty('--k', inn(t, 4.95, 0.3));
-  $('tl').style.transform = `translateY(${(1 - inn(t, 3.7, 0.3)) * 120}px)`; $('tl').style.opacity = inn(t, 3.7, 0.2) * (t > 7.2 ? 0.35 : 1);
-  $('x2a').style.transform = `rotate(-18deg) scaleX(${inn(t, 5.1, 0.2)})`; $('x2b').style.transform = `rotate(18deg) scaleX(${inn(t, 5.3, 0.2)})`;
-  const fs = (t - 7.28) / 0.22; $('free').style.opacity = clamp(fs * 4); $('free').style.transform = `rotate(-8deg) scale(${fs < 1 ? 2.6 - 1.6 * clamp(fs) : 1 + 0.02 * Math.sin(t * 6)})`;
-  const ck = t - 7.3; document.querySelectorAll('.cf').forEach((c, i) => { const [a, sp, rot] = CONF[i]; if (ck < 0 || ck > 1.4) { c.style.opacity = 0; return; }
+  $('h2').querySelectorAll('.w').forEach((w, i) => { const at = [3.6, 3.84, 4.64, 4.88][i]; const p = pop(T, at, 0.28); w.style.transform = `scale(${0.5 + 0.5 * p})`; w.style.opacity = clamp((T - at) / 0.06); });
+  $('acc2').style.setProperty('--k', inn(T, 4.95, 0.3));
+  $('tl').style.transform = `translateY(${(1 - inn(T, 3.7, 0.3)) * 120}px)`; $('tl').style.opacity = inn(T, 3.7, 0.2) * (T > 7.2 ? 0.35 : 1);
+  $('x2a').style.transform = `rotate(-18deg) scaleX(${inn(T, 5.1, 0.2)})`; $('x2b').style.transform = `rotate(18deg) scaleX(${inn(T, 5.3, 0.2)})`;
+  const fs = (T - 7.28) / 0.22; $('free').style.opacity = clamp(fs * 4); $('free').style.transform = `rotate(-8deg) scale(${fs < 1 ? 2.6 - 1.6 * clamp(fs) : 1 + 0.02 * Math.sin(T * 6)})`;
+  const ck = T - 7.3; document.querySelectorAll('.cf').forEach((c, i) => { const [a, sp, rot] = CONF[i]; if (ck < 0 || ck > 1.4) { c.style.opacity = 0; return; }
     c.style.opacity = 1 - ck / 1.4; c.style.transform = `translate(${540 + Math.cos(a) * sp * ck}px, ${860 + Math.sin(a) * sp * ck + 700 * ck * ck}px) rotate(${rot * ck}deg)`; });
-  const rk = (t - 7.28) / 0.5; $('ring').style.opacity = rk > 0 && rk < 1 ? 1 - rk : 0; $('ring').style.transform = `translate(${490}px, ${810}px) scale(${1 + rk * 9})`;
+  const rk = (T - 7.28) / 0.5; $('ring').style.opacity = rk > 0 && rk < 1 ? 1 - rk : 0; $('ring').style.transform = `translate(${490}px, ${810}px) scale(${1 + rk * 9})`;
 
+  // fill the two longer spoken stretches: "it's a Claude skill" lifts the crossed timeline; "a few questions first" re-ticks the checklist
+  if (t > 8.5 && t < 9.95) { const k = (t - 8.5) / 1.45; $('tl').style.transform = `translateY(${-90 * Math.sin(k * Math.PI)}px) rotate(${Math.sin(k * Math.PI * 3) * 4}deg) scale(${1 - 0.08 * Math.sin(k * Math.PI)})`;
+    $('h2').style.transform = `scale(${1 + 0.07 * Math.abs(Math.sin(k * Math.PI * 2))})`; } else $('h2').style.transform = '';
   // 3 · first objection → checklist
-  $('c3').style.transform = `translateX(-50%) scale(${pop(t, 8.15, 0.3)})`;
-  $('mt3').style.opacity = inn(t, 8.8, 0.2);
-  $('bb3').style.transform = `scale(${pop(t, 9.2, 0.35)})`; $('bb3').style.transformOrigin = '80px 140px';
-  $('x3').style.transform = `rotate(-6deg) scaleX(${inn(t, 11.3, 0.2)})`; $('bb3').style.opacity = t > 11.3 ? 0.55 : 1;
-  [11.5, 12.8, 14.5].forEach((at, i) => { const r = $('r' + i); r.style.opacity = clamp((t - at) / 0.1); r.style.transform = `translateX(${(1 - pop(t, at, 0.35)) * -300}px)`;
-    r.querySelector('.tick').style.transform = `scale(${pop(t, at + 0.15, 0.3)})`; });
+  $('c3').style.transform = `translateX(-50%) scale(${pop(T, 8.15, 0.3)})`;
+  $('mt3').style.opacity = inn(T, 8.8, 0.2);
+  $('bb3').style.transform = `scale(${pop(T, 9.2, 0.35)})`; $('bb3').style.transformOrigin = '80px 140px';
+  $('x3').style.transform = `rotate(-6deg) scaleX(${inn(T, 11.3, 0.2)})`; $('bb3').style.opacity = T > 11.3 ? 0.55 : 1;
+  [11.5, 12.8, 14.5].forEach((at, i) => { const r = $('r' + i); r.style.opacity = clamp((T - at) / 0.1); r.style.transform = `translateX(${(1 - pop(T, at, 0.35)) * -300}px)`;
+    r.querySelector('.tick').style.transform = `scale(${pop(T, at + 0.15, 0.3)})`; });
 
+  if (t > 16.9 && t < 18.6) [0, 1, 2].forEach(i => { const k = clamp((t - 16.95 - i * 0.45) / 0.4); $('r' + i).style.transform = `translateX(0) scale(${1 + 0.06 * Math.sin(k * Math.PI)})`;
+    $('r' + i).querySelector('.tick').style.transform = `scale(${1 + 0.35 * Math.sin(k * Math.PI)})`; });
   // 4 · second objection → flap cards (3D fold-in)
-  $('c4').style.transform = `translateX(-50%) scale(${pop(t, 16.5, 0.3)})`;
-  $('bb4').style.transform = `scale(${pop(t, 17.3, 0.35)})`; $('bb4').style.transformOrigin = '80px 140px';
-  $('x4').style.transform = `rotate(-5deg) scaleX(${inn(t, 19.1, 0.2)})`; $('bb4').style.opacity = t > 19.1 ? 0.5 : 1;
-  [19.68, 20.4, 21.5, 23.2].forEach((at, i) => { const f = $('f' + i); const p = clamp((t - at) / 0.4);
-    f.style.opacity = clamp((t - at) / 0.08); f.style.transform = `perspective(1200px) rotateX(${(1 - back(p)) * 85}deg) scale(${0.9 + 0.1 * ease(p)})`; });
+  $('c4').style.transform = `translateX(-50%) scale(${pop(T, 16.5, 0.3)})`;
+  $('bb4').style.transform = `scale(${pop(T, 17.3, 0.35)})`; $('bb4').style.transformOrigin = '80px 140px';
+  $('x4').style.transform = `rotate(-5deg) scaleX(${inn(T, 19.1, 0.2)})`; $('bb4').style.opacity = T > 19.1 ? 0.5 : 1;
+  [19.68, 20.4, 21.5, 23.2].forEach((at, i) => { const f = $('f' + i); const p = clamp((T - at) / 0.4);
+    f.style.opacity = clamp((T - at) / 0.08); f.style.transform = `perspective(1200px) rotateX(${(1 - back(p)) * 85}deg) scale(${0.9 + 0.1 * ease(p)})`; });
   const LOOKS = ['founder', 'creator', 'cool', 'pro', 'thinker', 'entrepreneur', 'comedian', 'rockstar'];
-  const lk = LOOKS[Math.max(0, Math.floor((t - 23.2) / 0.28)) % 8]; LOOKS.forEach(l => { $('lk_' + l).style.opacity = l === lk ? 1 : 0; });
-  $('me').style.transform = `translateY(${(1 - pop(t, 23.9, 0.35)) * 120}px) rotate(${Math.sin(t * 4) * 3}deg)`;
+  const lk = LOOKS[Math.max(0, Math.floor((T - 23.2) / 0.28)) % 8]; LOOKS.forEach(l => { $('lk_' + l).style.opacity = l === lk ? 1 : 0; });
+  $('me').style.transform = `translateY(${(1 - pop(T, 23.9, 0.35)) * 120}px) rotate(${Math.sin(T * 4) * 3}deg)`;
 
   // 5 · it does the work: terminal types, voice bars, lip-sync counter, checks
-  $('c5').style.transform = `translateX(-50%) scale(${pop(t, 24.75, 0.3)})`;
+  $('c5').style.transform = `translateX(-50%) scale(${pop(T, 24.75, 0.3)})`;
   const starts = [24.96, 26.32, 27.36, 29.2]; let txt = '';
-  TY5.forEach((l, i) => { const k = clamp((t - starts[i]) / 0.55); if (k > 0) txt += (txt ? '<br>' : '') + l.slice(0, Math.floor(k * l.length)).replace(/✓/, '<span style="color:#2BB673">✓</span>'); });
+  TY5.forEach((l, i) => { const k = clamp((T - starts[i]) / 0.55); if (k > 0) txt += (txt ? '<br>' : '') + l.slice(0, Math.floor(k * l.length)).replace(/✓/, '<span style="color:#2BB673">✓</span>'); });
   $('ty5').innerHTML = txt;
-  $('wv').style.opacity = inn(t, 26.3, 0.2); $('wv').style.transform = `translateY(${(1 - inn(t, 26.3, 0.3)) * 60}px)`;
-  for (let i = 0; i < 46; i++) { const live = t > 26.3 && t < 30.6 ? 1 : 0.15; const h = 10 + live * (14 + 60 * Math.abs(Math.sin(t * 11 + i * 0.6) * Math.cos(t * 3.7 + i * 1.7)));
+  $('wv').style.opacity = inn(T, 26.3, 0.2); $('wv').style.transform = `translateY(${(1 - inn(T, 26.3, 0.3)) * 60}px)`;
+  for (let i = 0; i < 46; i++) { const live = T > 26.3 && T < 30.6 ? 1 : 0.15; const h = 10 + live * (14 + 60 * Math.abs(Math.sin(T * 11 + i * 0.6) * Math.cos(T * 3.7 + i * 1.7)));
     const b = $('br' + i); b.style.height = h + 'px'; b.style.transform = `translateY(${-h / 2}px)`; }
-  $('lp').style.opacity = inn(t, 27.36, 0.2); $('lp').style.transform = `translateY(${(1 - inn(t, 27.36, 0.3)) * 60}px)`;
-  $('cnt').textContent = Math.round(clamp((t - 27.4) / 2.2) * 101);
-  const cv = VIS[cueAt(t)] || 'm_closed'; ['m_closed', ...SHAPES].forEach(n => { const on = cv === n && t > 27.36; $('ms_' + n).style.opacity = on ? 1 : 0.3;
+  $('lp').style.opacity = inn(T, 27.36, 0.2); $('lp').style.transform = `translateY(${(1 - inn(T, 27.36, 0.3)) * 60}px)`;
+  $('cnt').textContent = Math.round(clamp((T - 27.4) / 2.2) * 196);
+  const cv = mouthAt(t); ['c', 'o', 'u'].forEach(n => { const on = cv === n && T > 27.36; $('ms_' + n).style.opacity = on ? 1 : 0.3;
     $('ms_' + n).style.transform = `scale(${on ? 1.12 : 1})`; });
-  [29.2, 29.52, 29.84].forEach((at, i) => { const c = $('ck' + i); c.style.opacity = clamp((t - at) / 0.08); c.style.transform = `scale(${pop(t, at, 0.3)})`; });
+  [29.2, 29.52, 29.84].forEach((at, i) => { const c = $('ck' + i); c.style.opacity = clamp((T - at) / 0.08); c.style.transform = `scale(${pop(T, at, 0.3)})`; });
 
   // 6 · versions → APPROVED → STYLE-LOCK + orbiting formats
-  $('h6').querySelectorAll('.w').forEach((w, i) => { const at = [30.72, 31.2][i]; const p = pop(t, at, 0.28); w.style.transform = `scale(${0.5 + 0.5 * p})`; w.style.opacity = clamp((t - at) / 0.06); });
-  $('acc6').style.setProperty('--k', inn(t, 31.3, 0.25));
-  const lockOn = t >= 32.05;
-  [30.65, 30.8, 30.95].forEach((at, i) => { const v = $('v' + i); v.style.opacity = lockOn ? 0 : clamp((t - at) / 0.08); v.style.transform = `translateY(${(1 - pop(t, at, 0.3)) * 120}px)`; });
-  const os = (t - 31.2) / 0.18; $('ok6').style.opacity = lockOn ? 0 : clamp(os * 4); $('ok6').style.transform = `rotate(-10deg) scale(${os < 1 ? 2.2 - 1.2 * clamp(os) : 1})`;
-  $('lock').style.opacity = lockOn ? inn(t, 32.05, 0.2) : 0; $('lock').style.transform = `scale(${0.9 + 0.1 * pop(t, 32.05, 0.35)})`;
-  $('lockl').innerHTML = LOCK.slice(0, Math.floor(clamp((t - 32.2) / 1.6) * LOCK.length)).join('<br>');
-  for (let i = 0; i < 5; i++) { const a = t * 1.3 + i * (Math.PI * 2 / 5); const o = $('ob' + i); o.style.opacity = lockOn ? inn(t, 32.3 + i * 0.1, 0.2) : 0;
+  $('h6').querySelectorAll('.w').forEach((w, i) => { const at = [30.72, 31.2][i]; const p = pop(T, at, 0.28); w.style.transform = `scale(${0.5 + 0.5 * p})`; w.style.opacity = clamp((T - at) / 0.06); });
+  $('acc6').style.setProperty('--k', inn(T, 31.3, 0.25));
+  const lockOn = T >= 32.05;
+  [30.65, 30.8, 30.95].forEach((at, i) => { const v = $('v' + i); v.style.opacity = lockOn ? 0 : clamp((T - at) / 0.08); v.style.transform = `translateY(${(1 - pop(T, at, 0.3)) * 120}px)`; });
+  const os = (T - 31.2) / 0.18; $('ok6').style.opacity = lockOn ? 0 : clamp(os * 4); $('ok6').style.transform = `rotate(-10deg) scale(${os < 1 ? 2.2 - 1.2 * clamp(os) : 1})`;
+  $('lock').style.opacity = lockOn ? inn(T, 32.05, 0.2) : 0; $('lock').style.transform = `scale(${0.9 + 0.1 * pop(T, 32.05, 0.35)})`;
+  $('lockl').innerHTML = LOCK.slice(0, Math.floor(clamp((T - 32.2) / 1.6) * LOCK.length)).join('<br>');
+  for (let i = 0; i < 5; i++) { const a = T * 1.3 + i * (Math.PI * 2 / 5); const o = $('ob' + i); o.style.opacity = lockOn ? inn(T, 32.3 + i * 0.1, 0.2) : 0;
     o.style.transform = `translate(${492 + Math.cos(a) * 470}px, ${802 + Math.sin(a) * 300}px)`; }
 
   // 7 · CTA: comment box types VIDEOS, then the GitHub address
-    $('cm').style.opacity = inn(t, 34.3, 0.2); $('cm').style.transform = `translateY(${(1 - inn(t, 34.3, 0.3)) * 80}px)`;
-  $('cmt').textContent = 'VIDEOS'.slice(0, Math.floor(clamp((t - 34.56) / 0.5) * 6)); $('cmc').style.opacity = Math.floor(t * 3) % 2 ? 1 : 0;
-  $('gh').style.opacity = inn(t, 35.9, 0.25); $('gh').style.transform = `scale(${(0.85 + 0.15 * pop(t, 35.9, 0.35)) * (1 + (t > 36.6 ? 0.035 * Math.sin((t - 36.6) * 7) : 0))}) rotate(${t > 36.6 ? Math.sin((t - 36.6) * 3.5) * 1.2 : 0}deg)`;
-  $('c7').style.transform = `translateX(-50%) scale(${pop(t, 34.25, 0.3) * (1 + (t > 36.9 ? 0.06 * Math.abs(Math.sin((t - 36.9) * 5)) : 0))})`;
+    $('cm').style.opacity = inn(T, 34.3, 0.2); $('cm').style.transform = `translateY(${(1 - inn(T, 34.3, 0.3)) * 80}px)`;
+  $('cmt').textContent = 'VIDEOS'.slice(0, Math.floor(clamp((T - 34.56) / 0.5) * 6)); $('cmc').style.opacity = Math.floor(T * 3) % 2 ? 1 : 0;
+  $('gh').style.opacity = inn(T, 35.9, 0.25); $('gh').style.transform = `scale(${(0.85 + 0.15 * pop(T, 35.9, 0.35)) * (1 + (T > 36.6 ? 0.035 * Math.sin((T - 36.6) * 7) : 0))}) rotate(${T > 36.6 ? Math.sin((T - 36.6) * 3.5) * 1.2 : 0}deg)`;
+  $('c7').style.transform = `translateX(-50%) scale(${pop(T, 34.25, 0.3) * (1 + (T > 36.9 ? 0.06 * Math.abs(Math.sin((T - 36.9) * 5)) : 0))})`;
 
-  // captions: the current phrase, the spoken word highlighted
-  const wi = WORDS.findIndex(w => t >= w.s && t < w.e + 0.12);
-  const ref = wi >= 0 ? wi : WORDS.findIndex(w => w.s > t) - 1;
-  if (ref >= 0 && t < 36.9) { const g0 = Math.floor(ref / 4) * 4; $('cap').innerHTML = WORDS.slice(g0, g0 + 4).map((w, k) =>
-      `<span class="${g0 + k === wi ? 'on' : (g0 + k < ref || (g0 + k === ref && wi < 0)) ? 'done' : ''}">${w.w.replace(/[.,?]$/, '')}</span>`).join(''); }
-  else $('cap').innerHTML = '';
+  // no burned-in script: the voice and the lip-sync carry it (intro-reel.srt ships for accessibility)
+  $('cap').innerHTML = '';
 
   // avatar: pose swap with a squash pop, bob, walk between sections, lip-sync
   const [pose, pAt, pk] = poseAt(t);
-  POSES.forEach(p => { $('p_' + p).style.opacity = p === pose ? 1 : 0; });
-  const sq = pop(t, pAt, 0.25); const bob = Math.sin(t * 2.4) * 6; const sc = 1.12;
-  $('avwrap').style.transform = `translate(${avxAt(t) - 222 * (sc - 1) * 0}px, ${1920 - 444 * sc + 6 + bob}px)`;
+  POSES.forEach(p => { $('p_' + p).style.opacity = p === pose ? 1 : 0; }); $('p_arms').style.opacity = pose === 'arms' ? 1 : 0;
+  const mo = pose === 'arms' ? mouthAt(t) : 'c';
+  $('m_o').style.opacity = mo === 'o' ? 1 : 0; $('m_u').style.opacity = mo === 'u' ? 1 : 0;
+  $('blink').style.display = pose === 'arms' && ((t + 0.7) % 3.4) < 0.1 ? 'block' : 'none';
+  const talk = mo !== 'c' ? 1 : 0;                       // tiny head dip on open syllables, like a nod while talking
+  const sq = pop(t, pAt, 0.25); const bob = Math.sin(t * 2.4) * 6 + talk * 2; const sc = 1.12;
+  $('avwrap').style.transform = `translate(${avxAt(t)}px, ${1920 - 444 * sc + 6 + bob}px)`;
   $('av').style.transform = `scale(${sc * (0.94 + 0.06 * sq)}, ${sc * (1.05 - 0.05 * sq)}) rotate(${Math.sin(t * 1.7) * 1.2}deg)`;
-  const v = t < 36.85 ? VIS[cueAt(t)] : null;
-  POSES.forEach(p => SHAPES.forEach(n => { $('mp_' + p + '_' + n).style.opacity = (p === pose && n === v) ? 1 : 0; }));
 };
 window.ready = Promise.all([
-  Promise.resolve().then(() => { WORDS = window.WORDS_DATA; CUES = window.CUES_DATA; }),
+  Promise.resolve().then(() => { WORDS = window.WORDS_DATA; }),
   ...[...document.images].map(im => new Promise(r => { im.complete ? r() : (im.onload = r, im.onerror = r); })),
   document.fonts.ready]);
 </script>

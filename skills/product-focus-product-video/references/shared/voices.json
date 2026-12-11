@@ -1,13 +1,154 @@
 {
-  "_note": "Starter voice roster (ElevenLabs, model eleven_v4). Listen to each one in the repo's voices/ folder (voices/<name>.mp3), then pick by name in the kickoff or in a brief's Voice: line. sarah and bella are ElevenLabs default voices, so every account has them. The other four are from the ElevenLabs Voice Library: if creative_list_voices doesn't show one, add it in the Voice Library by searching its label, or pick the closest voice the account has. Copy this file to video-brain/voices.json and change it freely: add your own voices, remove these, set a default.",
+  "_note": "Starter voice roster (ElevenLabs, model eleven_v4). Listen to each one in the repo's voices/ folder (voices/<name>.mp3; the eleven 'hook' voices all read the same line, so voices/all-hook-voices.mp3 compares them side by side), then pick by name in the kickoff or in a brief's Voice: line. sarah, bella, brian, adam, liam, chris and eric are ElevenLabs default voices, so every account has them. The others are from the ElevenLabs Voice Library: if creative_list_voices doesn't show one, search its voice_id or label, or pick the closest voice the account has. pitch_hz is the measured median pitch of the sample (lower = deeper). Copy this file to video-brain/voices.json and change it freely: add your own voices, remove these, set a default.",
   "default": null,
   "model_id": "eleven_v4",
   "voices": {
-    "ameya":  {"voice_id": "ykb88DAudn0qYahWNIXF", "label": "Ameya - Energetic, Indian Social Media", "gender": "female", "accent": "Indian English", "best_for": "Reels and energetic promos", "sample": "voices/ameya.mp3"},
-    "aryan":  {"voice_id": "ElIc9v5XQ6ti2wNsviQz", "label": "Aryan - Clear Indian English Teacher", "gender": "male", "accent": "Indian English", "best_for": "Step-by-step explainers, Hinglish", "sample": "voices/aryan.mp3"},
-    "deepak": {"voice_id": "kl7otY2fICBwLVzeNEb6", "label": "Deepak - Confident Indian AI & Tech Expert", "gender": "male", "accent": "Indian English", "best_for": "Tech, AI and launch videos", "sample": "voices/deepak.mp3"},
-    "mayur":  {"voice_id": "9IAi5SvX5bAamiDIdLdI", "label": "Mayur - Clear Indian English Narrator", "gender": "male", "accent": "Indian English", "best_for": "Calm narration, investor videos", "sample": "voices/mayur.mp3"},
-    "bella":  {"voice_id": "hpp4J3VqNfWAUOO0d1Us", "label": "Bella - Professional, Bright, Warm", "gender": "female", "accent": "American", "best_for": "Bright, friendly product videos", "sample": "voices/bella.mp3"},
-    "sarah":  {"voice_id": "EXAVITQu4vr4xnSDxMaL", "label": "Sarah - Mature, Reassuring, Confident", "gender": "female", "accent": "American", "best_for": "Trustworthy product films, investor videos", "sample": "voices/sarah.mp3"}
+    "ameya": {
+      "voice_id": "ykb88DAudn0qYahWNIXF",
+      "label": "Ameya - Energetic, Indian Social Media",
+      "gender": "female",
+      "accent": "Indian English",
+      "best_for": "Reels and energetic promos",
+      "sample": "voices/ameya.mp3"
+    },
+    "aryan": {
+      "voice_id": "ElIc9v5XQ6ti2wNsviQz",
+      "label": "Aryan - Clear Indian English Teacher",
+      "gender": "male",
+      "accent": "Indian English",
+      "best_for": "Step-by-step explainers, Hinglish",
+      "sample": "voices/aryan.mp3"
+    },
+    "deepak": {
+      "voice_id": "kl7otY2fICBwLVzeNEb6",
+      "label": "Deepak - Confident Indian AI & Tech Expert",
+      "gender": "male",
+      "accent": "Indian English",
+      "best_for": "Tech, AI and launch videos",
+      "sample": "voices/deepak.mp3"
+    },
+    "mayur": {
+      "voice_id": "9IAi5SvX5bAamiDIdLdI",
+      "label": "Mayur - Clear Indian English Narrator",
+      "gender": "male",
+      "accent": "Indian English",
+      "best_for": "Calm narration, investor videos",
+      "sample": "voices/mayur.mp3"
+    },
+    "bella": {
+      "voice_id": "hpp4J3VqNfWAUOO0d1Us",
+      "label": "Bella - Professional, Bright, Warm",
+      "gender": "female",
+      "accent": "American",
+      "best_for": "Bright, friendly product videos",
+      "sample": "voices/bella.mp3"
+    },
+    "sarah": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "label": "Sarah - Mature, Reassuring, Confident",
+      "gender": "female",
+      "accent": "American",
+      "best_for": "Trustworthy product films, investor videos",
+      "sample": "voices/sarah.mp3"
+    },
+    "bismil": {
+      "voice_id": "RWvWdFMuZr98zFeIHh4p",
+      "label": "Bismil - Charismatic Engaging Creator",
+      "gender": "male",
+      "accent": "Indian English",
+      "best_for": "Creator reels with personality; the intro reel voice",
+      "sample": "voices/bismil.mp3",
+      "pitch_hz": 159
+    },
+    "brian": {
+      "voice_id": "nPczCjzI2devNBz1zQrb",
+      "label": "Brian - Deep, Resonant and Comforting",
+      "gender": "male",
+      "accent": "American",
+      "best_for": "Deep, warm narration; faceless reels",
+      "sample": "voices/brian.mp3",
+      "pitch_hz": 117
+    },
+    "adam": {
+      "voice_id": "pNInz6obpgDQGcFmaJgB",
+      "label": "Adam - Dominant, Firm",
+      "gender": "male",
+      "accent": "American",
+      "best_for": "The deepest default voice; bold hooks",
+      "sample": "voices/adam.mp3",
+      "pitch_hz": 112
+    },
+    "ian": {
+      "voice_id": "uC1r2TVqMMkHyjSAteKk",
+      "label": "Ian - Deep, Punchy Social Hook",
+      "gender": "male",
+      "accent": "American",
+      "best_for": "Punchy, fast reel hooks",
+      "sample": "voices/ian.mp3",
+      "pitch_hz": 121
+    },
+    "liam": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "label": "Liam - Energetic, Social Media Creator",
+      "gender": "male",
+      "accent": "American",
+      "best_for": "Young, energetic reels and shorts",
+      "sample": "voices/liam.mp3",
+      "pitch_hz": 125
+    },
+    "chris": {
+      "voice_id": "iP95p4xoKVk53GoZ742B",
+      "label": "Chris - Charming, Down-to-Earth",
+      "gender": "male",
+      "accent": "American",
+      "best_for": "Natural, conversational explainers",
+      "sample": "voices/chris.mp3",
+      "pitch_hz": 131
+    },
+    "eric": {
+      "voice_id": "cjVigY5qzO86Huf0OWal",
+      "label": "Eric - Smooth, Trustworthy",
+      "gender": "male",
+      "accent": "American",
+      "best_for": "Smooth, calm product videos",
+      "sample": "voices/eric.mp3",
+      "pitch_hz": 163
+    },
+    "nikhil": {
+      "voice_id": "LJzXgvcZP7awSIDkiJSn",
+      "label": "Nikhil - Deep, Warm baritone",
+      "gender": "male",
+      "accent": "Indian English",
+      "best_for": "Cinematic narration, trailers",
+      "sample": "voices/nikhil.mp3",
+      "pitch_hz": 162
+    },
+    "akshay": {
+      "voice_id": "LI5GStUqX2yyFznzb8TG",
+      "label": "Akshay - Deep, Calm and Composed",
+      "gender": "male",
+      "accent": "Indian English",
+      "best_for": "Relaxed, deep reels and podcasts",
+      "sample": "voices/akshay.mp3",
+      "pitch_hz": 127
+    },
+    "bunty": {
+      "voice_id": "FZkK3TvQ0pjyDmT8fzIW",
+      "label": "Bunty - Punchy, Crisp and Reel King",
+      "gender": "male",
+      "accent": "Indian English / Hindi",
+      "best_for": "Punchy reels, Hindi and Hinglish skits",
+      "sample": "voices/bunty.mp3",
+      "pitch_hz": 152
+    },
+    "lokesh": {
+      "voice_id": "QcoyYxMZfX69P4DjVwLG",
+      "label": "Lokesh - Deep, Husky Narrator",
+      "gender": "male",
+      "accent": "Indian English",
+      "best_for": "Steady documentary narration",
+      "sample": "voices/lokesh.mp3",
+      "pitch_hz": 205
+    }
   }
 }

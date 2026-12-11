@@ -6,9 +6,9 @@
 
 ▶️ **[Watch it with sound (MP4, 25 s)](media/video/product-focus-videos.mp4).** Everything in it was made by the tools in this repo: the frames, the composed music, the sound effects, and the voice (Sarah). How it was made: [`media/video/source/`](media/video/source/).
 
-[![The 39-second intro reel: a cartoon avatar made from one photo explains the skills](media/intro-reel/preview.gif)](media/intro-reel/intro-reel.mp4)
+[![The 40-second intro reel: a talking cartoon avatar, made from photos, explains the skills](media/intro-reel/preview.gif)](media/intro-reel/intro-reel.mp4)
 
-▶️ **[Watch the intro reel (MP4, 39 s, 9:16)](media/intro-reel/intro-reel.mp4).** A talking cartoon made from photos with `product-focus-avatar` (art from ChatGPT, everything else in code): 8 poses, 8 looks, its own drawn mouths swapped in on every word, 16 motion effects, one sound per on-screen event, and nothing still for more than a second. The voice is deepak. Source: [`media/intro-reel/source/`](media/intro-reel/source/).
+▶️ **[Watch the intro reel (MP4, 40 s, 9:16)](media/intro-reel/intro-reel.mp4).** A talking cartoon made from photos with `product-focus-avatar` (art from ChatGPT, everything else in code). The presenter pose has its own drawn mouths (closed, open, round), swapped in place on every syllable, with blinks, 8 gesture poses on the beats, 16 motion effects, one sound per on-screen event, and nothing still for more than a second. The voice is bismil. Captions: [intro-reel.srt](media/intro-reel/intro-reel.srt). Source: [`media/intro-reel/source/`](media/intro-reel/source/).
 
 ---
 
@@ -373,7 +373,7 @@ Make a UGC-style video for [product] for [audience]. Ask me your questions first
 
 ## 9 · Voices (listen here)
 
-Claude can generate every voice line itself. These six are the starter voices. Click to listen:
+Claude can generate every voice line itself. There are 17 starter voices. Click to listen:
 
 | Voice | Listen | Sounds like | Good for |
 |---|---|---|---|
@@ -384,7 +384,23 @@ Claude can generate every voice line itself. These six are the starter voices. C
 | **bella** | [▶︎ bella.mp3](voices/bella.mp3) | Female, American, bright and warm | Friendly product videos |
 | **sarah** | [▶︎ sarah.mp3](voices/sarah.mp3) | Female, American, mature and reassuring | Trustworthy product films |
 
-🎧 **[All six, one after another](voices/all-six.mp3)** · voice IDs and setup: [voices/README.md](voices/README.md)
+**Eleven more voices, all reading the same reel hook,** so you can compare them (lower pitch = deeper):
+
+| Voice | Listen | Sounds like | Pitch |
+|---|---|---|---|
+| **bismil** | [▶︎ bismil.mp3](voices/bismil.mp3) | Male, Indian English, charismatic creator | 159 Hz |
+| **brian** | [▶︎ brian.mp3](voices/brian.mp3) | Male, American, deep and warm | 117 Hz |
+| **adam** | [▶︎ adam.mp3](voices/adam.mp3) | Male, American, deep and firm | 112 Hz |
+| **ian** | [▶︎ ian.mp3](voices/ian.mp3) | Male, American, deep and punchy | 121 Hz |
+| **liam** | [▶︎ liam.mp3](voices/liam.mp3) | Male, American, young and energetic | 125 Hz |
+| **chris** | [▶︎ chris.mp3](voices/chris.mp3) | Male, American, natural, down-to-earth | 131 Hz |
+| **eric** | [▶︎ eric.mp3](voices/eric.mp3) | Male, American, smooth | 163 Hz |
+| **nikhil** | [▶︎ nikhil.mp3](voices/nikhil.mp3) | Male, Indian English, warm baritone | 162 Hz |
+| **akshay** | [▶︎ akshay.mp3](voices/akshay.mp3) | Male, Indian English, deep and calm | 127 Hz |
+| **bunty** | [▶︎ bunty.mp3](voices/bunty.mp3) | Male, Indian English and Hindi, punchy | 152 Hz |
+| **lokesh** | [▶︎ lokesh.mp3](voices/lokesh.mp3) | Male, Indian English, husky | 205 Hz |
+
+🎧 **[The first six, one after another](voices/all-six.mp3)** · 🎧 **[The eleven hook voices, one after another](voices/all-hook-voices.mp3)** · voice IDs and setup: [voices/README.md](voices/README.md)
 
 **To switch voices,** just say so: "Use mayur for this one." Claude regenerates the lines and re-mixes.
 
@@ -462,7 +478,7 @@ product-focus-videos/
 ├── voices/                            the six voice samples + README
 ├── media/
 │   ├── video/                         the 25 s video at the top, its preview GIF, narration and source
-│   ├── intro-reel/                    the 39 s avatar reel, its GIF, narration, the 8 poses and the source
+│   ├── intro-reel/                    the 40 s avatar reel, its GIF, narration, captions, the poses, the talking mouths and the source
 │   └── steps/                         still frames used in this README
 └── LICENSE                            MIT
 ```

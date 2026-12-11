@@ -1,6 +1,6 @@
 ---
 name: product-focus-avatar
-description: Turn a person's own photo (or a description) into a cartoon avatar that presents videos for any product. It writes the prompt for an 8-pose sheet, takes the sheet from any free image AI, a connected image API or a code-drawn original, cuts it into transparent poses, finds each mouth, lip-syncs every word (Rhubarb + word timings) and builds an animated-explainer reel around it with motion effects, event sound and a pace check. Consent first. Use when someone wants to "make me a cartoon", "use my avatar", "turn my photo into a character", a presenter or talking cartoon, or an animated explainer reel with their own character.
+description: Turn a person's own photo (or a description) into a cartoon avatar that presents videos for any product. It writes the prompt for an 8-pose sheet, takes the sheet from any free image AI, a connected image API or a code-drawn original, cuts it into transparent poses, swaps each pose's own drawn mouths in place on every syllable (Rhubarb + loudness), adds blinks and builds an animated-explainer reel around it with motion effects, event sound and a pace check. Consent first. Use when someone wants to "make me a cartoon", "use my avatar", "turn my photo into a character", a presenter or talking cartoon, or an animated explainer reel with their own character.
 ---
 
 # Your own avatar (photo → cartoon → talking presenter)
@@ -42,27 +42,30 @@ Bottom row: 5 waving, 6 holding a phone, 7 thumbs up, 8 winking with two finger-
 No text, no captions, no watermark, no border lines between cells.
 ```
 
-### The mouth-shapes prompt (do this too: it makes the lip-sync look real)
+### The talking-strip prompt (one per pose that talks: this is what makes the lip-sync look real)
 
-Attach one front-facing pose from the sheet, cropped to one cell:
+Attach **one pose**, cropped to its cell, and run this once for each pose that will talk:
 
 ```
-Keep this image exactly the same: same face, pose, outfit, lines, colours and framing. A 4 by 1 grid of four copies where ONLY the mouth changes:
-1 closed, soft smile  2 slightly open showing the top teeth, as if saying "eh"  3 wide open, as if saying "ah"  4 small and round, as if saying "oo".
-Flat pure magenta background (#FF00FF), no text, no borders.
+Keep this image exactly the same: same face, pose, hands, outfit, lines, colours, size and framing. Do not redraw or move anything except the mouth.
+Make ONE image: a 3 by 1 grid of three identical copies, every cell the same size, where ONLY the mouth changes:
+1 mouth closed, small relaxed smile
+2 mouth open, mid-word, showing a little of the top teeth
+3 mouth small and round, as if saying "oh"
+Flat pure magenta background (#FF00FF), no shadows, no text, no borders between cells.
 ```
 
-The face shown in the mouth strip can be any front-facing cell. `mouth_fit.py` fits it onto every pose. If the face is turned in a pose, make a second strip from that pose.
+**Why per pose:** a mouth taken from the *same drawing* blends perfectly; a mouth cut from another drawing and fitted on looks pasted on (we tried; it does). Start with one front-facing presenter pose (for example arms crossed) that does most of the talking. The other poses can pop in on beats with their mouth closed until they get their own strip.
 
-**Check the sheet before cutting:** 8 cells, same face and outfit in all, mouths closed, flat magenta with no magenta on the character. If one pose drifts, ask for that pose again rather than accepting it.
+**Check the sheet before cutting:** 8 cells, same face and outfit in all, mouths closed, flat magenta with no magenta on the character. In a talking strip, only the mouth may change. If one pose or copy drifts (hands moved, face turned), ask for it again rather than accepting it.
 
 ## Build
 
 1. **Cut the poses:** `python references/shared/tools/avatar_cut.py sheet.png avatar/` → `one.png … wink.png`, `poses.json` and two check sheets (light and dark). Look at both: no magenta fringe, nothing clipped. Grids other than 4×2 take `cols rows names`.
-2. **Fit the real mouths:** cut the mouth strip too (`avatar_cut.py strip.png mouths/ 4 1 m_closed,m_eh,m_ah,m_oo`). Measure the mouth centre and a patch size (lips plus a little beard) in the closed cell from a gridded close-up. Then run `python references/shared/tools/mouth_fit.py poses/ mouths/ fit/ m_closed <cx> <cy> <w> <h>`. For every pose it finds the face (it refits poses where hands hide the face near the other poses), then writes a scaled, colour-matched, feathered patch per mouth shape plus `mouths.json` with where each goes. **Look at `check-mouths.png`** (one row per pose: closed, eh, ah, oo) before rendering. Never draw generic mouths over the art: they look pasted on. Save the fit in the cast entry (`video-brain/cast/<id>/`).
+2. **Make the talking mouths:** cut each talking strip (`avatar_cut.py strip.png cut/ 3 1 closed,open,oh`), look at a gridded close-up of the closed cell once, and note a mouth box (lips plus a margin of beard or skin). Then run `python references/shared/tools/talk_strip.py cut/ talk/ <cx> <cy> <w> <h>`: it keeps the closed cell as the base pose, aligns each other copy to it on the face around the mouth, and writes only a small feathered, colour-matched mouth patch per shape (`open.png`, `oh.png`, `talk.json`). Swapping just the mouth stops hair and outline jitter between the redraws. **Look at a close-up of base + each patch** before rendering: the edge must be invisible. Save it in the cast entry (`video-brain/cast/<id>/`).
 3. **Voice:** generate or record the line. Get word timings (Whisper with word timestamps, or the TTS word timings), and align them to the exact script spelling so captions never show a mishearing.
-4. **Lip-sync:** run Rhubarb on a 16 kHz mono WAV with the script as dialog text (`rhubarb -f json -d script.txt voice.wav`). Map Rhubarb's shapes to the drawn mouths: X and A → the pose's own closed mouth; B, G, H → `eh`; C, D → `ah`; E, F → `oo`. Show the pose, and on top only the patch for the current shape (opacity 0/1, no fades). Crop the mouth from 1 s of rendered frames and look at it before the full render.
-5. **Page:** a 1080×1920 HTML page (`PIPELINE.md` contract). The avatar stands bottom-centre, swaps poses on the beat of the words (a quick squash-pop on each swap) and walks a little between sections. Captions sit above the avatar with the spoken word highlighted. Choose effects from `MOTION-EFFECTS.md` that each explain one line.
+4. **Lip-sync (simple, like a cartoon):** the goal is believable flapping, not every phoneme. Run Rhubarb on a 16 kHz mono WAV with the script as dialog text (`rhubarb -f json -d script.txt voice.wav`; add `-r phonetic` for Hindi and other non-English lines). Build a 30 fps track: E, F → round; C, D, H → open; B → open only while the voice is loud, else closed; A, G, X → closed. No state may last a single frame. Show the base pose, and on top only the patch for the current state (opacity 0/1, no fades). Add a blink every 3–4 s (a soft lid in the skin tone and a dark lash curve for 3 frames) and a 1–2 px dip on open syllables. Gesture poses without a strip keep their mouth closed and sit on word ends and pauses. Crop the mouth from 1 s of rendered frames and look at it before the full render. About 5 mouth changes a second is right.
+5. **Page:** a 1080×1920 HTML page (`PIPELINE.md` contract). The avatar stands bottom-centre, swaps poses on the beat of the words (a quick squash-pop on each swap) and walks a little between sections. Captions are optional: the lip-sync and the voice carry the words, so the screen can show only short headline words; ship an `.srt` for accessibility either way. Choose effects from `MOTION-EFFECTS.md` that each explain one line.
 6. **Sound:** a ducked 120 bpm bed and one SFX per on-screen event (`SOUND.md`, `MOTION-EFFECTS.md` → "Sound events").
 7. **Stills first:** render 6–12 stills at key moments and look at them before the full render (overlaps, safe zones, faces cut off).
 8. **Render, mix, check:** `render-film.mjs`, `mix.sh` (MUSIC_DB=-20), `check.sh video.mp4 1` (an animated explainer must never sit still for more than 1 s; first 2 s never still).
