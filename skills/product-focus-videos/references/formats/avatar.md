@@ -37,18 +37,40 @@ Bottom row: 5 waving, 6 holding a phone, 7 thumbs up, 8 winking with two finger-
 No text, no captions, no watermark, no border lines between cells.
 ```
 
-### The talking-strip prompt (one per pose that talks: this is what makes the lip-sync look real)
+### The talking-strip prompt (one message per pose: this is what makes the lip-sync look real)
 
-Attach **one pose**, cropped to its cell, and run this once for each pose that will talk:
+Put each cut pose on a flat magenta canvas (about 700×700, the pose ~600 px wide). Make **one** talking strip by hand for a front-facing pose first (or take the closed / open / oh cells from the first approved strip); that becomes the **mouth reference**. Then send one image-AI message per pose, attaching **two images: the pose first, the mouth reference second**, and change only the bracket line:
 
 ```
-Keep this image exactly the same: same face, pose, hands, outfit, lines, colours, size and framing. Do not redraw or move anything except the mouth.
-Make ONE image: a 3 by 1 grid of three identical copies, every cell the same size, where ONLY the mouth changes:
-1 mouth closed, small relaxed smile
-2 mouth open, mid-word, showing a little of the top teeth
-3 mouth small and round, as if saying "oh"
-Flat pure magenta background (#FF00FF), no shadows, no text, no borders between cells.
+Image 1 is my cartoon character in one pose. Image 2 shows how his mouth should look when talking.
+
+Keep Image 1 EXACTLY the same: same face, eyes, eyebrows, hair, beard, hands, fingers, arms, t-shirt, outline thickness, colours, shading, size and position. Do not move, redraw or restyle anything except the lips and mouth. Do not change the hand gesture.
+
+Make ONE wide image: a 3 by 1 grid of three identical copies of Image 1, each cell the same size, side by side, with the character in the same place in every cell:
+1. mouth CLOSED: lips together, small relaxed smile (same as Image 1)
+2. mouth OPEN mid-word: lips parted, top teeth just showing, a hint of tongue, exactly like the middle face in Image 2
+3. mouth ROUND, as if saying "oh": lips pushed forward in a small round shape, exactly like the right face in Image 2
+
+The mouth must stay the same size and in the same spot in all three. The beard and moustache around it stay unchanged. Lip colour and teeth match Image 2.
+
+[Pose: index finger raised.]
+The hand must not cover the mouth in any copy.
+
+Background: flat pure magenta (#FF00FF) everywhere, no shadows, no gradient, no floor. No text, no labels, no borders or lines between cells, no watermark. Same comic-illustration style as Image 1.
 ```
+
+| Pose | Bracket line |
+|---|---|
+| one | `[Pose: index finger raised.]` |
+| point | `[Pose: pointing to the side with his right hand.]` |
+| think | `[Pose: thinking, hand under the chin; the hand stays below the lips.]` |
+| shock | `[Pose: shocked, both hands on his cheeks; the hands stay beside the mouth.]` |
+| wave | `[Pose: waving with an open hand.]` |
+| phone | `[Pose: holding a phone up in his left hand.]` |
+| thumb | `[Pose: thumbs up.]` |
+| wink | `[Pose: winking with two finger-guns; the left eye stays winked in all three copies.]` |
+
+Adjust "his" and the beard line to the person. If hands, hair or face moved in any copy, reply: "Only the mouth may change. The hands and face must be identical in all three."
 
 **Why per pose:** a mouth taken from the *same drawing* blends perfectly; a mouth cut from another drawing and fitted on looks pasted on (we tried; it does). Give every pose its own strip (one image-AI message per pose: attach the pose, then a mouth reference, and change only the pose line), so whichever pose is on screen keeps talking. A pose without a strip may only appear on a pause, mouth closed. Switch poses on a closed-mouth frame so the cut lands between syllables.
 
