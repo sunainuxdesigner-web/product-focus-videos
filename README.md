@@ -8,7 +8,7 @@
 
 [![The 47-second intro reel: a talking cartoon avatar, made from photos, explains the skills](media/intro-reel/preview.gif)](media/intro-reel/intro-reel.mp4)
 
-▶️ **[Watch the intro reel (MP4, 47 s, 9:16)](media/intro-reel/intro-reel.mp4).** A talking cartoon made from photos with `product-focus-avatar` (art from ChatGPT, everything else in code). Every one of its 8 poses has its own drawn mouths (closed, open, round), swapped in place on every syllable, with blinks and a pose change on each beat, 16 motion effects, one sound per on-screen event, and nothing still for more than a second. The voice is Bismil, generated with [ElevenLabs](https://elevenlabs.io). Captions: [intro-reel.srt](media/intro-reel/intro-reel.srt). Source: [`media/intro-reel/source/`](media/intro-reel/source/).
+▶️ **[Watch the intro reel (MP4, 47 s, 9:16)](media/intro-reel/intro-reel.mp4).** A talking cartoon made from photos with `product-focus-avatar` (art from ChatGPT, everything else in code). The avatar is the author's own face: [not licensed for reuse](#15--questions-and-problems). Every one of its 8 poses has its own drawn mouths (closed, open, round), swapped in place on every syllable, with blinks and a pose change on each beat, 16 motion effects, one sound per on-screen event, and nothing still for more than a second. The voice is Bismil, generated with [ElevenLabs](https://elevenlabs.io). Captions: [intro-reel.srt](media/intro-reel/intro-reel.srt). Source: [`media/intro-reel/source/`](media/intro-reel/source/).
 
 ---
 
@@ -555,4 +555,7 @@ product-focus-videos/
 | I want to change an approved style | "Change the lock: [value] → [new value]" |
 | I want it to stop and ask me more | In the kickoff, choose "ask at every step", or say it any time |
 
-**License:** the code, skills and docs are MIT (see [LICENSE](LICENSE)). **Not covered by MIT:** the voice audio (`voices/`, the narrations and the videos' voice tracks) was generated with [ElevenLabs](https://elevenlabs.io) and follows ElevenLabs' terms, so make your own lines with your own account. The cartoon avatar in `media/` is the author's own face, included to show how it's made: make your own from your photo, and don't present this one as yours.
+**License:** the code, skills and docs are MIT (see [LICENSE](LICENSE)). **Not covered by MIT:**
+
+- **The author's face and cartoon avatar: no reuse.** The author's face, cartoon avatar and likeness are not licensed for reuse. This covers every image, pose, talking strip, mouth and look in `media/intro-reel/avatar/` and `media/avatar-guide/`, and the videos and GIFs that show the avatar. They are included only so you can see how the method works. All rights are reserved: do not copy, edit, retrain on, animate, or publish them, and do not use the avatar or the author's likeness in your own videos or present it as yours. Make your own avatar from your own photo, with the prompts in AVATAR-AND-LIP-SYNC.md.
+- **Voice audio:** `voices/`, the narrations and the videos' voice tracks were generated with [ElevenLabs](https://elevenlabs.io) and follow ElevenLabs' terms. Make your own lines with your own account.

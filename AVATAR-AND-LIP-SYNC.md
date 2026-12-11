@@ -4,6 +4,8 @@ How the intro reel's presenter was made, step by step, so you can make your own:
 
 [![The intro reel made this way](media/intro-reel/preview.gif)](media/intro-reel/intro-reel.mp4)
 
+> **The avatar in this guide is the author's own face and is not licensed for reuse.** The images are here only to show the method: do not copy, edit, animate or publish them, or use this avatar in your videos. Make your own from your own photo with the prompts below. See [LICENSE](LICENSE).
+
 **The short version:** you make the pictures in a free image AI (ChatGPT, Gemini, Canva…) by pasting the prompts below. Claude does everything else with the `product-focus-avatar` skill. You can stop reading after "The one prompt" and just answer Claude's questions; the rest explains what happens and how to fix it.
 
 ---

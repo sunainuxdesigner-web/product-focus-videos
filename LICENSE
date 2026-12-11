@@ -19,3 +19,11 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+EXCLUSIONS (not covered by the MIT License above)
+
+1. The author's likeness. The author's face, cartoon avatar and likeness are not licensed for reuse. This covers every image, pose, talking strip, mouth and look in media/intro-reel/avatar/ and media/avatar-guide/, and the videos and GIFs that show the avatar. They are included only so you can see how the method works. All rights are reserved: do not copy, edit, retrain on, animate, or publish them, and do not use the avatar or the author's likeness in your own videos or present it as yours. Make your own avatar from your own photo, with the prompts in AVATAR-AND-LIP-SYNC.md.
+
+2. Voice audio. The voice samples in voices/, the narrations and the voice tracks of the videos were generated with ElevenLabs (https://elevenlabs.io) and follow ElevenLabs' terms. Make your own lines with your own account.
